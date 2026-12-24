@@ -1,0 +1,13 @@
+export const ANTHROPIC_CONSTANTS = {
+
+  BASE_URL: "https://api.anthropic.com/v1",
+
+  API_VERSION: "2023-06-01",
+
+  MAX_MODEL_DISCOVERY_PAGES: 20,
+
+  MODEL_PAGE_SIZE: 100,
+
+  CONNECTION_TEST_MAX_TOKENS: 256
+
+} as const;

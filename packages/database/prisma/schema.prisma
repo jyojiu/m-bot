@@ -1,0 +1,291 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum ExperienceLevel {
+  BEGINNER
+  INTERMEDIATE
+  ADVANCED
+  EXPERT
+}
+
+enum SkillCategory {
+  PROGRAMMING_LANGUAGE
+  DATA_STRUCTURES
+  ALGORITHMS
+  FRONTEND
+  BACKEND
+  DATABASE
+  SYSTEM_DESIGN
+  DEVOPS
+  CLOUD
+  TESTING
+  SECURITY
+  SOFTWARE_ENGINEERING
+  OTHER
+}
+
+enum OnboardingStep {
+  EXPERIENCE_LEVEL
+  PROGRAMMING_LANGUAGES
+  TECHNICAL_INTERESTS
+  LEARNING_GOALS
+  DAILY_COMMITMENT
+  COMPLETED
+}
+
+enum AIProvider {
+  OPENAI
+  GOOGLE
+  ANTHROPIC
+  GROQ
+  DEEPSEEK
+  OPENROUTER
+  MISTRAL
+  OLLAMA
+  CUSTOM
+}
+
+enum AIConfigurationStatus {
+  PENDING_VALIDATION
+  ACTIVE
+  INVALID
+  DISABLED
+}
+
+enum AIRequestStatus {
+  PENDING
+  SUCCESS
+  FAILED
+  TIMEOUT
+  CANCELLED
+  RATE_LIMITED
+}
+
+enum AIFeature {
+  GENERAL_CHAT
+  TECHNICAL_ASSESSMENT
+  CODING_PRACTICE
+  CODE_REVIEW
+  DEBUGGING
+  LEARNING_ROADMAP
+  MOCK_INTERVIEW
+  CONCEPT_EXPLANATION
+  REVISION
+  RECOMMENDATION
+  CONNECTION_TEST
+}
+
+enum AIRequestReservationStatus {
+  RESERVED
+  RELEASED
+  EXPIRED
+}
+
+model User {
+  id          String  @id @default(uuid())
+  discordId   String  @unique
+  username    String
+  displayName String?
+  avatarUrl   String?
+  isActive    Boolean @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  profile DeveloperProfile?
+  skills  UserSkill[]
+
+  aiConfigurations      UserAIConfiguration[]
+  aiPreference          UserAIPreference?
+  aiUsageLogs           AIUsageLog[]
+  aIRequestReservations AIRequestReservation[]
+}
+
+model DeveloperProfile {
+  id     String @id @default(uuid())
+  userId String @unique
+
+  experienceLevel   ExperienceLevel @default(BEGINNER)
+  yearsOfExperience Float           @default(0)
+
+  preferredLanguages String[] @default([])
+  interests          String[] @default([])
+  learningGoals      String[] @default([])
+
+  dailyLearningMinutes Int    @default(30)
+  timezone             String @default("UTC")
+
+  onboardingStep      OnboardingStep @default(EXPERIENCE_LEVEL)
+  onboardingCompleted Boolean        @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model UserSkill {
+  id      String @id @default(uuid())
+  userId  String
+  skillId String
+
+  level            ExperienceLevel @default(BEGINNER)
+  proficiency      Float           @default(0)
+  experiencePoints Int             @default(0)
+
+  lastPracticedAt DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  skill Skill @relation(fields: [skillId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, skillId])
+  @@index([skillId])
+}
+
+model Skill {
+  id          String        @id @default(uuid())
+  name        String        @unique
+  category    SkillCategory
+  description String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  users UserSkill[]
+}
+
+model UserAIConfiguration {
+  id     String @id @default(uuid())
+  userId String
+
+  name     String
+  provider AIProvider
+  model    String
+
+  baseUrl String?
+
+  encryptedApiKey      String?
+  encryptionIv         String?
+  encryptionAuthTag    String?
+  encryptionKeyVersion Int?
+
+  apiKeyLastFour String?
+
+  status AIConfigurationStatus @default(PENDING_VALIDATION)
+
+  temperature     Float?
+  maxOutputTokens Int?
+  timeoutMs       Int?
+
+  lastValidatedAt DateTime?
+  lastUsedAt      DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  defaultFor UserAIPreference? @relation("DefaultAIConfiguration")
+
+  usageLogs AIUsageLog[]
+
+  @@unique([userId, name])
+  @@unique([userId, id])
+  @@index([userId, status])
+  @@index([provider])
+}
+
+model UserAIPreference {
+  id                     String  @id @default(uuid())
+  userId                 String  @unique
+  defaultConfigurationId String?
+
+  aiEnabled Boolean @default(false)
+
+  contextSharingEnabled Boolean   @default(false)
+  contextConsentAt      DateTime?
+
+  dailyRequestLimit Int @default(100)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  defaultConfiguration UserAIConfiguration? @relation("DefaultAIConfiguration", fields: [userId, defaultConfigurationId], references: [userId, id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@unique([userId, defaultConfigurationId])
+}
+
+model AIUsageLog {
+  id String @id @default(uuid())
+
+  requestId String @unique
+
+  userId          String
+  configurationId String?
+
+  provider AIProvider
+  model    String
+  feature  AIFeature
+
+  status AIRequestStatus @default(PENDING)
+
+  inputTokens  Int?
+  outputTokens Int?
+  totalTokens  Int?
+
+  latencyMs Int?
+
+  retryCount Int @default(0)
+
+  errorCode          String?
+  providerStatusCode Int?
+  finishReason       String?
+
+  startedAt   DateTime  @default(now())
+  completedAt DateTime?
+
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  configuration UserAIConfiguration? @relation(fields: [configurationId], references: [id], onDelete: SetNull)
+
+  @@index([userId, createdAt])
+  @@index([configurationId, createdAt])
+  @@index([provider, createdAt])
+  @@index([feature, createdAt])
+  @@index([status, createdAt])
+}
+
+model AIRequestReservation {
+  id        String                     @id @default(uuid())
+  requestId String                     @unique
+  userId    String
+  feature   AIFeature
+  status    AIRequestReservationStatus @default(RESERVED)
+
+  reservedAt DateTime  @default(now())
+  expiresAt  DateTime
+  releasedAt DateTime?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, reservedAt])
+  @@index([userId, status, expiresAt])
+  @@index([status, expiresAt])
+}

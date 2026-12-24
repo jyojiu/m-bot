@@ -32,3 +32,15 @@ The first milestone focuses on the Discord bot and workspace foundation. API, da
 - `packages/database` — Prisma schema and database client
 - `packages/shared` — shared types and utilities
 - `packages/config` — shared tooling configuration
+
+## Migration commands 
+
+pnpm --filter @m-bot/database exec prisma format
+pnpm --filter @m-bot/database exec prisma validate
+pnpm --filter @m-bot/database exec prisma migrate dev --name add_onboarding_progress
+pnpm --filter @m-bot/database build
+
+## deploy and test
+pnpm --filter @m-bot/bot typecheck
+pnpm --filter @m-bot/bot deploy:commands
+pnpm dev
