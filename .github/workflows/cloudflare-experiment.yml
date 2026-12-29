@@ -1,0 +1,17 @@
+name: Cloudflare experiment
+on:
+  push:
+    branches: [experiment/cloudflare-workers]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Test signed interactions, SQL and scheduling
+        run: node --test experiments/cloudflare/tests/*.test.mjs

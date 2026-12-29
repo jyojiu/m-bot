@@ -1,0 +1,13 @@
+// Guild-scoped commands for the dedicated test application only.
+export const commands = [
+  { name: "edge-ping", description: "Verify the TARS serverless endpoint" },
+  { name: "edge-status", description: "Check experimental storage and scheduler status" },
+  { name: "edge-ask", description: "Ask the experimental software mentor (five requests per day)", options: [
+    { name: "question", description: "A coding or software engineering question", type: 3, required: true, min_length: 1, max_length: 500 }
+  ] },
+  { name: "edge-reminder", description: "Test a one-time scheduled Discord reminder", options: [
+    { name: "action", description: "Schedule, inspect or cancel a test reminder", type: 3, required: true,
+      choices: [{ name: "Schedule", value: "set" }, { name: "Status", value: "status" }, { name: "Cancel", value: "cancel" }] },
+    { name: "minutes", description: "Delay in minutes (default 2)", type: 4, min_value: 1, max_value: 30 }
+  ] }
+];
