@@ -1,11 +1,14 @@
 
 import {
   SlashCommandBuilder,
-  MessageFlags
+  MessageFlags,
+  EmbedBuilder,
+  AttachmentBuilder
 } from "discord.js";
 
 import {
-  AIError
+  AIError,
+  AIUsagePeriod
 } from "@m-bot/ai";
 
 import type {
@@ -106,6 +109,22 @@ const ai: Command = {
         )
     )
 
+    .addSubcommand(subcommand => subcommand
+      .setName("models")
+      .setDescription("Discover models from a saved AI provider.")
+      .addStringOption(option => option.setName("configuration")
+        .setDescription("Exact saved configuration name").setRequired(true).setMaxLength(50)))
+    .addSubcommand(subcommand => subcommand
+      .setName("usage")
+      .setDescription("View your recorded AI request and token usage.")
+      .addStringOption(option => option.setName("period")
+        .setDescription("Date range (UTC)")
+        .addChoices(
+          { name: "Today (UTC)", value: AIUsagePeriod.TODAY },
+          { name: "Last 7 days", value: AIUsagePeriod.LAST_7_DAYS },
+          { name: "Last 30 days", value: AIUsagePeriod.LAST_30_DAYS },
+          { name: "All time", value: AIUsagePeriod.ALL_TIME }
+        )))
     .addSubcommand(subcommand =>
       subcommand
         .setName("preferences")
@@ -195,6 +214,45 @@ const ai: Command = {
 
   return;
 }
+
+      if (action === "models") {
+        const name = interaction.options.getString("configuration", true);
+        const models = await aiConfigurationService.listModels(discordId, name, interaction.id);
+        if (!models.length) {
+          await interaction.editReply({ content: "This provider returned no supported text models." });
+          return;
+        }
+        const ids = [...new Set(models.map(model => model.id))].sort();
+        // Attach the complete list as plain text so long model IDs and large catalogs stay copyable.
+        await interaction.editReply({
+          content: `Found ${ids.length} models. Copy a model ID from the attachment into \`/ai update\`, then run \`/ai test\`. Availability does not guarantee generation access.`,
+          files: [new AttachmentBuilder(Buffer.from(ids.join("\n"), "utf8"), { name: "tars-models.txt" })],
+          allowedMentions: { parse: [] }
+        });
+        return;
+      }
+
+      if (action === "usage") {
+        const requestedPeriod = interaction.options.getString("period");
+        const period = Object.values(AIUsagePeriod).find(value => value === requestedPeriod) ?? AIUsagePeriod.LAST_7_DAYS;
+        const stats = await aiConfigurationService.getUsage(discordId, period);
+        const providers = stats.providerUsage.map(item => `${item.provider}: ${item.totalRequests} requests · ${item.totalTokens} reported tokens`).join("\n");
+        const features = stats.featureUsage.map(item => `${item.feature}: ${item.totalRequests} requests`).join("\n");
+        const embed = new EmbedBuilder().setColor(0x5865F2).setTitle("Your AI usage")
+          .setDescription(`${period.replaceAll("_", " ")} (UTC) · generation logs only; provider token reporting can be incomplete.`)
+          .addFields(
+            { name: "Requests", value: String(stats.totalRequests), inline: true },
+            { name: "Successful", value: String(stats.successfulRequests), inline: true },
+            { name: "Pending", value: String(stats.pendingRequests), inline: true },
+            { name: "Other terminal outcomes", value: String(stats.totalRequests - stats.successfulRequests - stats.pendingRequests), inline: true },
+            { name: "Reported tokens", value: `${stats.totalTokens} across ${stats.requestsWithTokenUsage} requests`, inline: true },
+            { name: "Average latency", value: stats.averageLatencyMs == null ? "Unavailable" : `${stats.averageLatencyMs} ms`, inline: true },
+            { name: "By provider", value: providers || "No usage recorded." },
+            { name: "By feature", value: features || "No usage recorded." }
+          );
+        await interaction.editReply({ embeds: [embed], allowedMentions: { parse: [] } });
+        return;
+      }
 
       /**
        * View or update user preferences.

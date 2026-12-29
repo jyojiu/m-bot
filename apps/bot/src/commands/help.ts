@@ -54,6 +54,8 @@ const help: Command = {
             "`/ai disable` — Disable a configuration.",
             "`/ai preferences` — Manage AI preferences.",
             "/ai test — Test an AI provider connection.",
+            "/ai models — Discover available model IDs.",
+            "/ai usage — View request and token usage.",
           ].join("\n")
         },
 

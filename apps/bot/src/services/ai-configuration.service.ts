@@ -3,6 +3,9 @@ import { randomUUID } from "node:crypto";
 
 import {
   AIProvider,
+  AIConfigurationResolver,
+  AIUsageService,
+  AIUsagePeriod,
   AIFeature,
   AIConfigurationStatus,
   AIError,
@@ -19,7 +22,8 @@ import type {
 } from "@m-bot/ai";
 
 import {
-  aiConfigurationRepository
+  aiConfigurationRepository,
+  aiUsageRepository
 } from "@m-bot/database";
 
 import {
@@ -33,6 +37,7 @@ import {
 
 import {
   getAIEncryptionService,
+  getAIContainer,
   getAIGateway
 } from "../infrastructure/ai/index.js";
 
@@ -214,6 +219,47 @@ export class AIConfigurationService {
     }
 
     return configuration;
+  }
+
+  /** List provider models using only an owned configuration and the normal request quota. */
+  async listModels(discordId: string, name: string, requestId: string) {
+    const user = await this.requireUser(discordId);
+    const configuration = await this.repository.getConfigurationByName(user.id, name);
+    if (!configuration) {
+      throw new AIError(AIErrorCode.CONFIGURATION_NOT_FOUND, "Saved configuration not found.");
+    }
+    // A pending configuration can discover models before a successful connection test.
+    await this.repository.getOrCreateUserPreferences(user.id);
+    const resolver = new AIConfigurationResolver(this.repository, getAIEncryptionService(), providerRegistry);
+    const resolved = await resolver.resolve({
+      userId: user.id, configurationId: configuration.id, feature: AIFeature.CONNECTION_TEST
+    });
+    const adapter = providerRegistry.get(resolved.providerConfig.provider);
+    if (!adapter.listModels) {
+      throw new AIError(AIErrorCode.PROVIDER_NOT_SUPPORTED, "Model discovery is not supported.");
+    }
+    const guard = getAIContainer().requestGuard;
+    await guard.reserve({
+      requestId, userId: user.id, feature: AIFeature.CONNECTION_TEST,
+      dailyRequestLimit: resolved.dailyRequestLimit, timeoutMs: 30000
+    });
+    try {
+      // No API key, raw headers or configuration object is returned to Discord.
+      return await adapter.listModels(resolved.providerConfig);
+    } finally {
+      try {
+        await guard.release(user.id, requestId);
+      } catch {
+        console.warn("[AI Models] Reservation release failed.", { requestId });
+      }
+    }
+  }
+
+  /** Report recorded generation usage without contacting a provider or decrypting credentials. */
+  async getUsage(discordId: string, period: AIUsagePeriod) {
+    const user = await this.requireUser(discordId);
+    const usage = new AIUsageService(aiUsageRepository);
+    return usage.getStatistics(usage.getPeriodFilter(user.id, period));
   }
 
   /**
