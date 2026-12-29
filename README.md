@@ -40,6 +40,8 @@ Keep all real credentials outside the repository. When pulling new migrations, b
 - `/roadmap create` — Generate one measurable milestone per week for 1–8 weeks.
 - `/roadmap view`, `list`, `complete` — Retrieve and complete saved milestones. Plan IDs are shown in the bot.
 
+- `/progress` — Derived XP, level, streak and completion counts.
+
 Run the dependency-free scoring and roadmap validation tests with Node.js 24:
 
 ```bash

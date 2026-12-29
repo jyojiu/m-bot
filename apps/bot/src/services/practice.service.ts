@@ -76,9 +76,14 @@ export const practiceService = {
         { role: AIRole.USER, content: JSON.stringify({ task: exercise.prompt, examples: exercise.examples, language, code }) }
       ], options: { responseFormat: "text" }
     });
-    await getPrisma().practiceExercise.updateMany({
+    const prisma = getPrisma();
+    // Persist only the review event and aggregate together; never the source snippet.
+    await prisma.practiceExercise.update({
       where: { id: exerciseId, userId: user.id },
-      data: { reviewCount: { increment: 1 }, lastReviewedAt: new Date() }
+      data: {
+        reviewCount: { increment: 1 }, lastReviewedAt: new Date(),
+        reviews: { create: { requestId } }
+      }
     });
     return response;
   }

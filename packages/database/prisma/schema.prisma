@@ -462,4 +462,18 @@ model PracticeExercise {
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId, createdAt])
+  reviews PracticeReview[]
+
+}
+
+// Metadata-only activity events; source code and AI review content are not retained.
+model PracticeReview {
+  id         String   @id @default(uuid())
+  exerciseId String
+  requestId  String   @unique
+  createdAt  DateTime @default(now())
+
+  exercise PracticeExercise @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
+
+  @@index([exerciseId, createdAt])
 }

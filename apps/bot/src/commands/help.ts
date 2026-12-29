@@ -67,7 +67,8 @@ const help: Command = {
             "`/practice start` — Generate and save a coding challenge.",
             "`/practice view/list/hint/submit` — Resume, get hints, and request static AI code review.",
             "`/roadmap create` — Generate a weekly learning plan.",
-            "`/roadmap view/list/complete` — Track learning milestones."
+            "`/roadmap view/list/complete` — Track learning milestones.",
+            "`/progress` — Track personal XP, level and streak."
           ].join("\n")
         },
 
