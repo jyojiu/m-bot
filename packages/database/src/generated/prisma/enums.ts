@@ -133,7 +133,8 @@ export type AssessmentDifficulty = (typeof AssessmentDifficulty)[keyof typeof As
 
 export const AssessmentMode = {
   MCQ: 'MCQ',
-  DESCRIPTIVE: 'DESCRIPTIVE'
+  DESCRIPTIVE: 'DESCRIPTIVE',
+  MIXED: 'MIXED'
 } as const
 
 export type AssessmentMode = (typeof AssessmentMode)[keyof typeof AssessmentMode]

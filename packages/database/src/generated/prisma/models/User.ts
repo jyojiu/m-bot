@@ -214,6 +214,18 @@ export type UserWhereInput = {
   aIRequestReservations?: Prisma.AIRequestReservationListRelationFilter
   mentorConversation?: Prisma.XOR<Prisma.MentorConversationNullableScalarRelationFilter, Prisma.MentorConversationWhereInput> | null
   assessmentSessions?: Prisma.AssessmentSessionListRelationFilter
+  learningRoadmaps?: Prisma.LearningRoadmapListRelationFilter
+  practiceExercises?: Prisma.PracticeExerciseListRelationFilter
+  studyNotes?: Prisma.StudyNoteListRelationFilter
+  revisionCards?: Prisma.RevisionCardListRelationFilter
+  reminderPreference?: Prisma.XOR<Prisma.ReminderPreferenceNullableScalarRelationFilter, Prisma.ReminderPreferenceWhereInput> | null
+  reminderDeliveries?: Prisma.ReminderDeliveryListRelationFilter
+  codingAccounts?: Prisma.CodingPlatformAccountListRelationFilter
+  problemSolves?: Prisma.ProblemSolveListRelationFilter
+  followedSheets?: Prisma.FollowedSheetListRelationFilter
+  communityMemberships?: Prisma.CommunityMemberListRelationFilter
+  challengeEntries?: Prisma.ChallengeEntryListRelationFilter
+  interviewSessions?: Prisma.InterviewSessionListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -233,6 +245,18 @@ export type UserOrderByWithRelationInput = {
   aIRequestReservations?: Prisma.AIRequestReservationOrderByRelationAggregateInput
   mentorConversation?: Prisma.MentorConversationOrderByWithRelationInput
   assessmentSessions?: Prisma.AssessmentSessionOrderByRelationAggregateInput
+  learningRoadmaps?: Prisma.LearningRoadmapOrderByRelationAggregateInput
+  practiceExercises?: Prisma.PracticeExerciseOrderByRelationAggregateInput
+  studyNotes?: Prisma.StudyNoteOrderByRelationAggregateInput
+  revisionCards?: Prisma.RevisionCardOrderByRelationAggregateInput
+  reminderPreference?: Prisma.ReminderPreferenceOrderByWithRelationInput
+  reminderDeliveries?: Prisma.ReminderDeliveryOrderByRelationAggregateInput
+  codingAccounts?: Prisma.CodingPlatformAccountOrderByRelationAggregateInput
+  problemSolves?: Prisma.ProblemSolveOrderByRelationAggregateInput
+  followedSheets?: Prisma.FollowedSheetOrderByRelationAggregateInput
+  communityMemberships?: Prisma.CommunityMemberOrderByRelationAggregateInput
+  challengeEntries?: Prisma.ChallengeEntryOrderByRelationAggregateInput
+  interviewSessions?: Prisma.InterviewSessionOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -255,6 +279,18 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   aIRequestReservations?: Prisma.AIRequestReservationListRelationFilter
   mentorConversation?: Prisma.XOR<Prisma.MentorConversationNullableScalarRelationFilter, Prisma.MentorConversationWhereInput> | null
   assessmentSessions?: Prisma.AssessmentSessionListRelationFilter
+  learningRoadmaps?: Prisma.LearningRoadmapListRelationFilter
+  practiceExercises?: Prisma.PracticeExerciseListRelationFilter
+  studyNotes?: Prisma.StudyNoteListRelationFilter
+  revisionCards?: Prisma.RevisionCardListRelationFilter
+  reminderPreference?: Prisma.XOR<Prisma.ReminderPreferenceNullableScalarRelationFilter, Prisma.ReminderPreferenceWhereInput> | null
+  reminderDeliveries?: Prisma.ReminderDeliveryListRelationFilter
+  codingAccounts?: Prisma.CodingPlatformAccountListRelationFilter
+  problemSolves?: Prisma.ProblemSolveListRelationFilter
+  followedSheets?: Prisma.FollowedSheetListRelationFilter
+  communityMemberships?: Prisma.CommunityMemberListRelationFilter
+  challengeEntries?: Prisma.ChallengeEntryListRelationFilter
+  interviewSessions?: Prisma.InterviewSessionListRelationFilter
 }, "id" | "discordId">
 
 export type UserOrderByWithAggregationInput = {
@@ -302,6 +338,18 @@ export type UserCreateInput = {
   aIRequestReservations?: Prisma.AIRequestReservationCreateNestedManyWithoutUserInput
   mentorConversation?: Prisma.MentorConversationCreateNestedOneWithoutUserInput
   assessmentSessions?: Prisma.AssessmentSessionCreateNestedManyWithoutUserInput
+  learningRoadmaps?: Prisma.LearningRoadmapCreateNestedManyWithoutUserInput
+  practiceExercises?: Prisma.PracticeExerciseCreateNestedManyWithoutUserInput
+  studyNotes?: Prisma.StudyNoteCreateNestedManyWithoutUserInput
+  revisionCards?: Prisma.RevisionCardCreateNestedManyWithoutUserInput
+  reminderPreference?: Prisma.ReminderPreferenceCreateNestedOneWithoutUserInput
+  reminderDeliveries?: Prisma.ReminderDeliveryCreateNestedManyWithoutUserInput
+  codingAccounts?: Prisma.CodingPlatformAccountCreateNestedManyWithoutUserInput
+  problemSolves?: Prisma.ProblemSolveCreateNestedManyWithoutUserInput
+  followedSheets?: Prisma.FollowedSheetCreateNestedManyWithoutUserInput
+  communityMemberships?: Prisma.CommunityMemberCreateNestedManyWithoutUserInput
+  challengeEntries?: Prisma.ChallengeEntryCreateNestedManyWithoutUserInput
+  interviewSessions?: Prisma.InterviewSessionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -321,6 +369,18 @@ export type UserUncheckedCreateInput = {
   aIRequestReservations?: Prisma.AIRequestReservationUncheckedCreateNestedManyWithoutUserInput
   mentorConversation?: Prisma.MentorConversationUncheckedCreateNestedOneWithoutUserInput
   assessmentSessions?: Prisma.AssessmentSessionUncheckedCreateNestedManyWithoutUserInput
+  learningRoadmaps?: Prisma.LearningRoadmapUncheckedCreateNestedManyWithoutUserInput
+  practiceExercises?: Prisma.PracticeExerciseUncheckedCreateNestedManyWithoutUserInput
+  studyNotes?: Prisma.StudyNoteUncheckedCreateNestedManyWithoutUserInput
+  revisionCards?: Prisma.RevisionCardUncheckedCreateNestedManyWithoutUserInput
+  reminderPreference?: Prisma.ReminderPreferenceUncheckedCreateNestedOneWithoutUserInput
+  reminderDeliveries?: Prisma.ReminderDeliveryUncheckedCreateNestedManyWithoutUserInput
+  codingAccounts?: Prisma.CodingPlatformAccountUncheckedCreateNestedManyWithoutUserInput
+  problemSolves?: Prisma.ProblemSolveUncheckedCreateNestedManyWithoutUserInput
+  followedSheets?: Prisma.FollowedSheetUncheckedCreateNestedManyWithoutUserInput
+  communityMemberships?: Prisma.CommunityMemberUncheckedCreateNestedManyWithoutUserInput
+  challengeEntries?: Prisma.ChallengeEntryUncheckedCreateNestedManyWithoutUserInput
+  interviewSessions?: Prisma.InterviewSessionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserUpdateInput = {
@@ -340,6 +400,18 @@ export type UserUpdateInput = {
   aIRequestReservations?: Prisma.AIRequestReservationUpdateManyWithoutUserNestedInput
   mentorConversation?: Prisma.MentorConversationUpdateOneWithoutUserNestedInput
   assessmentSessions?: Prisma.AssessmentSessionUpdateManyWithoutUserNestedInput
+  learningRoadmaps?: Prisma.LearningRoadmapUpdateManyWithoutUserNestedInput
+  practiceExercises?: Prisma.PracticeExerciseUpdateManyWithoutUserNestedInput
+  studyNotes?: Prisma.StudyNoteUpdateManyWithoutUserNestedInput
+  revisionCards?: Prisma.RevisionCardUpdateManyWithoutUserNestedInput
+  reminderPreference?: Prisma.ReminderPreferenceUpdateOneWithoutUserNestedInput
+  reminderDeliveries?: Prisma.ReminderDeliveryUpdateManyWithoutUserNestedInput
+  codingAccounts?: Prisma.CodingPlatformAccountUpdateManyWithoutUserNestedInput
+  problemSolves?: Prisma.ProblemSolveUpdateManyWithoutUserNestedInput
+  followedSheets?: Prisma.FollowedSheetUpdateManyWithoutUserNestedInput
+  communityMemberships?: Prisma.CommunityMemberUpdateManyWithoutUserNestedInput
+  challengeEntries?: Prisma.ChallengeEntryUpdateManyWithoutUserNestedInput
+  interviewSessions?: Prisma.InterviewSessionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -359,6 +431,18 @@ export type UserUncheckedUpdateInput = {
   aIRequestReservations?: Prisma.AIRequestReservationUncheckedUpdateManyWithoutUserNestedInput
   mentorConversation?: Prisma.MentorConversationUncheckedUpdateOneWithoutUserNestedInput
   assessmentSessions?: Prisma.AssessmentSessionUncheckedUpdateManyWithoutUserNestedInput
+  learningRoadmaps?: Prisma.LearningRoadmapUncheckedUpdateManyWithoutUserNestedInput
+  practiceExercises?: Prisma.PracticeExerciseUncheckedUpdateManyWithoutUserNestedInput
+  studyNotes?: Prisma.StudyNoteUncheckedUpdateManyWithoutUserNestedInput
+  revisionCards?: Prisma.RevisionCardUncheckedUpdateManyWithoutUserNestedInput
+  reminderPreference?: Prisma.ReminderPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  reminderDeliveries?: Prisma.ReminderDeliveryUncheckedUpdateManyWithoutUserNestedInput
+  codingAccounts?: Prisma.CodingPlatformAccountUncheckedUpdateManyWithoutUserNestedInput
+  problemSolves?: Prisma.ProblemSolveUncheckedUpdateManyWithoutUserNestedInput
+  followedSheets?: Prisma.FollowedSheetUncheckedUpdateManyWithoutUserNestedInput
+  communityMemberships?: Prisma.CommunityMemberUncheckedUpdateManyWithoutUserNestedInput
+  challengeEntries?: Prisma.ChallengeEntryUncheckedUpdateManyWithoutUserNestedInput
+  interviewSessions?: Prisma.InterviewSessionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -560,6 +644,174 @@ export type UserUpdateOneRequiredWithoutAIRequestReservationsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAIRequestReservationsInput, Prisma.UserUpdateWithoutAIRequestReservationsInput>, Prisma.UserUncheckedUpdateWithoutAIRequestReservationsInput>
 }
 
+export type UserCreateNestedOneWithoutLearningRoadmapsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutLearningRoadmapsInput, Prisma.UserUncheckedCreateWithoutLearningRoadmapsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutLearningRoadmapsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutLearningRoadmapsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutLearningRoadmapsInput, Prisma.UserUncheckedCreateWithoutLearningRoadmapsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutLearningRoadmapsInput
+  upsert?: Prisma.UserUpsertWithoutLearningRoadmapsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutLearningRoadmapsInput, Prisma.UserUpdateWithoutLearningRoadmapsInput>, Prisma.UserUncheckedUpdateWithoutLearningRoadmapsInput>
+}
+
+export type UserCreateNestedOneWithoutPracticeExercisesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPracticeExercisesInput, Prisma.UserUncheckedCreateWithoutPracticeExercisesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPracticeExercisesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutPracticeExercisesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPracticeExercisesInput, Prisma.UserUncheckedCreateWithoutPracticeExercisesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPracticeExercisesInput
+  upsert?: Prisma.UserUpsertWithoutPracticeExercisesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutPracticeExercisesInput, Prisma.UserUpdateWithoutPracticeExercisesInput>, Prisma.UserUncheckedUpdateWithoutPracticeExercisesInput>
+}
+
+export type UserCreateNestedOneWithoutStudyNotesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutStudyNotesInput, Prisma.UserUncheckedCreateWithoutStudyNotesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutStudyNotesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutStudyNotesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutStudyNotesInput, Prisma.UserUncheckedCreateWithoutStudyNotesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutStudyNotesInput
+  upsert?: Prisma.UserUpsertWithoutStudyNotesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutStudyNotesInput, Prisma.UserUpdateWithoutStudyNotesInput>, Prisma.UserUncheckedUpdateWithoutStudyNotesInput>
+}
+
+export type UserCreateNestedOneWithoutRevisionCardsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutRevisionCardsInput, Prisma.UserUncheckedCreateWithoutRevisionCardsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRevisionCardsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutRevisionCardsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutRevisionCardsInput, Prisma.UserUncheckedCreateWithoutRevisionCardsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRevisionCardsInput
+  upsert?: Prisma.UserUpsertWithoutRevisionCardsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutRevisionCardsInput, Prisma.UserUpdateWithoutRevisionCardsInput>, Prisma.UserUncheckedUpdateWithoutRevisionCardsInput>
+}
+
+export type UserCreateNestedOneWithoutReminderPreferenceInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutReminderPreferenceInput, Prisma.UserUncheckedCreateWithoutReminderPreferenceInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReminderPreferenceInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutReminderPreferenceNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutReminderPreferenceInput, Prisma.UserUncheckedCreateWithoutReminderPreferenceInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReminderPreferenceInput
+  upsert?: Prisma.UserUpsertWithoutReminderPreferenceInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutReminderPreferenceInput, Prisma.UserUpdateWithoutReminderPreferenceInput>, Prisma.UserUncheckedUpdateWithoutReminderPreferenceInput>
+}
+
+export type UserCreateNestedOneWithoutReminderDeliveriesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutReminderDeliveriesInput, Prisma.UserUncheckedCreateWithoutReminderDeliveriesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReminderDeliveriesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutReminderDeliveriesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutReminderDeliveriesInput, Prisma.UserUncheckedCreateWithoutReminderDeliveriesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReminderDeliveriesInput
+  upsert?: Prisma.UserUpsertWithoutReminderDeliveriesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutReminderDeliveriesInput, Prisma.UserUpdateWithoutReminderDeliveriesInput>, Prisma.UserUncheckedUpdateWithoutReminderDeliveriesInput>
+}
+
+export type UserCreateNestedOneWithoutCodingAccountsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCodingAccountsInput, Prisma.UserUncheckedCreateWithoutCodingAccountsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCodingAccountsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutCodingAccountsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCodingAccountsInput, Prisma.UserUncheckedCreateWithoutCodingAccountsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCodingAccountsInput
+  upsert?: Prisma.UserUpsertWithoutCodingAccountsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCodingAccountsInput, Prisma.UserUpdateWithoutCodingAccountsInput>, Prisma.UserUncheckedUpdateWithoutCodingAccountsInput>
+}
+
+export type UserCreateNestedOneWithoutProblemSolvesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutProblemSolvesInput, Prisma.UserUncheckedCreateWithoutProblemSolvesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutProblemSolvesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutProblemSolvesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutProblemSolvesInput, Prisma.UserUncheckedCreateWithoutProblemSolvesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutProblemSolvesInput
+  upsert?: Prisma.UserUpsertWithoutProblemSolvesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutProblemSolvesInput, Prisma.UserUpdateWithoutProblemSolvesInput>, Prisma.UserUncheckedUpdateWithoutProblemSolvesInput>
+}
+
+export type UserCreateNestedOneWithoutFollowedSheetsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutFollowedSheetsInput, Prisma.UserUncheckedCreateWithoutFollowedSheetsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutFollowedSheetsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutFollowedSheetsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutFollowedSheetsInput, Prisma.UserUncheckedCreateWithoutFollowedSheetsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutFollowedSheetsInput
+  upsert?: Prisma.UserUpsertWithoutFollowedSheetsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutFollowedSheetsInput, Prisma.UserUpdateWithoutFollowedSheetsInput>, Prisma.UserUncheckedUpdateWithoutFollowedSheetsInput>
+}
+
+export type UserCreateNestedOneWithoutCommunityMembershipsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCommunityMembershipsInput, Prisma.UserUncheckedCreateWithoutCommunityMembershipsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCommunityMembershipsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutCommunityMembershipsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCommunityMembershipsInput, Prisma.UserUncheckedCreateWithoutCommunityMembershipsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCommunityMembershipsInput
+  upsert?: Prisma.UserUpsertWithoutCommunityMembershipsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCommunityMembershipsInput, Prisma.UserUpdateWithoutCommunityMembershipsInput>, Prisma.UserUncheckedUpdateWithoutCommunityMembershipsInput>
+}
+
+export type UserCreateNestedOneWithoutChallengeEntriesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutChallengeEntriesInput, Prisma.UserUncheckedCreateWithoutChallengeEntriesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutChallengeEntriesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutChallengeEntriesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutChallengeEntriesInput, Prisma.UserUncheckedCreateWithoutChallengeEntriesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutChallengeEntriesInput
+  upsert?: Prisma.UserUpsertWithoutChallengeEntriesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutChallengeEntriesInput, Prisma.UserUpdateWithoutChallengeEntriesInput>, Prisma.UserUncheckedUpdateWithoutChallengeEntriesInput>
+}
+
+export type UserCreateNestedOneWithoutInterviewSessionsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutInterviewSessionsInput, Prisma.UserUncheckedCreateWithoutInterviewSessionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutInterviewSessionsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutInterviewSessionsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutInterviewSessionsInput, Prisma.UserUncheckedCreateWithoutInterviewSessionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutInterviewSessionsInput
+  upsert?: Prisma.UserUpsertWithoutInterviewSessionsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutInterviewSessionsInput, Prisma.UserUpdateWithoutInterviewSessionsInput>, Prisma.UserUncheckedUpdateWithoutInterviewSessionsInput>
+}
+
 export type UserCreateWithoutAssessmentSessionsInput = {
   id?: string
   discordId: string
@@ -576,6 +828,18 @@ export type UserCreateWithoutAssessmentSessionsInput = {
   aiUsageLogs?: Prisma.AIUsageLogCreateNestedManyWithoutUserInput
   aIRequestReservations?: Prisma.AIRequestReservationCreateNestedManyWithoutUserInput
   mentorConversation?: Prisma.MentorConversationCreateNestedOneWithoutUserInput
+  learningRoadmaps?: Prisma.LearningRoadmapCreateNestedManyWithoutUserInput
+  practiceExercises?: Prisma.PracticeExerciseCreateNestedManyWithoutUserInput
+  studyNotes?: Prisma.StudyNoteCreateNestedManyWithoutUserInput
+  revisionCards?: Prisma.RevisionCardCreateNestedManyWithoutUserInput
+  reminderPreference?: Prisma.ReminderPreferenceCreateNestedOneWithoutUserInput
+  reminderDeliveries?: Prisma.ReminderDeliveryCreateNestedManyWithoutUserInput
+  codingAccounts?: Prisma.CodingPlatformAccountCreateNestedManyWithoutUserInput
+  problemSolves?: Prisma.ProblemSolveCreateNestedManyWithoutUserInput
+  followedSheets?: Prisma.FollowedSheetCreateNestedManyWithoutUserInput
+  communityMemberships?: Prisma.CommunityMemberCreateNestedManyWithoutUserInput
+  challengeEntries?: Prisma.ChallengeEntryCreateNestedManyWithoutUserInput
+  interviewSessions?: Prisma.InterviewSessionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAssessmentSessionsInput = {
@@ -594,6 +858,18 @@ export type UserUncheckedCreateWithoutAssessmentSessionsInput = {
   aiUsageLogs?: Prisma.AIUsageLogUncheckedCreateNestedManyWithoutUserInput
   aIRequestReservations?: Prisma.AIRequestReservationUncheckedCreateNestedManyWithoutUserInput
   mentorConversation?: Prisma.MentorConversationUncheckedCreateNestedOneWithoutUserInput
+  learningRoadmaps?: Prisma.LearningRoadmapUncheckedCreateNestedManyWithoutUserInput
+  practiceExercises?: Prisma.PracticeExerciseUncheckedCreateNestedManyWithoutUserInput
+  studyNotes?: Prisma.StudyNoteUncheckedCreateNestedManyWithoutUserInput
+  revisionCards?: Prisma.RevisionCardUncheckedCreateNestedManyWithoutUserInput
+  reminderPreference?: Prisma.ReminderPreferenceUncheckedCreateNestedOneWithoutUserInput
+  reminderDeliveries?: Prisma.ReminderDeliveryUncheckedCreateNestedManyWithoutUserInput
+  codingAccounts?: Prisma.CodingPlatformAccountUncheckedCreateNestedManyWithoutUserInput
+  problemSolves?: Prisma.ProblemSolveUncheckedCreateNestedManyWithoutUserInput
+  followedSheets?: Prisma.FollowedSheetUncheckedCreateNestedManyWithoutUserInput
+  communityMemberships?: Prisma.CommunityMemberUncheckedCreateNestedManyWithoutUserInput
+  challengeEntries?: Prisma.ChallengeEntryUncheckedCreateNestedManyWithoutUserInput
+  interviewSessions?: Prisma.InterviewSessionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAssessmentSessionsInput = {
@@ -628,6 +904,18 @@ export type UserUpdateWithoutAssessmentSessionsInput = {
   aiUsageLogs?: Prisma.AIUsageLogUpdateManyWithoutUserNestedInput
   aIRequestReservations?: Prisma.AIRequestReservationUpdateManyWithoutUserNestedInput
   mentorConversation?: Prisma.MentorConversationUpdateOneWithoutUserNestedInput
+  learningRoadmaps?: Prisma.LearningRoadmapUpdateManyWithoutUserNestedInput
+  practiceExercises?: Prisma.PracticeExerciseUpdateManyWithoutUserNestedInput
+  studyNotes?: Prisma.StudyNoteUpdateManyWithoutUserNestedInput
+  revisionCards?: Prisma.RevisionCardUpdateManyWithoutUserNestedInput
+  reminderPreference?: Prisma.ReminderPreferenceUpdateOneWithoutUserNestedInput
+  reminderDeliveries?: Prisma.ReminderDeliveryUpdateManyWithoutUserNestedInput
+  codingAccounts?: Prisma.CodingPlatformAccountUpdateManyWithoutUserNestedInput
+  problemSolves?: Prisma.ProblemSolveUpdateManyWithoutUserNestedInput
+  followedSheets?: Prisma.FollowedSheetUpdateManyWithoutUserNestedInput
+  communityMemberships?: Prisma.CommunityMemberUpdateManyWithoutUserNestedInput
+  challengeEntries?: Prisma.ChallengeEntryUpdateManyWithoutUserNestedInput
+  interviewSessions?: Prisma.InterviewSessionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAssessmentSessionsInput = {
@@ -646,6 +934,18 @@ export type UserUncheckedUpdateWithoutAssessmentSessionsInput = {
   aiUsageLogs?: Prisma.AIUsageLogUncheckedUpdateManyWithoutUserNestedInput
   aIRequestReservations?: Prisma.AIRequestReservationUncheckedUpdateManyWithoutUserNestedInput
   mentorConversation?: Prisma.MentorConversationUncheckedUpdateOneWithoutUserNestedInput
+  learningRoadmaps?: Prisma.LearningRoadmapUncheckedUpdateManyWithoutUserNestedInput
+  practiceExercises?: Prisma.PracticeExerciseUncheckedUpdateManyWithoutUserNestedInput
+  studyNotes?: Prisma.StudyNoteUncheckedUpdateManyWithoutUserNestedInput
+  revisionCards?: Prisma.RevisionCardUncheckedUpdateManyWithoutUserNestedInput
+  reminderPreference?: Prisma.ReminderPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  reminderDeliveries?: Prisma.ReminderDeliveryUncheckedUpdateManyWithoutUserNestedInput
+  codingAccounts?: Prisma.CodingPlatformAccountUncheckedUpdateManyWithoutUserNestedInput
+  problemSolves?: Prisma.ProblemSolveUncheckedUpdateManyWithoutUserNestedInput
+  followedSheets?: Prisma.FollowedSheetUncheckedUpdateManyWithoutUserNestedInput
+  communityMemberships?: Prisma.CommunityMemberUncheckedUpdateManyWithoutUserNestedInput
+  challengeEntries?: Prisma.ChallengeEntryUncheckedUpdateManyWithoutUserNestedInput
+  interviewSessions?: Prisma.InterviewSessionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutMentorConversationInput = {
@@ -664,6 +964,18 @@ export type UserCreateWithoutMentorConversationInput = {
   aiUsageLogs?: Prisma.AIUsageLogCreateNestedManyWithoutUserInput
   aIRequestReservations?: Prisma.AIRequestReservationCreateNestedManyWithoutUserInput
   assessmentSessions?: Prisma.AssessmentSessionCreateNestedManyWithoutUserInput
+  learningRoadmaps?: Prisma.LearningRoadmapCreateNestedManyWithoutUserInput
+  practiceExercises?: Prisma.PracticeExerciseCreateNestedManyWithoutUserInput
+  studyNotes?: Prisma.StudyNoteCreateNestedManyWithoutUserInput
+  revisionCards?: Prisma.RevisionCardCreateNestedManyWithoutUserInput
+  reminderPreference?: Prisma.ReminderPreferenceCreateNestedOneWithoutUserInput
+  reminderDeliveries?: Prisma.ReminderDeliveryCreateNestedManyWithoutUserInput
+  codingAccounts?: Prisma.CodingPlatformAccountCreateNestedManyWithoutUserInput
+  problemSolves?: Prisma.ProblemSolveCreateNestedManyWithoutUserInput
+  followedSheets?: Prisma.FollowedSheetCreateNestedManyWithoutUserInput
+  communityMemberships?: Prisma.CommunityMemberCreateNestedManyWithoutUserInput
+  challengeEntries?: Prisma.ChallengeEntryCreateNestedManyWithoutUserInput
+  interviewSessions?: Prisma.InterviewSessionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutMentorConversationInput = {
@@ -682,6 +994,18 @@ export type UserUncheckedCreateWithoutMentorConversationInput = {
   aiUsageLogs?: Prisma.AIUsageLogUncheckedCreateNestedManyWithoutUserInput
   aIRequestReservations?: Prisma.AIRequestReservationUncheckedCreateNestedManyWithoutUserInput
   assessmentSessions?: Prisma.AssessmentSessionUncheckedCreateNestedManyWithoutUserInput
+  learningRoadmaps?: Prisma.LearningRoadmapUncheckedCreateNestedManyWithoutUserInput
+  practiceExercises?: Prisma.PracticeExerciseUncheckedCreateNestedManyWithoutUserInput
+  studyNotes?: Prisma.StudyNoteUncheckedCreateNestedManyWithoutUserInput
+  revisionCards?: Prisma.RevisionCardUncheckedCreateNestedManyWithoutUserInput
+  reminderPreference?: Prisma.ReminderPreferenceUncheckedCreateNestedOneWithoutUserInput
+  reminderDeliveries?: Prisma.ReminderDeliveryUncheckedCreateNestedManyWithoutUserInput
+  codingAccounts?: Prisma.CodingPlatformAccountUncheckedCreateNestedManyWithoutUserInput
+  problemSolves?: Prisma.ProblemSolveUncheckedCreateNestedManyWithoutUserInput
+  followedSheets?: Prisma.FollowedSheetUncheckedCreateNestedManyWithoutUserInput
+  communityMemberships?: Prisma.CommunityMemberUncheckedCreateNestedManyWithoutUserInput
+  challengeEntries?: Prisma.ChallengeEntryUncheckedCreateNestedManyWithoutUserInput
+  interviewSessions?: Prisma.InterviewSessionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutMentorConversationInput = {
@@ -716,6 +1040,18 @@ export type UserUpdateWithoutMentorConversationInput = {
   aiUsageLogs?: Prisma.AIUsageLogUpdateManyWithoutUserNestedInput
   aIRequestReservations?: Prisma.AIRequestReservationUpdateManyWithoutUserNestedInput
   assessmentSessions?: Prisma.AssessmentSessionUpdateManyWithoutUserNestedInput
+  learningRoadmaps?: Prisma.LearningRoadmapUpdateManyWithoutUserNestedInput
+  practiceExercises?: Prisma.PracticeExerciseUpdateManyWithoutUserNestedInput
+  studyNotes?: Prisma.StudyNoteUpdateManyWithoutUserNestedInput
+  revisionCards?: Prisma.RevisionCardUpdateManyWithoutUserNestedInput
+  reminderPreference?: Prisma.ReminderPreferenceUpdateOneWithoutUserNestedInput
+  reminderDeliveries?: Prisma.ReminderDeliveryUpdateManyWithoutUserNestedInput
+  codingAccounts?: Prisma.CodingPlatformAccountUpdateManyWithoutUserNestedInput
+  problemSolves?: Prisma.ProblemSolveUpdateManyWithoutUserNestedInput
+  followedSheets?: Prisma.FollowedSheetUpdateManyWithoutUserNestedInput
+  communityMemberships?: Prisma.CommunityMemberUpdateManyWithoutUserNestedInput
+  challengeEntries?: Prisma.ChallengeEntryUpdateManyWithoutUserNestedInput
+  interviewSessions?: Prisma.InterviewSessionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMentorConversationInput = {
@@ -734,6 +1070,18 @@ export type UserUncheckedUpdateWithoutMentorConversationInput = {
   aiUsageLogs?: Prisma.AIUsageLogUncheckedUpdateManyWithoutUserNestedInput
   aIRequestReservations?: Prisma.AIRequestReservationUncheckedUpdateManyWithoutUserNestedInput
   assessmentSessions?: Prisma.AssessmentSessionUncheckedUpdateManyWithoutUserNestedInput
+  learningRoadmaps?: Prisma.LearningRoadmapUncheckedUpdateManyWithoutUserNestedInput
+  practiceExercises?: Prisma.PracticeExerciseUncheckedUpdateManyWithoutUserNestedInput
+  studyNotes?: Prisma.StudyNoteUncheckedUpdateManyWithoutUserNestedInput
+  revisionCards?: Prisma.RevisionCardUncheckedUpdateManyWithoutUserNestedInput
+  reminderPreference?: Prisma.ReminderPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  reminderDeliveries?: Prisma.ReminderDeliveryUncheckedUpdateManyWithoutUserNestedInput
+  codingAccounts?: Prisma.CodingPlatformAccountUncheckedUpdateManyWithoutUserNestedInput
+  problemSolves?: Prisma.ProblemSolveUncheckedUpdateManyWithoutUserNestedInput
+  followedSheets?: Prisma.FollowedSheetUncheckedUpdateManyWithoutUserNestedInput
+  communityMemberships?: Prisma.CommunityMemberUncheckedUpdateManyWithoutUserNestedInput
+  challengeEntries?: Prisma.ChallengeEntryUncheckedUpdateManyWithoutUserNestedInput
+  interviewSessions?: Prisma.InterviewSessionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutProfileInput = {
@@ -752,6 +1100,18 @@ export type UserCreateWithoutProfileInput = {
   aIRequestReservations?: Prisma.AIRequestReservationCreateNestedManyWithoutUserInput
   mentorConversation?: Prisma.MentorConversationCreateNestedOneWithoutUserInput
   assessmentSessions?: Prisma.AssessmentSessionCreateNestedManyWithoutUserInput
+  learningRoadmaps?: Prisma.LearningRoadmapCreateNestedManyWithoutUserInput
+  practiceExercises?: Prisma.PracticeExerciseCreateNestedManyWithoutUserInput
+  studyNotes?: Prisma.StudyNoteCreateNestedManyWithoutUserInput
+  revisionCards?: Prisma.RevisionCardCreateNestedManyWithoutUserInput
+  reminderPreference?: Prisma.ReminderPreferenceCreateNestedOneWithoutUserInput
+  reminderDeliveries?: Prisma.ReminderDeliveryCreateNestedManyWithoutUserInput
+  codingAccounts?: Prisma.CodingPlatformAccountCreateNestedManyWithoutUserInput
+  problemSolves?: Prisma.ProblemSolveCreateNestedManyWithoutUserInput
+  followedSheets?: Prisma.FollowedSheetCreateNestedManyWithoutUserInput
+  communityMemberships?: Prisma.CommunityMemberCreateNestedManyWithoutUserInput
+  challengeEntries?: Prisma.ChallengeEntryCreateNestedManyWithoutUserInput
+  interviewSessions?: Prisma.InterviewSessionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutProfileInput = {
@@ -770,6 +1130,18 @@ export type UserUncheckedCreateWithoutProfileInput = {
   aIRequestReservations?: Prisma.AIRequestReservationUncheckedCreateNestedManyWithoutUserInput
   mentorConversation?: Prisma.MentorConversationUncheckedCreateNestedOneWithoutUserInput
   assessmentSessions?: Prisma.AssessmentSessionUncheckedCreateNestedManyWithoutUserInput
+  learningRoadmaps?: Prisma.LearningRoadmapUncheckedCreateNestedManyWithoutUserInput
+  practiceExercises?: Prisma.PracticeExerciseUncheckedCreateNestedManyWithoutUserInput
+  studyNotes?: Prisma.StudyNoteUncheckedCreateNestedManyWithoutUserInput
+  revisionCards?: Prisma.RevisionCardUncheckedCreateNestedManyWithoutUserInput
+  reminderPreference?: Prisma.ReminderPreferenceUncheckedCreateNestedOneWithoutUserInput
+  reminderDeliveries?: Prisma.ReminderDeliveryUncheckedCreateNestedManyWithoutUserInput
+  codingAccounts?: Prisma.CodingPlatformAccountUncheckedCreateNestedManyWithoutUserInput
+  problemSolves?: Prisma.ProblemSolveUncheckedCreateNestedManyWithoutUserInput
+  followedSheets?: Prisma.FollowedSheetUncheckedCreateNestedManyWithoutUserInput
+  communityMemberships?: Prisma.CommunityMemberUncheckedCreateNestedManyWithoutUserInput
+  challengeEntries?: Prisma.ChallengeEntryUncheckedCreateNestedManyWithoutUserInput
+  interviewSessions?: Prisma.InterviewSessionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutProfileInput = {
@@ -804,6 +1176,18 @@ export type UserUpdateWithoutProfileInput = {
   aIRequestReservations?: Prisma.AIRequestReservationUpdateManyWithoutUserNestedInput
   mentorConversation?: Prisma.MentorConversationUpdateOneWithoutUserNestedInput
   assessmentSessions?: Prisma.AssessmentSessionUpdateManyWithoutUserNestedInput
+  learningRoadmaps?: Prisma.LearningRoadmapUpdateManyWithoutUserNestedInput
+  practiceExercises?: Prisma.PracticeExerciseUpdateManyWithoutUserNestedInput
+  studyNotes?: Prisma.StudyNoteUpdateManyWithoutUserNestedInput
+  revisionCards?: Prisma.RevisionCardUpdateManyWithoutUserNestedInput
+  reminderPreference?: Prisma.ReminderPreferenceUpdateOneWithoutUserNestedInput
+  reminderDeliveries?: Prisma.ReminderDeliveryUpdateManyWithoutUserNestedInput
+  codingAccounts?: Prisma.CodingPlatformAccountUpdateManyWithoutUserNestedInput
+  problemSolves?: Prisma.ProblemSolveUpdateManyWithoutUserNestedInput
+  followedSheets?: Prisma.FollowedSheetUpdateManyWithoutUserNestedInput
+  communityMemberships?: Prisma.CommunityMemberUpdateManyWithoutUserNestedInput
+  challengeEntries?: Prisma.ChallengeEntryUpdateManyWithoutUserNestedInput
+  interviewSessions?: Prisma.InterviewSessionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutProfileInput = {
@@ -822,6 +1206,18 @@ export type UserUncheckedUpdateWithoutProfileInput = {
   aIRequestReservations?: Prisma.AIRequestReservationUncheckedUpdateManyWithoutUserNestedInput
   mentorConversation?: Prisma.MentorConversationUncheckedUpdateOneWithoutUserNestedInput
   assessmentSessions?: Prisma.AssessmentSessionUncheckedUpdateManyWithoutUserNestedInput
+  learningRoadmaps?: Prisma.LearningRoadmapUncheckedUpdateManyWithoutUserNestedInput
+  practiceExercises?: Prisma.PracticeExerciseUncheckedUpdateManyWithoutUserNestedInput
+  studyNotes?: Prisma.StudyNoteUncheckedUpdateManyWithoutUserNestedInput
+  revisionCards?: Prisma.RevisionCardUncheckedUpdateManyWithoutUserNestedInput
+  reminderPreference?: Prisma.ReminderPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  reminderDeliveries?: Prisma.ReminderDeliveryUncheckedUpdateManyWithoutUserNestedInput
+  codingAccounts?: Prisma.CodingPlatformAccountUncheckedUpdateManyWithoutUserNestedInput
+  problemSolves?: Prisma.ProblemSolveUncheckedUpdateManyWithoutUserNestedInput
+  followedSheets?: Prisma.FollowedSheetUncheckedUpdateManyWithoutUserNestedInput
+  communityMemberships?: Prisma.CommunityMemberUncheckedUpdateManyWithoutUserNestedInput
+  challengeEntries?: Prisma.ChallengeEntryUncheckedUpdateManyWithoutUserNestedInput
+  interviewSessions?: Prisma.InterviewSessionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutSkillsInput = {
@@ -840,6 +1236,18 @@ export type UserCreateWithoutSkillsInput = {
   aIRequestReservations?: Prisma.AIRequestReservationCreateNestedManyWithoutUserInput
   mentorConversation?: Prisma.MentorConversationCreateNestedOneWithoutUserInput
   assessmentSessions?: Prisma.AssessmentSessionCreateNestedManyWithoutUserInput
+  learningRoadmaps?: Prisma.LearningRoadmapCreateNestedManyWithoutUserInput
+  practiceExercises?: Prisma.PracticeExerciseCreateNestedManyWithoutUserInput
+  studyNotes?: Prisma.StudyNoteCreateNestedManyWithoutUserInput
+  revisionCards?: Prisma.RevisionCardCreateNestedManyWithoutUserInput
+  reminderPreference?: Prisma.ReminderPreferenceCreateNestedOneWithoutUserInput
+  reminderDeliveries?: Prisma.ReminderDeliveryCreateNestedManyWithoutUserInput
+  codingAccounts?: Prisma.CodingPlatformAccountCreateNestedManyWithoutUserInput
+  problemSolves?: Prisma.ProblemSolveCreateNestedManyWithoutUserInput
+  followedSheets?: Prisma.FollowedSheetCreateNestedManyWithoutUserInput
+  communityMemberships?: Prisma.CommunityMemberCreateNestedManyWithoutUserInput
+  challengeEntries?: Prisma.ChallengeEntryCreateNestedManyWithoutUserInput
+  interviewSessions?: Prisma.InterviewSessionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutSkillsInput = {
@@ -858,6 +1266,18 @@ export type UserUncheckedCreateWithoutSkillsInput = {
   aIRequestReservations?: Prisma.AIRequestReservationUncheckedCreateNestedManyWithoutUserInput
   mentorConversation?: Prisma.MentorConversationUncheckedCreateNestedOneWithoutUserInput
   assessmentSessions?: Prisma.AssessmentSessionUncheckedCreateNestedManyWithoutUserInput
+  learningRoadmaps?: Prisma.LearningRoadmapUncheckedCreateNestedManyWithoutUserInput
+  practiceExercises?: Prisma.PracticeExerciseUncheckedCreateNestedManyWithoutUserInput
+  studyNotes?: Prisma.StudyNoteUncheckedCreateNestedManyWithoutUserInput
+  revisionCards?: Prisma.RevisionCardUncheckedCreateNestedManyWithoutUserInput
+  reminderPreference?: Prisma.ReminderPreferenceUncheckedCreateNestedOneWithoutUserInput
+  reminderDeliveries?: Prisma.ReminderDeliveryUncheckedCreateNestedManyWithoutUserInput
+  codingAccounts?: Prisma.CodingPlatformAccountUncheckedCreateNestedManyWithoutUserInput
+  problemSolves?: Prisma.ProblemSolveUncheckedCreateNestedManyWithoutUserInput
+  followedSheets?: Prisma.FollowedSheetUncheckedCreateNestedManyWithoutUserInput
+  communityMemberships?: Prisma.CommunityMemberUncheckedCreateNestedManyWithoutUserInput
+  challengeEntries?: Prisma.ChallengeEntryUncheckedCreateNestedManyWithoutUserInput
+  interviewSessions?: Prisma.InterviewSessionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutSkillsInput = {
@@ -892,6 +1312,18 @@ export type UserUpdateWithoutSkillsInput = {
   aIRequestReservations?: Prisma.AIRequestReservationUpdateManyWithoutUserNestedInput
   mentorConversation?: Prisma.MentorConversationUpdateOneWithoutUserNestedInput
   assessmentSessions?: Prisma.AssessmentSessionUpdateManyWithoutUserNestedInput
+  learningRoadmaps?: Prisma.LearningRoadmapUpdateManyWithoutUserNestedInput
+  practiceExercises?: Prisma.PracticeExerciseUpdateManyWithoutUserNestedInput
+  studyNotes?: Prisma.StudyNoteUpdateManyWithoutUserNestedInput
+  revisionCards?: Prisma.RevisionCardUpdateManyWithoutUserNestedInput
+  reminderPreference?: Prisma.ReminderPreferenceUpdateOneWithoutUserNestedInput
+  reminderDeliveries?: Prisma.ReminderDeliveryUpdateManyWithoutUserNestedInput
+  codingAccounts?: Prisma.CodingPlatformAccountUpdateManyWithoutUserNestedInput
+  problemSolves?: Prisma.ProblemSolveUpdateManyWithoutUserNestedInput
+  followedSheets?: Prisma.FollowedSheetUpdateManyWithoutUserNestedInput
+  communityMemberships?: Prisma.CommunityMemberUpdateManyWithoutUserNestedInput
+  challengeEntries?: Prisma.ChallengeEntryUpdateManyWithoutUserNestedInput
+  interviewSessions?: Prisma.InterviewSessionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSkillsInput = {
@@ -910,6 +1342,18 @@ export type UserUncheckedUpdateWithoutSkillsInput = {
   aIRequestReservations?: Prisma.AIRequestReservationUncheckedUpdateManyWithoutUserNestedInput
   mentorConversation?: Prisma.MentorConversationUncheckedUpdateOneWithoutUserNestedInput
   assessmentSessions?: Prisma.AssessmentSessionUncheckedUpdateManyWithoutUserNestedInput
+  learningRoadmaps?: Prisma.LearningRoadmapUncheckedUpdateManyWithoutUserNestedInput
+  practiceExercises?: Prisma.PracticeExerciseUncheckedUpdateManyWithoutUserNestedInput
+  studyNotes?: Prisma.StudyNoteUncheckedUpdateManyWithoutUserNestedInput
+  revisionCards?: Prisma.RevisionCardUncheckedUpdateManyWithoutUserNestedInput
+  reminderPreference?: Prisma.ReminderPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  reminderDeliveries?: Prisma.ReminderDeliveryUncheckedUpdateManyWithoutUserNestedInput
+  codingAccounts?: Prisma.CodingPlatformAccountUncheckedUpdateManyWithoutUserNestedInput
+  problemSolves?: Prisma.ProblemSolveUncheckedUpdateManyWithoutUserNestedInput
+  followedSheets?: Prisma.FollowedSheetUncheckedUpdateManyWithoutUserNestedInput
+  communityMemberships?: Prisma.CommunityMemberUncheckedUpdateManyWithoutUserNestedInput
+  challengeEntries?: Prisma.ChallengeEntryUncheckedUpdateManyWithoutUserNestedInput
+  interviewSessions?: Prisma.InterviewSessionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutAiConfigurationsInput = {
@@ -928,6 +1372,18 @@ export type UserCreateWithoutAiConfigurationsInput = {
   aIRequestReservations?: Prisma.AIRequestReservationCreateNestedManyWithoutUserInput
   mentorConversation?: Prisma.MentorConversationCreateNestedOneWithoutUserInput
   assessmentSessions?: Prisma.AssessmentSessionCreateNestedManyWithoutUserInput
+  learningRoadmaps?: Prisma.LearningRoadmapCreateNestedManyWithoutUserInput
+  practiceExercises?: Prisma.PracticeExerciseCreateNestedManyWithoutUserInput
+  studyNotes?: Prisma.StudyNoteCreateNestedManyWithoutUserInput
+  revisionCards?: Prisma.RevisionCardCreateNestedManyWithoutUserInput
+  reminderPreference?: Prisma.ReminderPreferenceCreateNestedOneWithoutUserInput
+  reminderDeliveries?: Prisma.ReminderDeliveryCreateNestedManyWithoutUserInput
+  codingAccounts?: Prisma.CodingPlatformAccountCreateNestedManyWithoutUserInput
+  problemSolves?: Prisma.ProblemSolveCreateNestedManyWithoutUserInput
+  followedSheets?: Prisma.FollowedSheetCreateNestedManyWithoutUserInput
+  communityMemberships?: Prisma.CommunityMemberCreateNestedManyWithoutUserInput
+  challengeEntries?: Prisma.ChallengeEntryCreateNestedManyWithoutUserInput
+  interviewSessions?: Prisma.InterviewSessionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAiConfigurationsInput = {
@@ -946,6 +1402,18 @@ export type UserUncheckedCreateWithoutAiConfigurationsInput = {
   aIRequestReservations?: Prisma.AIRequestReservationUncheckedCreateNestedManyWithoutUserInput
   mentorConversation?: Prisma.MentorConversationUncheckedCreateNestedOneWithoutUserInput
   assessmentSessions?: Prisma.AssessmentSessionUncheckedCreateNestedManyWithoutUserInput
+  learningRoadmaps?: Prisma.LearningRoadmapUncheckedCreateNestedManyWithoutUserInput
+  practiceExercises?: Prisma.PracticeExerciseUncheckedCreateNestedManyWithoutUserInput
+  studyNotes?: Prisma.StudyNoteUncheckedCreateNestedManyWithoutUserInput
+  revisionCards?: Prisma.RevisionCardUncheckedCreateNestedManyWithoutUserInput
+  reminderPreference?: Prisma.ReminderPreferenceUncheckedCreateNestedOneWithoutUserInput
+  reminderDeliveries?: Prisma.ReminderDeliveryUncheckedCreateNestedManyWithoutUserInput
+  codingAccounts?: Prisma.CodingPlatformAccountUncheckedCreateNestedManyWithoutUserInput
+  problemSolves?: Prisma.ProblemSolveUncheckedCreateNestedManyWithoutUserInput
+  followedSheets?: Prisma.FollowedSheetUncheckedCreateNestedManyWithoutUserInput
+  communityMemberships?: Prisma.CommunityMemberUncheckedCreateNestedManyWithoutUserInput
+  challengeEntries?: Prisma.ChallengeEntryUncheckedCreateNestedManyWithoutUserInput
+  interviewSessions?: Prisma.InterviewSessionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAiConfigurationsInput = {
@@ -980,6 +1448,18 @@ export type UserUpdateWithoutAiConfigurationsInput = {
   aIRequestReservations?: Prisma.AIRequestReservationUpdateManyWithoutUserNestedInput
   mentorConversation?: Prisma.MentorConversationUpdateOneWithoutUserNestedInput
   assessmentSessions?: Prisma.AssessmentSessionUpdateManyWithoutUserNestedInput
+  learningRoadmaps?: Prisma.LearningRoadmapUpdateManyWithoutUserNestedInput
+  practiceExercises?: Prisma.PracticeExerciseUpdateManyWithoutUserNestedInput
+  studyNotes?: Prisma.StudyNoteUpdateManyWithoutUserNestedInput
+  revisionCards?: Prisma.RevisionCardUpdateManyWithoutUserNestedInput
+  reminderPreference?: Prisma.ReminderPreferenceUpdateOneWithoutUserNestedInput
+  reminderDeliveries?: Prisma.ReminderDeliveryUpdateManyWithoutUserNestedInput
+  codingAccounts?: Prisma.CodingPlatformAccountUpdateManyWithoutUserNestedInput
+  problemSolves?: Prisma.ProblemSolveUpdateManyWithoutUserNestedInput
+  followedSheets?: Prisma.FollowedSheetUpdateManyWithoutUserNestedInput
+  communityMemberships?: Prisma.CommunityMemberUpdateManyWithoutUserNestedInput
+  challengeEntries?: Prisma.ChallengeEntryUpdateManyWithoutUserNestedInput
+  interviewSessions?: Prisma.InterviewSessionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAiConfigurationsInput = {
@@ -998,6 +1478,18 @@ export type UserUncheckedUpdateWithoutAiConfigurationsInput = {
   aIRequestReservations?: Prisma.AIRequestReservationUncheckedUpdateManyWithoutUserNestedInput
   mentorConversation?: Prisma.MentorConversationUncheckedUpdateOneWithoutUserNestedInput
   assessmentSessions?: Prisma.AssessmentSessionUncheckedUpdateManyWithoutUserNestedInput
+  learningRoadmaps?: Prisma.LearningRoadmapUncheckedUpdateManyWithoutUserNestedInput
+  practiceExercises?: Prisma.PracticeExerciseUncheckedUpdateManyWithoutUserNestedInput
+  studyNotes?: Prisma.StudyNoteUncheckedUpdateManyWithoutUserNestedInput
+  revisionCards?: Prisma.RevisionCardUncheckedUpdateManyWithoutUserNestedInput
+  reminderPreference?: Prisma.ReminderPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  reminderDeliveries?: Prisma.ReminderDeliveryUncheckedUpdateManyWithoutUserNestedInput
+  codingAccounts?: Prisma.CodingPlatformAccountUncheckedUpdateManyWithoutUserNestedInput
+  problemSolves?: Prisma.ProblemSolveUncheckedUpdateManyWithoutUserNestedInput
+  followedSheets?: Prisma.FollowedSheetUncheckedUpdateManyWithoutUserNestedInput
+  communityMemberships?: Prisma.CommunityMemberUncheckedUpdateManyWithoutUserNestedInput
+  challengeEntries?: Prisma.ChallengeEntryUncheckedUpdateManyWithoutUserNestedInput
+  interviewSessions?: Prisma.InterviewSessionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutAiPreferenceInput = {
@@ -1016,6 +1508,18 @@ export type UserCreateWithoutAiPreferenceInput = {
   aIRequestReservations?: Prisma.AIRequestReservationCreateNestedManyWithoutUserInput
   mentorConversation?: Prisma.MentorConversationCreateNestedOneWithoutUserInput
   assessmentSessions?: Prisma.AssessmentSessionCreateNestedManyWithoutUserInput
+  learningRoadmaps?: Prisma.LearningRoadmapCreateNestedManyWithoutUserInput
+  practiceExercises?: Prisma.PracticeExerciseCreateNestedManyWithoutUserInput
+  studyNotes?: Prisma.StudyNoteCreateNestedManyWithoutUserInput
+  revisionCards?: Prisma.RevisionCardCreateNestedManyWithoutUserInput
+  reminderPreference?: Prisma.ReminderPreferenceCreateNestedOneWithoutUserInput
+  reminderDeliveries?: Prisma.ReminderDeliveryCreateNestedManyWithoutUserInput
+  codingAccounts?: Prisma.CodingPlatformAccountCreateNestedManyWithoutUserInput
+  problemSolves?: Prisma.ProblemSolveCreateNestedManyWithoutUserInput
+  followedSheets?: Prisma.FollowedSheetCreateNestedManyWithoutUserInput
+  communityMemberships?: Prisma.CommunityMemberCreateNestedManyWithoutUserInput
+  challengeEntries?: Prisma.ChallengeEntryCreateNestedManyWithoutUserInput
+  interviewSessions?: Prisma.InterviewSessionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAiPreferenceInput = {
@@ -1034,6 +1538,18 @@ export type UserUncheckedCreateWithoutAiPreferenceInput = {
   aIRequestReservations?: Prisma.AIRequestReservationUncheckedCreateNestedManyWithoutUserInput
   mentorConversation?: Prisma.MentorConversationUncheckedCreateNestedOneWithoutUserInput
   assessmentSessions?: Prisma.AssessmentSessionUncheckedCreateNestedManyWithoutUserInput
+  learningRoadmaps?: Prisma.LearningRoadmapUncheckedCreateNestedManyWithoutUserInput
+  practiceExercises?: Prisma.PracticeExerciseUncheckedCreateNestedManyWithoutUserInput
+  studyNotes?: Prisma.StudyNoteUncheckedCreateNestedManyWithoutUserInput
+  revisionCards?: Prisma.RevisionCardUncheckedCreateNestedManyWithoutUserInput
+  reminderPreference?: Prisma.ReminderPreferenceUncheckedCreateNestedOneWithoutUserInput
+  reminderDeliveries?: Prisma.ReminderDeliveryUncheckedCreateNestedManyWithoutUserInput
+  codingAccounts?: Prisma.CodingPlatformAccountUncheckedCreateNestedManyWithoutUserInput
+  problemSolves?: Prisma.ProblemSolveUncheckedCreateNestedManyWithoutUserInput
+  followedSheets?: Prisma.FollowedSheetUncheckedCreateNestedManyWithoutUserInput
+  communityMemberships?: Prisma.CommunityMemberUncheckedCreateNestedManyWithoutUserInput
+  challengeEntries?: Prisma.ChallengeEntryUncheckedCreateNestedManyWithoutUserInput
+  interviewSessions?: Prisma.InterviewSessionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAiPreferenceInput = {
@@ -1068,6 +1584,18 @@ export type UserUpdateWithoutAiPreferenceInput = {
   aIRequestReservations?: Prisma.AIRequestReservationUpdateManyWithoutUserNestedInput
   mentorConversation?: Prisma.MentorConversationUpdateOneWithoutUserNestedInput
   assessmentSessions?: Prisma.AssessmentSessionUpdateManyWithoutUserNestedInput
+  learningRoadmaps?: Prisma.LearningRoadmapUpdateManyWithoutUserNestedInput
+  practiceExercises?: Prisma.PracticeExerciseUpdateManyWithoutUserNestedInput
+  studyNotes?: Prisma.StudyNoteUpdateManyWithoutUserNestedInput
+  revisionCards?: Prisma.RevisionCardUpdateManyWithoutUserNestedInput
+  reminderPreference?: Prisma.ReminderPreferenceUpdateOneWithoutUserNestedInput
+  reminderDeliveries?: Prisma.ReminderDeliveryUpdateManyWithoutUserNestedInput
+  codingAccounts?: Prisma.CodingPlatformAccountUpdateManyWithoutUserNestedInput
+  problemSolves?: Prisma.ProblemSolveUpdateManyWithoutUserNestedInput
+  followedSheets?: Prisma.FollowedSheetUpdateManyWithoutUserNestedInput
+  communityMemberships?: Prisma.CommunityMemberUpdateManyWithoutUserNestedInput
+  challengeEntries?: Prisma.ChallengeEntryUpdateManyWithoutUserNestedInput
+  interviewSessions?: Prisma.InterviewSessionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAiPreferenceInput = {
@@ -1086,6 +1614,18 @@ export type UserUncheckedUpdateWithoutAiPreferenceInput = {
   aIRequestReservations?: Prisma.AIRequestReservationUncheckedUpdateManyWithoutUserNestedInput
   mentorConversation?: Prisma.MentorConversationUncheckedUpdateOneWithoutUserNestedInput
   assessmentSessions?: Prisma.AssessmentSessionUncheckedUpdateManyWithoutUserNestedInput
+  learningRoadmaps?: Prisma.LearningRoadmapUncheckedUpdateManyWithoutUserNestedInput
+  practiceExercises?: Prisma.PracticeExerciseUncheckedUpdateManyWithoutUserNestedInput
+  studyNotes?: Prisma.StudyNoteUncheckedUpdateManyWithoutUserNestedInput
+  revisionCards?: Prisma.RevisionCardUncheckedUpdateManyWithoutUserNestedInput
+  reminderPreference?: Prisma.ReminderPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  reminderDeliveries?: Prisma.ReminderDeliveryUncheckedUpdateManyWithoutUserNestedInput
+  codingAccounts?: Prisma.CodingPlatformAccountUncheckedUpdateManyWithoutUserNestedInput
+  problemSolves?: Prisma.ProblemSolveUncheckedUpdateManyWithoutUserNestedInput
+  followedSheets?: Prisma.FollowedSheetUncheckedUpdateManyWithoutUserNestedInput
+  communityMemberships?: Prisma.CommunityMemberUncheckedUpdateManyWithoutUserNestedInput
+  challengeEntries?: Prisma.ChallengeEntryUncheckedUpdateManyWithoutUserNestedInput
+  interviewSessions?: Prisma.InterviewSessionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutAiUsageLogsInput = {
@@ -1104,6 +1644,18 @@ export type UserCreateWithoutAiUsageLogsInput = {
   aIRequestReservations?: Prisma.AIRequestReservationCreateNestedManyWithoutUserInput
   mentorConversation?: Prisma.MentorConversationCreateNestedOneWithoutUserInput
   assessmentSessions?: Prisma.AssessmentSessionCreateNestedManyWithoutUserInput
+  learningRoadmaps?: Prisma.LearningRoadmapCreateNestedManyWithoutUserInput
+  practiceExercises?: Prisma.PracticeExerciseCreateNestedManyWithoutUserInput
+  studyNotes?: Prisma.StudyNoteCreateNestedManyWithoutUserInput
+  revisionCards?: Prisma.RevisionCardCreateNestedManyWithoutUserInput
+  reminderPreference?: Prisma.ReminderPreferenceCreateNestedOneWithoutUserInput
+  reminderDeliveries?: Prisma.ReminderDeliveryCreateNestedManyWithoutUserInput
+  codingAccounts?: Prisma.CodingPlatformAccountCreateNestedManyWithoutUserInput
+  problemSolves?: Prisma.ProblemSolveCreateNestedManyWithoutUserInput
+  followedSheets?: Prisma.FollowedSheetCreateNestedManyWithoutUserInput
+  communityMemberships?: Prisma.CommunityMemberCreateNestedManyWithoutUserInput
+  challengeEntries?: Prisma.ChallengeEntryCreateNestedManyWithoutUserInput
+  interviewSessions?: Prisma.InterviewSessionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAiUsageLogsInput = {
@@ -1122,6 +1674,18 @@ export type UserUncheckedCreateWithoutAiUsageLogsInput = {
   aIRequestReservations?: Prisma.AIRequestReservationUncheckedCreateNestedManyWithoutUserInput
   mentorConversation?: Prisma.MentorConversationUncheckedCreateNestedOneWithoutUserInput
   assessmentSessions?: Prisma.AssessmentSessionUncheckedCreateNestedManyWithoutUserInput
+  learningRoadmaps?: Prisma.LearningRoadmapUncheckedCreateNestedManyWithoutUserInput
+  practiceExercises?: Prisma.PracticeExerciseUncheckedCreateNestedManyWithoutUserInput
+  studyNotes?: Prisma.StudyNoteUncheckedCreateNestedManyWithoutUserInput
+  revisionCards?: Prisma.RevisionCardUncheckedCreateNestedManyWithoutUserInput
+  reminderPreference?: Prisma.ReminderPreferenceUncheckedCreateNestedOneWithoutUserInput
+  reminderDeliveries?: Prisma.ReminderDeliveryUncheckedCreateNestedManyWithoutUserInput
+  codingAccounts?: Prisma.CodingPlatformAccountUncheckedCreateNestedManyWithoutUserInput
+  problemSolves?: Prisma.ProblemSolveUncheckedCreateNestedManyWithoutUserInput
+  followedSheets?: Prisma.FollowedSheetUncheckedCreateNestedManyWithoutUserInput
+  communityMemberships?: Prisma.CommunityMemberUncheckedCreateNestedManyWithoutUserInput
+  challengeEntries?: Prisma.ChallengeEntryUncheckedCreateNestedManyWithoutUserInput
+  interviewSessions?: Prisma.InterviewSessionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAiUsageLogsInput = {
@@ -1156,6 +1720,18 @@ export type UserUpdateWithoutAiUsageLogsInput = {
   aIRequestReservations?: Prisma.AIRequestReservationUpdateManyWithoutUserNestedInput
   mentorConversation?: Prisma.MentorConversationUpdateOneWithoutUserNestedInput
   assessmentSessions?: Prisma.AssessmentSessionUpdateManyWithoutUserNestedInput
+  learningRoadmaps?: Prisma.LearningRoadmapUpdateManyWithoutUserNestedInput
+  practiceExercises?: Prisma.PracticeExerciseUpdateManyWithoutUserNestedInput
+  studyNotes?: Prisma.StudyNoteUpdateManyWithoutUserNestedInput
+  revisionCards?: Prisma.RevisionCardUpdateManyWithoutUserNestedInput
+  reminderPreference?: Prisma.ReminderPreferenceUpdateOneWithoutUserNestedInput
+  reminderDeliveries?: Prisma.ReminderDeliveryUpdateManyWithoutUserNestedInput
+  codingAccounts?: Prisma.CodingPlatformAccountUpdateManyWithoutUserNestedInput
+  problemSolves?: Prisma.ProblemSolveUpdateManyWithoutUserNestedInput
+  followedSheets?: Prisma.FollowedSheetUpdateManyWithoutUserNestedInput
+  communityMemberships?: Prisma.CommunityMemberUpdateManyWithoutUserNestedInput
+  challengeEntries?: Prisma.ChallengeEntryUpdateManyWithoutUserNestedInput
+  interviewSessions?: Prisma.InterviewSessionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAiUsageLogsInput = {
@@ -1174,6 +1750,18 @@ export type UserUncheckedUpdateWithoutAiUsageLogsInput = {
   aIRequestReservations?: Prisma.AIRequestReservationUncheckedUpdateManyWithoutUserNestedInput
   mentorConversation?: Prisma.MentorConversationUncheckedUpdateOneWithoutUserNestedInput
   assessmentSessions?: Prisma.AssessmentSessionUncheckedUpdateManyWithoutUserNestedInput
+  learningRoadmaps?: Prisma.LearningRoadmapUncheckedUpdateManyWithoutUserNestedInput
+  practiceExercises?: Prisma.PracticeExerciseUncheckedUpdateManyWithoutUserNestedInput
+  studyNotes?: Prisma.StudyNoteUncheckedUpdateManyWithoutUserNestedInput
+  revisionCards?: Prisma.RevisionCardUncheckedUpdateManyWithoutUserNestedInput
+  reminderPreference?: Prisma.ReminderPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  reminderDeliveries?: Prisma.ReminderDeliveryUncheckedUpdateManyWithoutUserNestedInput
+  codingAccounts?: Prisma.CodingPlatformAccountUncheckedUpdateManyWithoutUserNestedInput
+  problemSolves?: Prisma.ProblemSolveUncheckedUpdateManyWithoutUserNestedInput
+  followedSheets?: Prisma.FollowedSheetUncheckedUpdateManyWithoutUserNestedInput
+  communityMemberships?: Prisma.CommunityMemberUncheckedUpdateManyWithoutUserNestedInput
+  challengeEntries?: Prisma.ChallengeEntryUncheckedUpdateManyWithoutUserNestedInput
+  interviewSessions?: Prisma.InterviewSessionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutAIRequestReservationsInput = {
@@ -1192,6 +1780,18 @@ export type UserCreateWithoutAIRequestReservationsInput = {
   aiUsageLogs?: Prisma.AIUsageLogCreateNestedManyWithoutUserInput
   mentorConversation?: Prisma.MentorConversationCreateNestedOneWithoutUserInput
   assessmentSessions?: Prisma.AssessmentSessionCreateNestedManyWithoutUserInput
+  learningRoadmaps?: Prisma.LearningRoadmapCreateNestedManyWithoutUserInput
+  practiceExercises?: Prisma.PracticeExerciseCreateNestedManyWithoutUserInput
+  studyNotes?: Prisma.StudyNoteCreateNestedManyWithoutUserInput
+  revisionCards?: Prisma.RevisionCardCreateNestedManyWithoutUserInput
+  reminderPreference?: Prisma.ReminderPreferenceCreateNestedOneWithoutUserInput
+  reminderDeliveries?: Prisma.ReminderDeliveryCreateNestedManyWithoutUserInput
+  codingAccounts?: Prisma.CodingPlatformAccountCreateNestedManyWithoutUserInput
+  problemSolves?: Prisma.ProblemSolveCreateNestedManyWithoutUserInput
+  followedSheets?: Prisma.FollowedSheetCreateNestedManyWithoutUserInput
+  communityMemberships?: Prisma.CommunityMemberCreateNestedManyWithoutUserInput
+  challengeEntries?: Prisma.ChallengeEntryCreateNestedManyWithoutUserInput
+  interviewSessions?: Prisma.InterviewSessionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAIRequestReservationsInput = {
@@ -1210,6 +1810,18 @@ export type UserUncheckedCreateWithoutAIRequestReservationsInput = {
   aiUsageLogs?: Prisma.AIUsageLogUncheckedCreateNestedManyWithoutUserInput
   mentorConversation?: Prisma.MentorConversationUncheckedCreateNestedOneWithoutUserInput
   assessmentSessions?: Prisma.AssessmentSessionUncheckedCreateNestedManyWithoutUserInput
+  learningRoadmaps?: Prisma.LearningRoadmapUncheckedCreateNestedManyWithoutUserInput
+  practiceExercises?: Prisma.PracticeExerciseUncheckedCreateNestedManyWithoutUserInput
+  studyNotes?: Prisma.StudyNoteUncheckedCreateNestedManyWithoutUserInput
+  revisionCards?: Prisma.RevisionCardUncheckedCreateNestedManyWithoutUserInput
+  reminderPreference?: Prisma.ReminderPreferenceUncheckedCreateNestedOneWithoutUserInput
+  reminderDeliveries?: Prisma.ReminderDeliveryUncheckedCreateNestedManyWithoutUserInput
+  codingAccounts?: Prisma.CodingPlatformAccountUncheckedCreateNestedManyWithoutUserInput
+  problemSolves?: Prisma.ProblemSolveUncheckedCreateNestedManyWithoutUserInput
+  followedSheets?: Prisma.FollowedSheetUncheckedCreateNestedManyWithoutUserInput
+  communityMemberships?: Prisma.CommunityMemberUncheckedCreateNestedManyWithoutUserInput
+  challengeEntries?: Prisma.ChallengeEntryUncheckedCreateNestedManyWithoutUserInput
+  interviewSessions?: Prisma.InterviewSessionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAIRequestReservationsInput = {
@@ -1244,6 +1856,18 @@ export type UserUpdateWithoutAIRequestReservationsInput = {
   aiUsageLogs?: Prisma.AIUsageLogUpdateManyWithoutUserNestedInput
   mentorConversation?: Prisma.MentorConversationUpdateOneWithoutUserNestedInput
   assessmentSessions?: Prisma.AssessmentSessionUpdateManyWithoutUserNestedInput
+  learningRoadmaps?: Prisma.LearningRoadmapUpdateManyWithoutUserNestedInput
+  practiceExercises?: Prisma.PracticeExerciseUpdateManyWithoutUserNestedInput
+  studyNotes?: Prisma.StudyNoteUpdateManyWithoutUserNestedInput
+  revisionCards?: Prisma.RevisionCardUpdateManyWithoutUserNestedInput
+  reminderPreference?: Prisma.ReminderPreferenceUpdateOneWithoutUserNestedInput
+  reminderDeliveries?: Prisma.ReminderDeliveryUpdateManyWithoutUserNestedInput
+  codingAccounts?: Prisma.CodingPlatformAccountUpdateManyWithoutUserNestedInput
+  problemSolves?: Prisma.ProblemSolveUpdateManyWithoutUserNestedInput
+  followedSheets?: Prisma.FollowedSheetUpdateManyWithoutUserNestedInput
+  communityMemberships?: Prisma.CommunityMemberUpdateManyWithoutUserNestedInput
+  challengeEntries?: Prisma.ChallengeEntryUpdateManyWithoutUserNestedInput
+  interviewSessions?: Prisma.InterviewSessionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAIRequestReservationsInput = {
@@ -1262,6 +1886,1650 @@ export type UserUncheckedUpdateWithoutAIRequestReservationsInput = {
   aiUsageLogs?: Prisma.AIUsageLogUncheckedUpdateManyWithoutUserNestedInput
   mentorConversation?: Prisma.MentorConversationUncheckedUpdateOneWithoutUserNestedInput
   assessmentSessions?: Prisma.AssessmentSessionUncheckedUpdateManyWithoutUserNestedInput
+  learningRoadmaps?: Prisma.LearningRoadmapUncheckedUpdateManyWithoutUserNestedInput
+  practiceExercises?: Prisma.PracticeExerciseUncheckedUpdateManyWithoutUserNestedInput
+  studyNotes?: Prisma.StudyNoteUncheckedUpdateManyWithoutUserNestedInput
+  revisionCards?: Prisma.RevisionCardUncheckedUpdateManyWithoutUserNestedInput
+  reminderPreference?: Prisma.ReminderPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  reminderDeliveries?: Prisma.ReminderDeliveryUncheckedUpdateManyWithoutUserNestedInput
+  codingAccounts?: Prisma.CodingPlatformAccountUncheckedUpdateManyWithoutUserNestedInput
+  problemSolves?: Prisma.ProblemSolveUncheckedUpdateManyWithoutUserNestedInput
+  followedSheets?: Prisma.FollowedSheetUncheckedUpdateManyWithoutUserNestedInput
+  communityMemberships?: Prisma.CommunityMemberUncheckedUpdateManyWithoutUserNestedInput
+  challengeEntries?: Prisma.ChallengeEntryUncheckedUpdateManyWithoutUserNestedInput
+  interviewSessions?: Prisma.InterviewSessionUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutLearningRoadmapsInput = {
+  id?: string
+  discordId: string
+  username: string
+  displayName?: string | null
+  avatarUrl?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profile?: Prisma.DeveloperProfileCreateNestedOneWithoutUserInput
+  skills?: Prisma.UserSkillCreateNestedManyWithoutUserInput
+  aiConfigurations?: Prisma.UserAIConfigurationCreateNestedManyWithoutUserInput
+  aiPreference?: Prisma.UserAIPreferenceCreateNestedOneWithoutUserInput
+  aiUsageLogs?: Prisma.AIUsageLogCreateNestedManyWithoutUserInput
+  aIRequestReservations?: Prisma.AIRequestReservationCreateNestedManyWithoutUserInput
+  mentorConversation?: Prisma.MentorConversationCreateNestedOneWithoutUserInput
+  assessmentSessions?: Prisma.AssessmentSessionCreateNestedManyWithoutUserInput
+  practiceExercises?: Prisma.PracticeExerciseCreateNestedManyWithoutUserInput
+  studyNotes?: Prisma.StudyNoteCreateNestedManyWithoutUserInput
+  revisionCards?: Prisma.RevisionCardCreateNestedManyWithoutUserInput
+  reminderPreference?: Prisma.ReminderPreferenceCreateNestedOneWithoutUserInput
+  reminderDeliveries?: Prisma.ReminderDeliveryCreateNestedManyWithoutUserInput
+  codingAccounts?: Prisma.CodingPlatformAccountCreateNestedManyWithoutUserInput
+  problemSolves?: Prisma.ProblemSolveCreateNestedManyWithoutUserInput
+  followedSheets?: Prisma.FollowedSheetCreateNestedManyWithoutUserInput
+  communityMemberships?: Prisma.CommunityMemberCreateNestedManyWithoutUserInput
+  challengeEntries?: Prisma.ChallengeEntryCreateNestedManyWithoutUserInput
+  interviewSessions?: Prisma.InterviewSessionCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutLearningRoadmapsInput = {
+  id?: string
+  discordId: string
+  username: string
+  displayName?: string | null
+  avatarUrl?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profile?: Prisma.DeveloperProfileUncheckedCreateNestedOneWithoutUserInput
+  skills?: Prisma.UserSkillUncheckedCreateNestedManyWithoutUserInput
+  aiConfigurations?: Prisma.UserAIConfigurationUncheckedCreateNestedManyWithoutUserInput
+  aiPreference?: Prisma.UserAIPreferenceUncheckedCreateNestedOneWithoutUserInput
+  aiUsageLogs?: Prisma.AIUsageLogUncheckedCreateNestedManyWithoutUserInput
+  aIRequestReservations?: Prisma.AIRequestReservationUncheckedCreateNestedManyWithoutUserInput
+  mentorConversation?: Prisma.MentorConversationUncheckedCreateNestedOneWithoutUserInput
+  assessmentSessions?: Prisma.AssessmentSessionUncheckedCreateNestedManyWithoutUserInput
+  practiceExercises?: Prisma.PracticeExerciseUncheckedCreateNestedManyWithoutUserInput
+  studyNotes?: Prisma.StudyNoteUncheckedCreateNestedManyWithoutUserInput
+  revisionCards?: Prisma.RevisionCardUncheckedCreateNestedManyWithoutUserInput
+  reminderPreference?: Prisma.ReminderPreferenceUncheckedCreateNestedOneWithoutUserInput
+  reminderDeliveries?: Prisma.ReminderDeliveryUncheckedCreateNestedManyWithoutUserInput
+  codingAccounts?: Prisma.CodingPlatformAccountUncheckedCreateNestedManyWithoutUserInput
+  problemSolves?: Prisma.ProblemSolveUncheckedCreateNestedManyWithoutUserInput
+  followedSheets?: Prisma.FollowedSheetUncheckedCreateNestedManyWithoutUserInput
+  communityMemberships?: Prisma.CommunityMemberUncheckedCreateNestedManyWithoutUserInput
+  challengeEntries?: Prisma.ChallengeEntryUncheckedCreateNestedManyWithoutUserInput
+  interviewSessions?: Prisma.InterviewSessionUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutLearningRoadmapsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutLearningRoadmapsInput, Prisma.UserUncheckedCreateWithoutLearningRoadmapsInput>
+}
+
+export type UserUpsertWithoutLearningRoadmapsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutLearningRoadmapsInput, Prisma.UserUncheckedUpdateWithoutLearningRoadmapsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutLearningRoadmapsInput, Prisma.UserUncheckedCreateWithoutLearningRoadmapsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutLearningRoadmapsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutLearningRoadmapsInput, Prisma.UserUncheckedUpdateWithoutLearningRoadmapsInput>
+}
+
+export type UserUpdateWithoutLearningRoadmapsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  discordId?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.DeveloperProfileUpdateOneWithoutUserNestedInput
+  skills?: Prisma.UserSkillUpdateManyWithoutUserNestedInput
+  aiConfigurations?: Prisma.UserAIConfigurationUpdateManyWithoutUserNestedInput
+  aiPreference?: Prisma.UserAIPreferenceUpdateOneWithoutUserNestedInput
+  aiUsageLogs?: Prisma.AIUsageLogUpdateManyWithoutUserNestedInput
+  aIRequestReservations?: Prisma.AIRequestReservationUpdateManyWithoutUserNestedInput
+  mentorConversation?: Prisma.MentorConversationUpdateOneWithoutUserNestedInput
+  assessmentSessions?: Prisma.AssessmentSessionUpdateManyWithoutUserNestedInput
+  practiceExercises?: Prisma.PracticeExerciseUpdateManyWithoutUserNestedInput
+  studyNotes?: Prisma.StudyNoteUpdateManyWithoutUserNestedInput
+  revisionCards?: Prisma.RevisionCardUpdateManyWithoutUserNestedInput
+  reminderPreference?: Prisma.ReminderPreferenceUpdateOneWithoutUserNestedInput
+  reminderDeliveries?: Prisma.ReminderDeliveryUpdateManyWithoutUserNestedInput
+  codingAccounts?: Prisma.CodingPlatformAccountUpdateManyWithoutUserNestedInput
+  problemSolves?: Prisma.ProblemSolveUpdateManyWithoutUserNestedInput
+  followedSheets?: Prisma.FollowedSheetUpdateManyWithoutUserNestedInput
+  communityMemberships?: Prisma.CommunityMemberUpdateManyWithoutUserNestedInput
+  challengeEntries?: Prisma.ChallengeEntryUpdateManyWithoutUserNestedInput
+  interviewSessions?: Prisma.InterviewSessionUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutLearningRoadmapsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  discordId?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.DeveloperProfileUncheckedUpdateOneWithoutUserNestedInput
+  skills?: Prisma.UserSkillUncheckedUpdateManyWithoutUserNestedInput
+  aiConfigurations?: Prisma.UserAIConfigurationUncheckedUpdateManyWithoutUserNestedInput
+  aiPreference?: Prisma.UserAIPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  aiUsageLogs?: Prisma.AIUsageLogUncheckedUpdateManyWithoutUserNestedInput
+  aIRequestReservations?: Prisma.AIRequestReservationUncheckedUpdateManyWithoutUserNestedInput
+  mentorConversation?: Prisma.MentorConversationUncheckedUpdateOneWithoutUserNestedInput
+  assessmentSessions?: Prisma.AssessmentSessionUncheckedUpdateManyWithoutUserNestedInput
+  practiceExercises?: Prisma.PracticeExerciseUncheckedUpdateManyWithoutUserNestedInput
+  studyNotes?: Prisma.StudyNoteUncheckedUpdateManyWithoutUserNestedInput
+  revisionCards?: Prisma.RevisionCardUncheckedUpdateManyWithoutUserNestedInput
+  reminderPreference?: Prisma.ReminderPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  reminderDeliveries?: Prisma.ReminderDeliveryUncheckedUpdateManyWithoutUserNestedInput
+  codingAccounts?: Prisma.CodingPlatformAccountUncheckedUpdateManyWithoutUserNestedInput
+  problemSolves?: Prisma.ProblemSolveUncheckedUpdateManyWithoutUserNestedInput
+  followedSheets?: Prisma.FollowedSheetUncheckedUpdateManyWithoutUserNestedInput
+  communityMemberships?: Prisma.CommunityMemberUncheckedUpdateManyWithoutUserNestedInput
+  challengeEntries?: Prisma.ChallengeEntryUncheckedUpdateManyWithoutUserNestedInput
+  interviewSessions?: Prisma.InterviewSessionUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutPracticeExercisesInput = {
+  id?: string
+  discordId: string
+  username: string
+  displayName?: string | null
+  avatarUrl?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profile?: Prisma.DeveloperProfileCreateNestedOneWithoutUserInput
+  skills?: Prisma.UserSkillCreateNestedManyWithoutUserInput
+  aiConfigurations?: Prisma.UserAIConfigurationCreateNestedManyWithoutUserInput
+  aiPreference?: Prisma.UserAIPreferenceCreateNestedOneWithoutUserInput
+  aiUsageLogs?: Prisma.AIUsageLogCreateNestedManyWithoutUserInput
+  aIRequestReservations?: Prisma.AIRequestReservationCreateNestedManyWithoutUserInput
+  mentorConversation?: Prisma.MentorConversationCreateNestedOneWithoutUserInput
+  assessmentSessions?: Prisma.AssessmentSessionCreateNestedManyWithoutUserInput
+  learningRoadmaps?: Prisma.LearningRoadmapCreateNestedManyWithoutUserInput
+  studyNotes?: Prisma.StudyNoteCreateNestedManyWithoutUserInput
+  revisionCards?: Prisma.RevisionCardCreateNestedManyWithoutUserInput
+  reminderPreference?: Prisma.ReminderPreferenceCreateNestedOneWithoutUserInput
+  reminderDeliveries?: Prisma.ReminderDeliveryCreateNestedManyWithoutUserInput
+  codingAccounts?: Prisma.CodingPlatformAccountCreateNestedManyWithoutUserInput
+  problemSolves?: Prisma.ProblemSolveCreateNestedManyWithoutUserInput
+  followedSheets?: Prisma.FollowedSheetCreateNestedManyWithoutUserInput
+  communityMemberships?: Prisma.CommunityMemberCreateNestedManyWithoutUserInput
+  challengeEntries?: Prisma.ChallengeEntryCreateNestedManyWithoutUserInput
+  interviewSessions?: Prisma.InterviewSessionCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutPracticeExercisesInput = {
+  id?: string
+  discordId: string
+  username: string
+  displayName?: string | null
+  avatarUrl?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profile?: Prisma.DeveloperProfileUncheckedCreateNestedOneWithoutUserInput
+  skills?: Prisma.UserSkillUncheckedCreateNestedManyWithoutUserInput
+  aiConfigurations?: Prisma.UserAIConfigurationUncheckedCreateNestedManyWithoutUserInput
+  aiPreference?: Prisma.UserAIPreferenceUncheckedCreateNestedOneWithoutUserInput
+  aiUsageLogs?: Prisma.AIUsageLogUncheckedCreateNestedManyWithoutUserInput
+  aIRequestReservations?: Prisma.AIRequestReservationUncheckedCreateNestedManyWithoutUserInput
+  mentorConversation?: Prisma.MentorConversationUncheckedCreateNestedOneWithoutUserInput
+  assessmentSessions?: Prisma.AssessmentSessionUncheckedCreateNestedManyWithoutUserInput
+  learningRoadmaps?: Prisma.LearningRoadmapUncheckedCreateNestedManyWithoutUserInput
+  studyNotes?: Prisma.StudyNoteUncheckedCreateNestedManyWithoutUserInput
+  revisionCards?: Prisma.RevisionCardUncheckedCreateNestedManyWithoutUserInput
+  reminderPreference?: Prisma.ReminderPreferenceUncheckedCreateNestedOneWithoutUserInput
+  reminderDeliveries?: Prisma.ReminderDeliveryUncheckedCreateNestedManyWithoutUserInput
+  codingAccounts?: Prisma.CodingPlatformAccountUncheckedCreateNestedManyWithoutUserInput
+  problemSolves?: Prisma.ProblemSolveUncheckedCreateNestedManyWithoutUserInput
+  followedSheets?: Prisma.FollowedSheetUncheckedCreateNestedManyWithoutUserInput
+  communityMemberships?: Prisma.CommunityMemberUncheckedCreateNestedManyWithoutUserInput
+  challengeEntries?: Prisma.ChallengeEntryUncheckedCreateNestedManyWithoutUserInput
+  interviewSessions?: Prisma.InterviewSessionUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutPracticeExercisesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutPracticeExercisesInput, Prisma.UserUncheckedCreateWithoutPracticeExercisesInput>
+}
+
+export type UserUpsertWithoutPracticeExercisesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutPracticeExercisesInput, Prisma.UserUncheckedUpdateWithoutPracticeExercisesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutPracticeExercisesInput, Prisma.UserUncheckedCreateWithoutPracticeExercisesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutPracticeExercisesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutPracticeExercisesInput, Prisma.UserUncheckedUpdateWithoutPracticeExercisesInput>
+}
+
+export type UserUpdateWithoutPracticeExercisesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  discordId?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.DeveloperProfileUpdateOneWithoutUserNestedInput
+  skills?: Prisma.UserSkillUpdateManyWithoutUserNestedInput
+  aiConfigurations?: Prisma.UserAIConfigurationUpdateManyWithoutUserNestedInput
+  aiPreference?: Prisma.UserAIPreferenceUpdateOneWithoutUserNestedInput
+  aiUsageLogs?: Prisma.AIUsageLogUpdateManyWithoutUserNestedInput
+  aIRequestReservations?: Prisma.AIRequestReservationUpdateManyWithoutUserNestedInput
+  mentorConversation?: Prisma.MentorConversationUpdateOneWithoutUserNestedInput
+  assessmentSessions?: Prisma.AssessmentSessionUpdateManyWithoutUserNestedInput
+  learningRoadmaps?: Prisma.LearningRoadmapUpdateManyWithoutUserNestedInput
+  studyNotes?: Prisma.StudyNoteUpdateManyWithoutUserNestedInput
+  revisionCards?: Prisma.RevisionCardUpdateManyWithoutUserNestedInput
+  reminderPreference?: Prisma.ReminderPreferenceUpdateOneWithoutUserNestedInput
+  reminderDeliveries?: Prisma.ReminderDeliveryUpdateManyWithoutUserNestedInput
+  codingAccounts?: Prisma.CodingPlatformAccountUpdateManyWithoutUserNestedInput
+  problemSolves?: Prisma.ProblemSolveUpdateManyWithoutUserNestedInput
+  followedSheets?: Prisma.FollowedSheetUpdateManyWithoutUserNestedInput
+  communityMemberships?: Prisma.CommunityMemberUpdateManyWithoutUserNestedInput
+  challengeEntries?: Prisma.ChallengeEntryUpdateManyWithoutUserNestedInput
+  interviewSessions?: Prisma.InterviewSessionUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutPracticeExercisesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  discordId?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.DeveloperProfileUncheckedUpdateOneWithoutUserNestedInput
+  skills?: Prisma.UserSkillUncheckedUpdateManyWithoutUserNestedInput
+  aiConfigurations?: Prisma.UserAIConfigurationUncheckedUpdateManyWithoutUserNestedInput
+  aiPreference?: Prisma.UserAIPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  aiUsageLogs?: Prisma.AIUsageLogUncheckedUpdateManyWithoutUserNestedInput
+  aIRequestReservations?: Prisma.AIRequestReservationUncheckedUpdateManyWithoutUserNestedInput
+  mentorConversation?: Prisma.MentorConversationUncheckedUpdateOneWithoutUserNestedInput
+  assessmentSessions?: Prisma.AssessmentSessionUncheckedUpdateManyWithoutUserNestedInput
+  learningRoadmaps?: Prisma.LearningRoadmapUncheckedUpdateManyWithoutUserNestedInput
+  studyNotes?: Prisma.StudyNoteUncheckedUpdateManyWithoutUserNestedInput
+  revisionCards?: Prisma.RevisionCardUncheckedUpdateManyWithoutUserNestedInput
+  reminderPreference?: Prisma.ReminderPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  reminderDeliveries?: Prisma.ReminderDeliveryUncheckedUpdateManyWithoutUserNestedInput
+  codingAccounts?: Prisma.CodingPlatformAccountUncheckedUpdateManyWithoutUserNestedInput
+  problemSolves?: Prisma.ProblemSolveUncheckedUpdateManyWithoutUserNestedInput
+  followedSheets?: Prisma.FollowedSheetUncheckedUpdateManyWithoutUserNestedInput
+  communityMemberships?: Prisma.CommunityMemberUncheckedUpdateManyWithoutUserNestedInput
+  challengeEntries?: Prisma.ChallengeEntryUncheckedUpdateManyWithoutUserNestedInput
+  interviewSessions?: Prisma.InterviewSessionUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutStudyNotesInput = {
+  id?: string
+  discordId: string
+  username: string
+  displayName?: string | null
+  avatarUrl?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profile?: Prisma.DeveloperProfileCreateNestedOneWithoutUserInput
+  skills?: Prisma.UserSkillCreateNestedManyWithoutUserInput
+  aiConfigurations?: Prisma.UserAIConfigurationCreateNestedManyWithoutUserInput
+  aiPreference?: Prisma.UserAIPreferenceCreateNestedOneWithoutUserInput
+  aiUsageLogs?: Prisma.AIUsageLogCreateNestedManyWithoutUserInput
+  aIRequestReservations?: Prisma.AIRequestReservationCreateNestedManyWithoutUserInput
+  mentorConversation?: Prisma.MentorConversationCreateNestedOneWithoutUserInput
+  assessmentSessions?: Prisma.AssessmentSessionCreateNestedManyWithoutUserInput
+  learningRoadmaps?: Prisma.LearningRoadmapCreateNestedManyWithoutUserInput
+  practiceExercises?: Prisma.PracticeExerciseCreateNestedManyWithoutUserInput
+  revisionCards?: Prisma.RevisionCardCreateNestedManyWithoutUserInput
+  reminderPreference?: Prisma.ReminderPreferenceCreateNestedOneWithoutUserInput
+  reminderDeliveries?: Prisma.ReminderDeliveryCreateNestedManyWithoutUserInput
+  codingAccounts?: Prisma.CodingPlatformAccountCreateNestedManyWithoutUserInput
+  problemSolves?: Prisma.ProblemSolveCreateNestedManyWithoutUserInput
+  followedSheets?: Prisma.FollowedSheetCreateNestedManyWithoutUserInput
+  communityMemberships?: Prisma.CommunityMemberCreateNestedManyWithoutUserInput
+  challengeEntries?: Prisma.ChallengeEntryCreateNestedManyWithoutUserInput
+  interviewSessions?: Prisma.InterviewSessionCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutStudyNotesInput = {
+  id?: string
+  discordId: string
+  username: string
+  displayName?: string | null
+  avatarUrl?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profile?: Prisma.DeveloperProfileUncheckedCreateNestedOneWithoutUserInput
+  skills?: Prisma.UserSkillUncheckedCreateNestedManyWithoutUserInput
+  aiConfigurations?: Prisma.UserAIConfigurationUncheckedCreateNestedManyWithoutUserInput
+  aiPreference?: Prisma.UserAIPreferenceUncheckedCreateNestedOneWithoutUserInput
+  aiUsageLogs?: Prisma.AIUsageLogUncheckedCreateNestedManyWithoutUserInput
+  aIRequestReservations?: Prisma.AIRequestReservationUncheckedCreateNestedManyWithoutUserInput
+  mentorConversation?: Prisma.MentorConversationUncheckedCreateNestedOneWithoutUserInput
+  assessmentSessions?: Prisma.AssessmentSessionUncheckedCreateNestedManyWithoutUserInput
+  learningRoadmaps?: Prisma.LearningRoadmapUncheckedCreateNestedManyWithoutUserInput
+  practiceExercises?: Prisma.PracticeExerciseUncheckedCreateNestedManyWithoutUserInput
+  revisionCards?: Prisma.RevisionCardUncheckedCreateNestedManyWithoutUserInput
+  reminderPreference?: Prisma.ReminderPreferenceUncheckedCreateNestedOneWithoutUserInput
+  reminderDeliveries?: Prisma.ReminderDeliveryUncheckedCreateNestedManyWithoutUserInput
+  codingAccounts?: Prisma.CodingPlatformAccountUncheckedCreateNestedManyWithoutUserInput
+  problemSolves?: Prisma.ProblemSolveUncheckedCreateNestedManyWithoutUserInput
+  followedSheets?: Prisma.FollowedSheetUncheckedCreateNestedManyWithoutUserInput
+  communityMemberships?: Prisma.CommunityMemberUncheckedCreateNestedManyWithoutUserInput
+  challengeEntries?: Prisma.ChallengeEntryUncheckedCreateNestedManyWithoutUserInput
+  interviewSessions?: Prisma.InterviewSessionUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutStudyNotesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutStudyNotesInput, Prisma.UserUncheckedCreateWithoutStudyNotesInput>
+}
+
+export type UserUpsertWithoutStudyNotesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutStudyNotesInput, Prisma.UserUncheckedUpdateWithoutStudyNotesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutStudyNotesInput, Prisma.UserUncheckedCreateWithoutStudyNotesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutStudyNotesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutStudyNotesInput, Prisma.UserUncheckedUpdateWithoutStudyNotesInput>
+}
+
+export type UserUpdateWithoutStudyNotesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  discordId?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.DeveloperProfileUpdateOneWithoutUserNestedInput
+  skills?: Prisma.UserSkillUpdateManyWithoutUserNestedInput
+  aiConfigurations?: Prisma.UserAIConfigurationUpdateManyWithoutUserNestedInput
+  aiPreference?: Prisma.UserAIPreferenceUpdateOneWithoutUserNestedInput
+  aiUsageLogs?: Prisma.AIUsageLogUpdateManyWithoutUserNestedInput
+  aIRequestReservations?: Prisma.AIRequestReservationUpdateManyWithoutUserNestedInput
+  mentorConversation?: Prisma.MentorConversationUpdateOneWithoutUserNestedInput
+  assessmentSessions?: Prisma.AssessmentSessionUpdateManyWithoutUserNestedInput
+  learningRoadmaps?: Prisma.LearningRoadmapUpdateManyWithoutUserNestedInput
+  practiceExercises?: Prisma.PracticeExerciseUpdateManyWithoutUserNestedInput
+  revisionCards?: Prisma.RevisionCardUpdateManyWithoutUserNestedInput
+  reminderPreference?: Prisma.ReminderPreferenceUpdateOneWithoutUserNestedInput
+  reminderDeliveries?: Prisma.ReminderDeliveryUpdateManyWithoutUserNestedInput
+  codingAccounts?: Prisma.CodingPlatformAccountUpdateManyWithoutUserNestedInput
+  problemSolves?: Prisma.ProblemSolveUpdateManyWithoutUserNestedInput
+  followedSheets?: Prisma.FollowedSheetUpdateManyWithoutUserNestedInput
+  communityMemberships?: Prisma.CommunityMemberUpdateManyWithoutUserNestedInput
+  challengeEntries?: Prisma.ChallengeEntryUpdateManyWithoutUserNestedInput
+  interviewSessions?: Prisma.InterviewSessionUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutStudyNotesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  discordId?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.DeveloperProfileUncheckedUpdateOneWithoutUserNestedInput
+  skills?: Prisma.UserSkillUncheckedUpdateManyWithoutUserNestedInput
+  aiConfigurations?: Prisma.UserAIConfigurationUncheckedUpdateManyWithoutUserNestedInput
+  aiPreference?: Prisma.UserAIPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  aiUsageLogs?: Prisma.AIUsageLogUncheckedUpdateManyWithoutUserNestedInput
+  aIRequestReservations?: Prisma.AIRequestReservationUncheckedUpdateManyWithoutUserNestedInput
+  mentorConversation?: Prisma.MentorConversationUncheckedUpdateOneWithoutUserNestedInput
+  assessmentSessions?: Prisma.AssessmentSessionUncheckedUpdateManyWithoutUserNestedInput
+  learningRoadmaps?: Prisma.LearningRoadmapUncheckedUpdateManyWithoutUserNestedInput
+  practiceExercises?: Prisma.PracticeExerciseUncheckedUpdateManyWithoutUserNestedInput
+  revisionCards?: Prisma.RevisionCardUncheckedUpdateManyWithoutUserNestedInput
+  reminderPreference?: Prisma.ReminderPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  reminderDeliveries?: Prisma.ReminderDeliveryUncheckedUpdateManyWithoutUserNestedInput
+  codingAccounts?: Prisma.CodingPlatformAccountUncheckedUpdateManyWithoutUserNestedInput
+  problemSolves?: Prisma.ProblemSolveUncheckedUpdateManyWithoutUserNestedInput
+  followedSheets?: Prisma.FollowedSheetUncheckedUpdateManyWithoutUserNestedInput
+  communityMemberships?: Prisma.CommunityMemberUncheckedUpdateManyWithoutUserNestedInput
+  challengeEntries?: Prisma.ChallengeEntryUncheckedUpdateManyWithoutUserNestedInput
+  interviewSessions?: Prisma.InterviewSessionUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutRevisionCardsInput = {
+  id?: string
+  discordId: string
+  username: string
+  displayName?: string | null
+  avatarUrl?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profile?: Prisma.DeveloperProfileCreateNestedOneWithoutUserInput
+  skills?: Prisma.UserSkillCreateNestedManyWithoutUserInput
+  aiConfigurations?: Prisma.UserAIConfigurationCreateNestedManyWithoutUserInput
+  aiPreference?: Prisma.UserAIPreferenceCreateNestedOneWithoutUserInput
+  aiUsageLogs?: Prisma.AIUsageLogCreateNestedManyWithoutUserInput
+  aIRequestReservations?: Prisma.AIRequestReservationCreateNestedManyWithoutUserInput
+  mentorConversation?: Prisma.MentorConversationCreateNestedOneWithoutUserInput
+  assessmentSessions?: Prisma.AssessmentSessionCreateNestedManyWithoutUserInput
+  learningRoadmaps?: Prisma.LearningRoadmapCreateNestedManyWithoutUserInput
+  practiceExercises?: Prisma.PracticeExerciseCreateNestedManyWithoutUserInput
+  studyNotes?: Prisma.StudyNoteCreateNestedManyWithoutUserInput
+  reminderPreference?: Prisma.ReminderPreferenceCreateNestedOneWithoutUserInput
+  reminderDeliveries?: Prisma.ReminderDeliveryCreateNestedManyWithoutUserInput
+  codingAccounts?: Prisma.CodingPlatformAccountCreateNestedManyWithoutUserInput
+  problemSolves?: Prisma.ProblemSolveCreateNestedManyWithoutUserInput
+  followedSheets?: Prisma.FollowedSheetCreateNestedManyWithoutUserInput
+  communityMemberships?: Prisma.CommunityMemberCreateNestedManyWithoutUserInput
+  challengeEntries?: Prisma.ChallengeEntryCreateNestedManyWithoutUserInput
+  interviewSessions?: Prisma.InterviewSessionCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutRevisionCardsInput = {
+  id?: string
+  discordId: string
+  username: string
+  displayName?: string | null
+  avatarUrl?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profile?: Prisma.DeveloperProfileUncheckedCreateNestedOneWithoutUserInput
+  skills?: Prisma.UserSkillUncheckedCreateNestedManyWithoutUserInput
+  aiConfigurations?: Prisma.UserAIConfigurationUncheckedCreateNestedManyWithoutUserInput
+  aiPreference?: Prisma.UserAIPreferenceUncheckedCreateNestedOneWithoutUserInput
+  aiUsageLogs?: Prisma.AIUsageLogUncheckedCreateNestedManyWithoutUserInput
+  aIRequestReservations?: Prisma.AIRequestReservationUncheckedCreateNestedManyWithoutUserInput
+  mentorConversation?: Prisma.MentorConversationUncheckedCreateNestedOneWithoutUserInput
+  assessmentSessions?: Prisma.AssessmentSessionUncheckedCreateNestedManyWithoutUserInput
+  learningRoadmaps?: Prisma.LearningRoadmapUncheckedCreateNestedManyWithoutUserInput
+  practiceExercises?: Prisma.PracticeExerciseUncheckedCreateNestedManyWithoutUserInput
+  studyNotes?: Prisma.StudyNoteUncheckedCreateNestedManyWithoutUserInput
+  reminderPreference?: Prisma.ReminderPreferenceUncheckedCreateNestedOneWithoutUserInput
+  reminderDeliveries?: Prisma.ReminderDeliveryUncheckedCreateNestedManyWithoutUserInput
+  codingAccounts?: Prisma.CodingPlatformAccountUncheckedCreateNestedManyWithoutUserInput
+  problemSolves?: Prisma.ProblemSolveUncheckedCreateNestedManyWithoutUserInput
+  followedSheets?: Prisma.FollowedSheetUncheckedCreateNestedManyWithoutUserInput
+  communityMemberships?: Prisma.CommunityMemberUncheckedCreateNestedManyWithoutUserInput
+  challengeEntries?: Prisma.ChallengeEntryUncheckedCreateNestedManyWithoutUserInput
+  interviewSessions?: Prisma.InterviewSessionUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutRevisionCardsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutRevisionCardsInput, Prisma.UserUncheckedCreateWithoutRevisionCardsInput>
+}
+
+export type UserUpsertWithoutRevisionCardsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutRevisionCardsInput, Prisma.UserUncheckedUpdateWithoutRevisionCardsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutRevisionCardsInput, Prisma.UserUncheckedCreateWithoutRevisionCardsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutRevisionCardsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutRevisionCardsInput, Prisma.UserUncheckedUpdateWithoutRevisionCardsInput>
+}
+
+export type UserUpdateWithoutRevisionCardsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  discordId?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.DeveloperProfileUpdateOneWithoutUserNestedInput
+  skills?: Prisma.UserSkillUpdateManyWithoutUserNestedInput
+  aiConfigurations?: Prisma.UserAIConfigurationUpdateManyWithoutUserNestedInput
+  aiPreference?: Prisma.UserAIPreferenceUpdateOneWithoutUserNestedInput
+  aiUsageLogs?: Prisma.AIUsageLogUpdateManyWithoutUserNestedInput
+  aIRequestReservations?: Prisma.AIRequestReservationUpdateManyWithoutUserNestedInput
+  mentorConversation?: Prisma.MentorConversationUpdateOneWithoutUserNestedInput
+  assessmentSessions?: Prisma.AssessmentSessionUpdateManyWithoutUserNestedInput
+  learningRoadmaps?: Prisma.LearningRoadmapUpdateManyWithoutUserNestedInput
+  practiceExercises?: Prisma.PracticeExerciseUpdateManyWithoutUserNestedInput
+  studyNotes?: Prisma.StudyNoteUpdateManyWithoutUserNestedInput
+  reminderPreference?: Prisma.ReminderPreferenceUpdateOneWithoutUserNestedInput
+  reminderDeliveries?: Prisma.ReminderDeliveryUpdateManyWithoutUserNestedInput
+  codingAccounts?: Prisma.CodingPlatformAccountUpdateManyWithoutUserNestedInput
+  problemSolves?: Prisma.ProblemSolveUpdateManyWithoutUserNestedInput
+  followedSheets?: Prisma.FollowedSheetUpdateManyWithoutUserNestedInput
+  communityMemberships?: Prisma.CommunityMemberUpdateManyWithoutUserNestedInput
+  challengeEntries?: Prisma.ChallengeEntryUpdateManyWithoutUserNestedInput
+  interviewSessions?: Prisma.InterviewSessionUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutRevisionCardsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  discordId?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.DeveloperProfileUncheckedUpdateOneWithoutUserNestedInput
+  skills?: Prisma.UserSkillUncheckedUpdateManyWithoutUserNestedInput
+  aiConfigurations?: Prisma.UserAIConfigurationUncheckedUpdateManyWithoutUserNestedInput
+  aiPreference?: Prisma.UserAIPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  aiUsageLogs?: Prisma.AIUsageLogUncheckedUpdateManyWithoutUserNestedInput
+  aIRequestReservations?: Prisma.AIRequestReservationUncheckedUpdateManyWithoutUserNestedInput
+  mentorConversation?: Prisma.MentorConversationUncheckedUpdateOneWithoutUserNestedInput
+  assessmentSessions?: Prisma.AssessmentSessionUncheckedUpdateManyWithoutUserNestedInput
+  learningRoadmaps?: Prisma.LearningRoadmapUncheckedUpdateManyWithoutUserNestedInput
+  practiceExercises?: Prisma.PracticeExerciseUncheckedUpdateManyWithoutUserNestedInput
+  studyNotes?: Prisma.StudyNoteUncheckedUpdateManyWithoutUserNestedInput
+  reminderPreference?: Prisma.ReminderPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  reminderDeliveries?: Prisma.ReminderDeliveryUncheckedUpdateManyWithoutUserNestedInput
+  codingAccounts?: Prisma.CodingPlatformAccountUncheckedUpdateManyWithoutUserNestedInput
+  problemSolves?: Prisma.ProblemSolveUncheckedUpdateManyWithoutUserNestedInput
+  followedSheets?: Prisma.FollowedSheetUncheckedUpdateManyWithoutUserNestedInput
+  communityMemberships?: Prisma.CommunityMemberUncheckedUpdateManyWithoutUserNestedInput
+  challengeEntries?: Prisma.ChallengeEntryUncheckedUpdateManyWithoutUserNestedInput
+  interviewSessions?: Prisma.InterviewSessionUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutReminderPreferenceInput = {
+  id?: string
+  discordId: string
+  username: string
+  displayName?: string | null
+  avatarUrl?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profile?: Prisma.DeveloperProfileCreateNestedOneWithoutUserInput
+  skills?: Prisma.UserSkillCreateNestedManyWithoutUserInput
+  aiConfigurations?: Prisma.UserAIConfigurationCreateNestedManyWithoutUserInput
+  aiPreference?: Prisma.UserAIPreferenceCreateNestedOneWithoutUserInput
+  aiUsageLogs?: Prisma.AIUsageLogCreateNestedManyWithoutUserInput
+  aIRequestReservations?: Prisma.AIRequestReservationCreateNestedManyWithoutUserInput
+  mentorConversation?: Prisma.MentorConversationCreateNestedOneWithoutUserInput
+  assessmentSessions?: Prisma.AssessmentSessionCreateNestedManyWithoutUserInput
+  learningRoadmaps?: Prisma.LearningRoadmapCreateNestedManyWithoutUserInput
+  practiceExercises?: Prisma.PracticeExerciseCreateNestedManyWithoutUserInput
+  studyNotes?: Prisma.StudyNoteCreateNestedManyWithoutUserInput
+  revisionCards?: Prisma.RevisionCardCreateNestedManyWithoutUserInput
+  reminderDeliveries?: Prisma.ReminderDeliveryCreateNestedManyWithoutUserInput
+  codingAccounts?: Prisma.CodingPlatformAccountCreateNestedManyWithoutUserInput
+  problemSolves?: Prisma.ProblemSolveCreateNestedManyWithoutUserInput
+  followedSheets?: Prisma.FollowedSheetCreateNestedManyWithoutUserInput
+  communityMemberships?: Prisma.CommunityMemberCreateNestedManyWithoutUserInput
+  challengeEntries?: Prisma.ChallengeEntryCreateNestedManyWithoutUserInput
+  interviewSessions?: Prisma.InterviewSessionCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutReminderPreferenceInput = {
+  id?: string
+  discordId: string
+  username: string
+  displayName?: string | null
+  avatarUrl?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profile?: Prisma.DeveloperProfileUncheckedCreateNestedOneWithoutUserInput
+  skills?: Prisma.UserSkillUncheckedCreateNestedManyWithoutUserInput
+  aiConfigurations?: Prisma.UserAIConfigurationUncheckedCreateNestedManyWithoutUserInput
+  aiPreference?: Prisma.UserAIPreferenceUncheckedCreateNestedOneWithoutUserInput
+  aiUsageLogs?: Prisma.AIUsageLogUncheckedCreateNestedManyWithoutUserInput
+  aIRequestReservations?: Prisma.AIRequestReservationUncheckedCreateNestedManyWithoutUserInput
+  mentorConversation?: Prisma.MentorConversationUncheckedCreateNestedOneWithoutUserInput
+  assessmentSessions?: Prisma.AssessmentSessionUncheckedCreateNestedManyWithoutUserInput
+  learningRoadmaps?: Prisma.LearningRoadmapUncheckedCreateNestedManyWithoutUserInput
+  practiceExercises?: Prisma.PracticeExerciseUncheckedCreateNestedManyWithoutUserInput
+  studyNotes?: Prisma.StudyNoteUncheckedCreateNestedManyWithoutUserInput
+  revisionCards?: Prisma.RevisionCardUncheckedCreateNestedManyWithoutUserInput
+  reminderDeliveries?: Prisma.ReminderDeliveryUncheckedCreateNestedManyWithoutUserInput
+  codingAccounts?: Prisma.CodingPlatformAccountUncheckedCreateNestedManyWithoutUserInput
+  problemSolves?: Prisma.ProblemSolveUncheckedCreateNestedManyWithoutUserInput
+  followedSheets?: Prisma.FollowedSheetUncheckedCreateNestedManyWithoutUserInput
+  communityMemberships?: Prisma.CommunityMemberUncheckedCreateNestedManyWithoutUserInput
+  challengeEntries?: Prisma.ChallengeEntryUncheckedCreateNestedManyWithoutUserInput
+  interviewSessions?: Prisma.InterviewSessionUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutReminderPreferenceInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutReminderPreferenceInput, Prisma.UserUncheckedCreateWithoutReminderPreferenceInput>
+}
+
+export type UserUpsertWithoutReminderPreferenceInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutReminderPreferenceInput, Prisma.UserUncheckedUpdateWithoutReminderPreferenceInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutReminderPreferenceInput, Prisma.UserUncheckedCreateWithoutReminderPreferenceInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutReminderPreferenceInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutReminderPreferenceInput, Prisma.UserUncheckedUpdateWithoutReminderPreferenceInput>
+}
+
+export type UserUpdateWithoutReminderPreferenceInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  discordId?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.DeveloperProfileUpdateOneWithoutUserNestedInput
+  skills?: Prisma.UserSkillUpdateManyWithoutUserNestedInput
+  aiConfigurations?: Prisma.UserAIConfigurationUpdateManyWithoutUserNestedInput
+  aiPreference?: Prisma.UserAIPreferenceUpdateOneWithoutUserNestedInput
+  aiUsageLogs?: Prisma.AIUsageLogUpdateManyWithoutUserNestedInput
+  aIRequestReservations?: Prisma.AIRequestReservationUpdateManyWithoutUserNestedInput
+  mentorConversation?: Prisma.MentorConversationUpdateOneWithoutUserNestedInput
+  assessmentSessions?: Prisma.AssessmentSessionUpdateManyWithoutUserNestedInput
+  learningRoadmaps?: Prisma.LearningRoadmapUpdateManyWithoutUserNestedInput
+  practiceExercises?: Prisma.PracticeExerciseUpdateManyWithoutUserNestedInput
+  studyNotes?: Prisma.StudyNoteUpdateManyWithoutUserNestedInput
+  revisionCards?: Prisma.RevisionCardUpdateManyWithoutUserNestedInput
+  reminderDeliveries?: Prisma.ReminderDeliveryUpdateManyWithoutUserNestedInput
+  codingAccounts?: Prisma.CodingPlatformAccountUpdateManyWithoutUserNestedInput
+  problemSolves?: Prisma.ProblemSolveUpdateManyWithoutUserNestedInput
+  followedSheets?: Prisma.FollowedSheetUpdateManyWithoutUserNestedInput
+  communityMemberships?: Prisma.CommunityMemberUpdateManyWithoutUserNestedInput
+  challengeEntries?: Prisma.ChallengeEntryUpdateManyWithoutUserNestedInput
+  interviewSessions?: Prisma.InterviewSessionUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutReminderPreferenceInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  discordId?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.DeveloperProfileUncheckedUpdateOneWithoutUserNestedInput
+  skills?: Prisma.UserSkillUncheckedUpdateManyWithoutUserNestedInput
+  aiConfigurations?: Prisma.UserAIConfigurationUncheckedUpdateManyWithoutUserNestedInput
+  aiPreference?: Prisma.UserAIPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  aiUsageLogs?: Prisma.AIUsageLogUncheckedUpdateManyWithoutUserNestedInput
+  aIRequestReservations?: Prisma.AIRequestReservationUncheckedUpdateManyWithoutUserNestedInput
+  mentorConversation?: Prisma.MentorConversationUncheckedUpdateOneWithoutUserNestedInput
+  assessmentSessions?: Prisma.AssessmentSessionUncheckedUpdateManyWithoutUserNestedInput
+  learningRoadmaps?: Prisma.LearningRoadmapUncheckedUpdateManyWithoutUserNestedInput
+  practiceExercises?: Prisma.PracticeExerciseUncheckedUpdateManyWithoutUserNestedInput
+  studyNotes?: Prisma.StudyNoteUncheckedUpdateManyWithoutUserNestedInput
+  revisionCards?: Prisma.RevisionCardUncheckedUpdateManyWithoutUserNestedInput
+  reminderDeliveries?: Prisma.ReminderDeliveryUncheckedUpdateManyWithoutUserNestedInput
+  codingAccounts?: Prisma.CodingPlatformAccountUncheckedUpdateManyWithoutUserNestedInput
+  problemSolves?: Prisma.ProblemSolveUncheckedUpdateManyWithoutUserNestedInput
+  followedSheets?: Prisma.FollowedSheetUncheckedUpdateManyWithoutUserNestedInput
+  communityMemberships?: Prisma.CommunityMemberUncheckedUpdateManyWithoutUserNestedInput
+  challengeEntries?: Prisma.ChallengeEntryUncheckedUpdateManyWithoutUserNestedInput
+  interviewSessions?: Prisma.InterviewSessionUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutReminderDeliveriesInput = {
+  id?: string
+  discordId: string
+  username: string
+  displayName?: string | null
+  avatarUrl?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profile?: Prisma.DeveloperProfileCreateNestedOneWithoutUserInput
+  skills?: Prisma.UserSkillCreateNestedManyWithoutUserInput
+  aiConfigurations?: Prisma.UserAIConfigurationCreateNestedManyWithoutUserInput
+  aiPreference?: Prisma.UserAIPreferenceCreateNestedOneWithoutUserInput
+  aiUsageLogs?: Prisma.AIUsageLogCreateNestedManyWithoutUserInput
+  aIRequestReservations?: Prisma.AIRequestReservationCreateNestedManyWithoutUserInput
+  mentorConversation?: Prisma.MentorConversationCreateNestedOneWithoutUserInput
+  assessmentSessions?: Prisma.AssessmentSessionCreateNestedManyWithoutUserInput
+  learningRoadmaps?: Prisma.LearningRoadmapCreateNestedManyWithoutUserInput
+  practiceExercises?: Prisma.PracticeExerciseCreateNestedManyWithoutUserInput
+  studyNotes?: Prisma.StudyNoteCreateNestedManyWithoutUserInput
+  revisionCards?: Prisma.RevisionCardCreateNestedManyWithoutUserInput
+  reminderPreference?: Prisma.ReminderPreferenceCreateNestedOneWithoutUserInput
+  codingAccounts?: Prisma.CodingPlatformAccountCreateNestedManyWithoutUserInput
+  problemSolves?: Prisma.ProblemSolveCreateNestedManyWithoutUserInput
+  followedSheets?: Prisma.FollowedSheetCreateNestedManyWithoutUserInput
+  communityMemberships?: Prisma.CommunityMemberCreateNestedManyWithoutUserInput
+  challengeEntries?: Prisma.ChallengeEntryCreateNestedManyWithoutUserInput
+  interviewSessions?: Prisma.InterviewSessionCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutReminderDeliveriesInput = {
+  id?: string
+  discordId: string
+  username: string
+  displayName?: string | null
+  avatarUrl?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profile?: Prisma.DeveloperProfileUncheckedCreateNestedOneWithoutUserInput
+  skills?: Prisma.UserSkillUncheckedCreateNestedManyWithoutUserInput
+  aiConfigurations?: Prisma.UserAIConfigurationUncheckedCreateNestedManyWithoutUserInput
+  aiPreference?: Prisma.UserAIPreferenceUncheckedCreateNestedOneWithoutUserInput
+  aiUsageLogs?: Prisma.AIUsageLogUncheckedCreateNestedManyWithoutUserInput
+  aIRequestReservations?: Prisma.AIRequestReservationUncheckedCreateNestedManyWithoutUserInput
+  mentorConversation?: Prisma.MentorConversationUncheckedCreateNestedOneWithoutUserInput
+  assessmentSessions?: Prisma.AssessmentSessionUncheckedCreateNestedManyWithoutUserInput
+  learningRoadmaps?: Prisma.LearningRoadmapUncheckedCreateNestedManyWithoutUserInput
+  practiceExercises?: Prisma.PracticeExerciseUncheckedCreateNestedManyWithoutUserInput
+  studyNotes?: Prisma.StudyNoteUncheckedCreateNestedManyWithoutUserInput
+  revisionCards?: Prisma.RevisionCardUncheckedCreateNestedManyWithoutUserInput
+  reminderPreference?: Prisma.ReminderPreferenceUncheckedCreateNestedOneWithoutUserInput
+  codingAccounts?: Prisma.CodingPlatformAccountUncheckedCreateNestedManyWithoutUserInput
+  problemSolves?: Prisma.ProblemSolveUncheckedCreateNestedManyWithoutUserInput
+  followedSheets?: Prisma.FollowedSheetUncheckedCreateNestedManyWithoutUserInput
+  communityMemberships?: Prisma.CommunityMemberUncheckedCreateNestedManyWithoutUserInput
+  challengeEntries?: Prisma.ChallengeEntryUncheckedCreateNestedManyWithoutUserInput
+  interviewSessions?: Prisma.InterviewSessionUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutReminderDeliveriesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutReminderDeliveriesInput, Prisma.UserUncheckedCreateWithoutReminderDeliveriesInput>
+}
+
+export type UserUpsertWithoutReminderDeliveriesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutReminderDeliveriesInput, Prisma.UserUncheckedUpdateWithoutReminderDeliveriesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutReminderDeliveriesInput, Prisma.UserUncheckedCreateWithoutReminderDeliveriesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutReminderDeliveriesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutReminderDeliveriesInput, Prisma.UserUncheckedUpdateWithoutReminderDeliveriesInput>
+}
+
+export type UserUpdateWithoutReminderDeliveriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  discordId?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.DeveloperProfileUpdateOneWithoutUserNestedInput
+  skills?: Prisma.UserSkillUpdateManyWithoutUserNestedInput
+  aiConfigurations?: Prisma.UserAIConfigurationUpdateManyWithoutUserNestedInput
+  aiPreference?: Prisma.UserAIPreferenceUpdateOneWithoutUserNestedInput
+  aiUsageLogs?: Prisma.AIUsageLogUpdateManyWithoutUserNestedInput
+  aIRequestReservations?: Prisma.AIRequestReservationUpdateManyWithoutUserNestedInput
+  mentorConversation?: Prisma.MentorConversationUpdateOneWithoutUserNestedInput
+  assessmentSessions?: Prisma.AssessmentSessionUpdateManyWithoutUserNestedInput
+  learningRoadmaps?: Prisma.LearningRoadmapUpdateManyWithoutUserNestedInput
+  practiceExercises?: Prisma.PracticeExerciseUpdateManyWithoutUserNestedInput
+  studyNotes?: Prisma.StudyNoteUpdateManyWithoutUserNestedInput
+  revisionCards?: Prisma.RevisionCardUpdateManyWithoutUserNestedInput
+  reminderPreference?: Prisma.ReminderPreferenceUpdateOneWithoutUserNestedInput
+  codingAccounts?: Prisma.CodingPlatformAccountUpdateManyWithoutUserNestedInput
+  problemSolves?: Prisma.ProblemSolveUpdateManyWithoutUserNestedInput
+  followedSheets?: Prisma.FollowedSheetUpdateManyWithoutUserNestedInput
+  communityMemberships?: Prisma.CommunityMemberUpdateManyWithoutUserNestedInput
+  challengeEntries?: Prisma.ChallengeEntryUpdateManyWithoutUserNestedInput
+  interviewSessions?: Prisma.InterviewSessionUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutReminderDeliveriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  discordId?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.DeveloperProfileUncheckedUpdateOneWithoutUserNestedInput
+  skills?: Prisma.UserSkillUncheckedUpdateManyWithoutUserNestedInput
+  aiConfigurations?: Prisma.UserAIConfigurationUncheckedUpdateManyWithoutUserNestedInput
+  aiPreference?: Prisma.UserAIPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  aiUsageLogs?: Prisma.AIUsageLogUncheckedUpdateManyWithoutUserNestedInput
+  aIRequestReservations?: Prisma.AIRequestReservationUncheckedUpdateManyWithoutUserNestedInput
+  mentorConversation?: Prisma.MentorConversationUncheckedUpdateOneWithoutUserNestedInput
+  assessmentSessions?: Prisma.AssessmentSessionUncheckedUpdateManyWithoutUserNestedInput
+  learningRoadmaps?: Prisma.LearningRoadmapUncheckedUpdateManyWithoutUserNestedInput
+  practiceExercises?: Prisma.PracticeExerciseUncheckedUpdateManyWithoutUserNestedInput
+  studyNotes?: Prisma.StudyNoteUncheckedUpdateManyWithoutUserNestedInput
+  revisionCards?: Prisma.RevisionCardUncheckedUpdateManyWithoutUserNestedInput
+  reminderPreference?: Prisma.ReminderPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  codingAccounts?: Prisma.CodingPlatformAccountUncheckedUpdateManyWithoutUserNestedInput
+  problemSolves?: Prisma.ProblemSolveUncheckedUpdateManyWithoutUserNestedInput
+  followedSheets?: Prisma.FollowedSheetUncheckedUpdateManyWithoutUserNestedInput
+  communityMemberships?: Prisma.CommunityMemberUncheckedUpdateManyWithoutUserNestedInput
+  challengeEntries?: Prisma.ChallengeEntryUncheckedUpdateManyWithoutUserNestedInput
+  interviewSessions?: Prisma.InterviewSessionUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutCodingAccountsInput = {
+  id?: string
+  discordId: string
+  username: string
+  displayName?: string | null
+  avatarUrl?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profile?: Prisma.DeveloperProfileCreateNestedOneWithoutUserInput
+  skills?: Prisma.UserSkillCreateNestedManyWithoutUserInput
+  aiConfigurations?: Prisma.UserAIConfigurationCreateNestedManyWithoutUserInput
+  aiPreference?: Prisma.UserAIPreferenceCreateNestedOneWithoutUserInput
+  aiUsageLogs?: Prisma.AIUsageLogCreateNestedManyWithoutUserInput
+  aIRequestReservations?: Prisma.AIRequestReservationCreateNestedManyWithoutUserInput
+  mentorConversation?: Prisma.MentorConversationCreateNestedOneWithoutUserInput
+  assessmentSessions?: Prisma.AssessmentSessionCreateNestedManyWithoutUserInput
+  learningRoadmaps?: Prisma.LearningRoadmapCreateNestedManyWithoutUserInput
+  practiceExercises?: Prisma.PracticeExerciseCreateNestedManyWithoutUserInput
+  studyNotes?: Prisma.StudyNoteCreateNestedManyWithoutUserInput
+  revisionCards?: Prisma.RevisionCardCreateNestedManyWithoutUserInput
+  reminderPreference?: Prisma.ReminderPreferenceCreateNestedOneWithoutUserInput
+  reminderDeliveries?: Prisma.ReminderDeliveryCreateNestedManyWithoutUserInput
+  problemSolves?: Prisma.ProblemSolveCreateNestedManyWithoutUserInput
+  followedSheets?: Prisma.FollowedSheetCreateNestedManyWithoutUserInput
+  communityMemberships?: Prisma.CommunityMemberCreateNestedManyWithoutUserInput
+  challengeEntries?: Prisma.ChallengeEntryCreateNestedManyWithoutUserInput
+  interviewSessions?: Prisma.InterviewSessionCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutCodingAccountsInput = {
+  id?: string
+  discordId: string
+  username: string
+  displayName?: string | null
+  avatarUrl?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profile?: Prisma.DeveloperProfileUncheckedCreateNestedOneWithoutUserInput
+  skills?: Prisma.UserSkillUncheckedCreateNestedManyWithoutUserInput
+  aiConfigurations?: Prisma.UserAIConfigurationUncheckedCreateNestedManyWithoutUserInput
+  aiPreference?: Prisma.UserAIPreferenceUncheckedCreateNestedOneWithoutUserInput
+  aiUsageLogs?: Prisma.AIUsageLogUncheckedCreateNestedManyWithoutUserInput
+  aIRequestReservations?: Prisma.AIRequestReservationUncheckedCreateNestedManyWithoutUserInput
+  mentorConversation?: Prisma.MentorConversationUncheckedCreateNestedOneWithoutUserInput
+  assessmentSessions?: Prisma.AssessmentSessionUncheckedCreateNestedManyWithoutUserInput
+  learningRoadmaps?: Prisma.LearningRoadmapUncheckedCreateNestedManyWithoutUserInput
+  practiceExercises?: Prisma.PracticeExerciseUncheckedCreateNestedManyWithoutUserInput
+  studyNotes?: Prisma.StudyNoteUncheckedCreateNestedManyWithoutUserInput
+  revisionCards?: Prisma.RevisionCardUncheckedCreateNestedManyWithoutUserInput
+  reminderPreference?: Prisma.ReminderPreferenceUncheckedCreateNestedOneWithoutUserInput
+  reminderDeliveries?: Prisma.ReminderDeliveryUncheckedCreateNestedManyWithoutUserInput
+  problemSolves?: Prisma.ProblemSolveUncheckedCreateNestedManyWithoutUserInput
+  followedSheets?: Prisma.FollowedSheetUncheckedCreateNestedManyWithoutUserInput
+  communityMemberships?: Prisma.CommunityMemberUncheckedCreateNestedManyWithoutUserInput
+  challengeEntries?: Prisma.ChallengeEntryUncheckedCreateNestedManyWithoutUserInput
+  interviewSessions?: Prisma.InterviewSessionUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutCodingAccountsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCodingAccountsInput, Prisma.UserUncheckedCreateWithoutCodingAccountsInput>
+}
+
+export type UserUpsertWithoutCodingAccountsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCodingAccountsInput, Prisma.UserUncheckedUpdateWithoutCodingAccountsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCodingAccountsInput, Prisma.UserUncheckedCreateWithoutCodingAccountsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCodingAccountsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCodingAccountsInput, Prisma.UserUncheckedUpdateWithoutCodingAccountsInput>
+}
+
+export type UserUpdateWithoutCodingAccountsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  discordId?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.DeveloperProfileUpdateOneWithoutUserNestedInput
+  skills?: Prisma.UserSkillUpdateManyWithoutUserNestedInput
+  aiConfigurations?: Prisma.UserAIConfigurationUpdateManyWithoutUserNestedInput
+  aiPreference?: Prisma.UserAIPreferenceUpdateOneWithoutUserNestedInput
+  aiUsageLogs?: Prisma.AIUsageLogUpdateManyWithoutUserNestedInput
+  aIRequestReservations?: Prisma.AIRequestReservationUpdateManyWithoutUserNestedInput
+  mentorConversation?: Prisma.MentorConversationUpdateOneWithoutUserNestedInput
+  assessmentSessions?: Prisma.AssessmentSessionUpdateManyWithoutUserNestedInput
+  learningRoadmaps?: Prisma.LearningRoadmapUpdateManyWithoutUserNestedInput
+  practiceExercises?: Prisma.PracticeExerciseUpdateManyWithoutUserNestedInput
+  studyNotes?: Prisma.StudyNoteUpdateManyWithoutUserNestedInput
+  revisionCards?: Prisma.RevisionCardUpdateManyWithoutUserNestedInput
+  reminderPreference?: Prisma.ReminderPreferenceUpdateOneWithoutUserNestedInput
+  reminderDeliveries?: Prisma.ReminderDeliveryUpdateManyWithoutUserNestedInput
+  problemSolves?: Prisma.ProblemSolveUpdateManyWithoutUserNestedInput
+  followedSheets?: Prisma.FollowedSheetUpdateManyWithoutUserNestedInput
+  communityMemberships?: Prisma.CommunityMemberUpdateManyWithoutUserNestedInput
+  challengeEntries?: Prisma.ChallengeEntryUpdateManyWithoutUserNestedInput
+  interviewSessions?: Prisma.InterviewSessionUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCodingAccountsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  discordId?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.DeveloperProfileUncheckedUpdateOneWithoutUserNestedInput
+  skills?: Prisma.UserSkillUncheckedUpdateManyWithoutUserNestedInput
+  aiConfigurations?: Prisma.UserAIConfigurationUncheckedUpdateManyWithoutUserNestedInput
+  aiPreference?: Prisma.UserAIPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  aiUsageLogs?: Prisma.AIUsageLogUncheckedUpdateManyWithoutUserNestedInput
+  aIRequestReservations?: Prisma.AIRequestReservationUncheckedUpdateManyWithoutUserNestedInput
+  mentorConversation?: Prisma.MentorConversationUncheckedUpdateOneWithoutUserNestedInput
+  assessmentSessions?: Prisma.AssessmentSessionUncheckedUpdateManyWithoutUserNestedInput
+  learningRoadmaps?: Prisma.LearningRoadmapUncheckedUpdateManyWithoutUserNestedInput
+  practiceExercises?: Prisma.PracticeExerciseUncheckedUpdateManyWithoutUserNestedInput
+  studyNotes?: Prisma.StudyNoteUncheckedUpdateManyWithoutUserNestedInput
+  revisionCards?: Prisma.RevisionCardUncheckedUpdateManyWithoutUserNestedInput
+  reminderPreference?: Prisma.ReminderPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  reminderDeliveries?: Prisma.ReminderDeliveryUncheckedUpdateManyWithoutUserNestedInput
+  problemSolves?: Prisma.ProblemSolveUncheckedUpdateManyWithoutUserNestedInput
+  followedSheets?: Prisma.FollowedSheetUncheckedUpdateManyWithoutUserNestedInput
+  communityMemberships?: Prisma.CommunityMemberUncheckedUpdateManyWithoutUserNestedInput
+  challengeEntries?: Prisma.ChallengeEntryUncheckedUpdateManyWithoutUserNestedInput
+  interviewSessions?: Prisma.InterviewSessionUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutProblemSolvesInput = {
+  id?: string
+  discordId: string
+  username: string
+  displayName?: string | null
+  avatarUrl?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profile?: Prisma.DeveloperProfileCreateNestedOneWithoutUserInput
+  skills?: Prisma.UserSkillCreateNestedManyWithoutUserInput
+  aiConfigurations?: Prisma.UserAIConfigurationCreateNestedManyWithoutUserInput
+  aiPreference?: Prisma.UserAIPreferenceCreateNestedOneWithoutUserInput
+  aiUsageLogs?: Prisma.AIUsageLogCreateNestedManyWithoutUserInput
+  aIRequestReservations?: Prisma.AIRequestReservationCreateNestedManyWithoutUserInput
+  mentorConversation?: Prisma.MentorConversationCreateNestedOneWithoutUserInput
+  assessmentSessions?: Prisma.AssessmentSessionCreateNestedManyWithoutUserInput
+  learningRoadmaps?: Prisma.LearningRoadmapCreateNestedManyWithoutUserInput
+  practiceExercises?: Prisma.PracticeExerciseCreateNestedManyWithoutUserInput
+  studyNotes?: Prisma.StudyNoteCreateNestedManyWithoutUserInput
+  revisionCards?: Prisma.RevisionCardCreateNestedManyWithoutUserInput
+  reminderPreference?: Prisma.ReminderPreferenceCreateNestedOneWithoutUserInput
+  reminderDeliveries?: Prisma.ReminderDeliveryCreateNestedManyWithoutUserInput
+  codingAccounts?: Prisma.CodingPlatformAccountCreateNestedManyWithoutUserInput
+  followedSheets?: Prisma.FollowedSheetCreateNestedManyWithoutUserInput
+  communityMemberships?: Prisma.CommunityMemberCreateNestedManyWithoutUserInput
+  challengeEntries?: Prisma.ChallengeEntryCreateNestedManyWithoutUserInput
+  interviewSessions?: Prisma.InterviewSessionCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutProblemSolvesInput = {
+  id?: string
+  discordId: string
+  username: string
+  displayName?: string | null
+  avatarUrl?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profile?: Prisma.DeveloperProfileUncheckedCreateNestedOneWithoutUserInput
+  skills?: Prisma.UserSkillUncheckedCreateNestedManyWithoutUserInput
+  aiConfigurations?: Prisma.UserAIConfigurationUncheckedCreateNestedManyWithoutUserInput
+  aiPreference?: Prisma.UserAIPreferenceUncheckedCreateNestedOneWithoutUserInput
+  aiUsageLogs?: Prisma.AIUsageLogUncheckedCreateNestedManyWithoutUserInput
+  aIRequestReservations?: Prisma.AIRequestReservationUncheckedCreateNestedManyWithoutUserInput
+  mentorConversation?: Prisma.MentorConversationUncheckedCreateNestedOneWithoutUserInput
+  assessmentSessions?: Prisma.AssessmentSessionUncheckedCreateNestedManyWithoutUserInput
+  learningRoadmaps?: Prisma.LearningRoadmapUncheckedCreateNestedManyWithoutUserInput
+  practiceExercises?: Prisma.PracticeExerciseUncheckedCreateNestedManyWithoutUserInput
+  studyNotes?: Prisma.StudyNoteUncheckedCreateNestedManyWithoutUserInput
+  revisionCards?: Prisma.RevisionCardUncheckedCreateNestedManyWithoutUserInput
+  reminderPreference?: Prisma.ReminderPreferenceUncheckedCreateNestedOneWithoutUserInput
+  reminderDeliveries?: Prisma.ReminderDeliveryUncheckedCreateNestedManyWithoutUserInput
+  codingAccounts?: Prisma.CodingPlatformAccountUncheckedCreateNestedManyWithoutUserInput
+  followedSheets?: Prisma.FollowedSheetUncheckedCreateNestedManyWithoutUserInput
+  communityMemberships?: Prisma.CommunityMemberUncheckedCreateNestedManyWithoutUserInput
+  challengeEntries?: Prisma.ChallengeEntryUncheckedCreateNestedManyWithoutUserInput
+  interviewSessions?: Prisma.InterviewSessionUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutProblemSolvesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutProblemSolvesInput, Prisma.UserUncheckedCreateWithoutProblemSolvesInput>
+}
+
+export type UserUpsertWithoutProblemSolvesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutProblemSolvesInput, Prisma.UserUncheckedUpdateWithoutProblemSolvesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutProblemSolvesInput, Prisma.UserUncheckedCreateWithoutProblemSolvesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutProblemSolvesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutProblemSolvesInput, Prisma.UserUncheckedUpdateWithoutProblemSolvesInput>
+}
+
+export type UserUpdateWithoutProblemSolvesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  discordId?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.DeveloperProfileUpdateOneWithoutUserNestedInput
+  skills?: Prisma.UserSkillUpdateManyWithoutUserNestedInput
+  aiConfigurations?: Prisma.UserAIConfigurationUpdateManyWithoutUserNestedInput
+  aiPreference?: Prisma.UserAIPreferenceUpdateOneWithoutUserNestedInput
+  aiUsageLogs?: Prisma.AIUsageLogUpdateManyWithoutUserNestedInput
+  aIRequestReservations?: Prisma.AIRequestReservationUpdateManyWithoutUserNestedInput
+  mentorConversation?: Prisma.MentorConversationUpdateOneWithoutUserNestedInput
+  assessmentSessions?: Prisma.AssessmentSessionUpdateManyWithoutUserNestedInput
+  learningRoadmaps?: Prisma.LearningRoadmapUpdateManyWithoutUserNestedInput
+  practiceExercises?: Prisma.PracticeExerciseUpdateManyWithoutUserNestedInput
+  studyNotes?: Prisma.StudyNoteUpdateManyWithoutUserNestedInput
+  revisionCards?: Prisma.RevisionCardUpdateManyWithoutUserNestedInput
+  reminderPreference?: Prisma.ReminderPreferenceUpdateOneWithoutUserNestedInput
+  reminderDeliveries?: Prisma.ReminderDeliveryUpdateManyWithoutUserNestedInput
+  codingAccounts?: Prisma.CodingPlatformAccountUpdateManyWithoutUserNestedInput
+  followedSheets?: Prisma.FollowedSheetUpdateManyWithoutUserNestedInput
+  communityMemberships?: Prisma.CommunityMemberUpdateManyWithoutUserNestedInput
+  challengeEntries?: Prisma.ChallengeEntryUpdateManyWithoutUserNestedInput
+  interviewSessions?: Prisma.InterviewSessionUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutProblemSolvesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  discordId?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.DeveloperProfileUncheckedUpdateOneWithoutUserNestedInput
+  skills?: Prisma.UserSkillUncheckedUpdateManyWithoutUserNestedInput
+  aiConfigurations?: Prisma.UserAIConfigurationUncheckedUpdateManyWithoutUserNestedInput
+  aiPreference?: Prisma.UserAIPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  aiUsageLogs?: Prisma.AIUsageLogUncheckedUpdateManyWithoutUserNestedInput
+  aIRequestReservations?: Prisma.AIRequestReservationUncheckedUpdateManyWithoutUserNestedInput
+  mentorConversation?: Prisma.MentorConversationUncheckedUpdateOneWithoutUserNestedInput
+  assessmentSessions?: Prisma.AssessmentSessionUncheckedUpdateManyWithoutUserNestedInput
+  learningRoadmaps?: Prisma.LearningRoadmapUncheckedUpdateManyWithoutUserNestedInput
+  practiceExercises?: Prisma.PracticeExerciseUncheckedUpdateManyWithoutUserNestedInput
+  studyNotes?: Prisma.StudyNoteUncheckedUpdateManyWithoutUserNestedInput
+  revisionCards?: Prisma.RevisionCardUncheckedUpdateManyWithoutUserNestedInput
+  reminderPreference?: Prisma.ReminderPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  reminderDeliveries?: Prisma.ReminderDeliveryUncheckedUpdateManyWithoutUserNestedInput
+  codingAccounts?: Prisma.CodingPlatformAccountUncheckedUpdateManyWithoutUserNestedInput
+  followedSheets?: Prisma.FollowedSheetUncheckedUpdateManyWithoutUserNestedInput
+  communityMemberships?: Prisma.CommunityMemberUncheckedUpdateManyWithoutUserNestedInput
+  challengeEntries?: Prisma.ChallengeEntryUncheckedUpdateManyWithoutUserNestedInput
+  interviewSessions?: Prisma.InterviewSessionUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutFollowedSheetsInput = {
+  id?: string
+  discordId: string
+  username: string
+  displayName?: string | null
+  avatarUrl?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profile?: Prisma.DeveloperProfileCreateNestedOneWithoutUserInput
+  skills?: Prisma.UserSkillCreateNestedManyWithoutUserInput
+  aiConfigurations?: Prisma.UserAIConfigurationCreateNestedManyWithoutUserInput
+  aiPreference?: Prisma.UserAIPreferenceCreateNestedOneWithoutUserInput
+  aiUsageLogs?: Prisma.AIUsageLogCreateNestedManyWithoutUserInput
+  aIRequestReservations?: Prisma.AIRequestReservationCreateNestedManyWithoutUserInput
+  mentorConversation?: Prisma.MentorConversationCreateNestedOneWithoutUserInput
+  assessmentSessions?: Prisma.AssessmentSessionCreateNestedManyWithoutUserInput
+  learningRoadmaps?: Prisma.LearningRoadmapCreateNestedManyWithoutUserInput
+  practiceExercises?: Prisma.PracticeExerciseCreateNestedManyWithoutUserInput
+  studyNotes?: Prisma.StudyNoteCreateNestedManyWithoutUserInput
+  revisionCards?: Prisma.RevisionCardCreateNestedManyWithoutUserInput
+  reminderPreference?: Prisma.ReminderPreferenceCreateNestedOneWithoutUserInput
+  reminderDeliveries?: Prisma.ReminderDeliveryCreateNestedManyWithoutUserInput
+  codingAccounts?: Prisma.CodingPlatformAccountCreateNestedManyWithoutUserInput
+  problemSolves?: Prisma.ProblemSolveCreateNestedManyWithoutUserInput
+  communityMemberships?: Prisma.CommunityMemberCreateNestedManyWithoutUserInput
+  challengeEntries?: Prisma.ChallengeEntryCreateNestedManyWithoutUserInput
+  interviewSessions?: Prisma.InterviewSessionCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutFollowedSheetsInput = {
+  id?: string
+  discordId: string
+  username: string
+  displayName?: string | null
+  avatarUrl?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profile?: Prisma.DeveloperProfileUncheckedCreateNestedOneWithoutUserInput
+  skills?: Prisma.UserSkillUncheckedCreateNestedManyWithoutUserInput
+  aiConfigurations?: Prisma.UserAIConfigurationUncheckedCreateNestedManyWithoutUserInput
+  aiPreference?: Prisma.UserAIPreferenceUncheckedCreateNestedOneWithoutUserInput
+  aiUsageLogs?: Prisma.AIUsageLogUncheckedCreateNestedManyWithoutUserInput
+  aIRequestReservations?: Prisma.AIRequestReservationUncheckedCreateNestedManyWithoutUserInput
+  mentorConversation?: Prisma.MentorConversationUncheckedCreateNestedOneWithoutUserInput
+  assessmentSessions?: Prisma.AssessmentSessionUncheckedCreateNestedManyWithoutUserInput
+  learningRoadmaps?: Prisma.LearningRoadmapUncheckedCreateNestedManyWithoutUserInput
+  practiceExercises?: Prisma.PracticeExerciseUncheckedCreateNestedManyWithoutUserInput
+  studyNotes?: Prisma.StudyNoteUncheckedCreateNestedManyWithoutUserInput
+  revisionCards?: Prisma.RevisionCardUncheckedCreateNestedManyWithoutUserInput
+  reminderPreference?: Prisma.ReminderPreferenceUncheckedCreateNestedOneWithoutUserInput
+  reminderDeliveries?: Prisma.ReminderDeliveryUncheckedCreateNestedManyWithoutUserInput
+  codingAccounts?: Prisma.CodingPlatformAccountUncheckedCreateNestedManyWithoutUserInput
+  problemSolves?: Prisma.ProblemSolveUncheckedCreateNestedManyWithoutUserInput
+  communityMemberships?: Prisma.CommunityMemberUncheckedCreateNestedManyWithoutUserInput
+  challengeEntries?: Prisma.ChallengeEntryUncheckedCreateNestedManyWithoutUserInput
+  interviewSessions?: Prisma.InterviewSessionUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutFollowedSheetsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutFollowedSheetsInput, Prisma.UserUncheckedCreateWithoutFollowedSheetsInput>
+}
+
+export type UserUpsertWithoutFollowedSheetsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutFollowedSheetsInput, Prisma.UserUncheckedUpdateWithoutFollowedSheetsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutFollowedSheetsInput, Prisma.UserUncheckedCreateWithoutFollowedSheetsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutFollowedSheetsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutFollowedSheetsInput, Prisma.UserUncheckedUpdateWithoutFollowedSheetsInput>
+}
+
+export type UserUpdateWithoutFollowedSheetsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  discordId?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.DeveloperProfileUpdateOneWithoutUserNestedInput
+  skills?: Prisma.UserSkillUpdateManyWithoutUserNestedInput
+  aiConfigurations?: Prisma.UserAIConfigurationUpdateManyWithoutUserNestedInput
+  aiPreference?: Prisma.UserAIPreferenceUpdateOneWithoutUserNestedInput
+  aiUsageLogs?: Prisma.AIUsageLogUpdateManyWithoutUserNestedInput
+  aIRequestReservations?: Prisma.AIRequestReservationUpdateManyWithoutUserNestedInput
+  mentorConversation?: Prisma.MentorConversationUpdateOneWithoutUserNestedInput
+  assessmentSessions?: Prisma.AssessmentSessionUpdateManyWithoutUserNestedInput
+  learningRoadmaps?: Prisma.LearningRoadmapUpdateManyWithoutUserNestedInput
+  practiceExercises?: Prisma.PracticeExerciseUpdateManyWithoutUserNestedInput
+  studyNotes?: Prisma.StudyNoteUpdateManyWithoutUserNestedInput
+  revisionCards?: Prisma.RevisionCardUpdateManyWithoutUserNestedInput
+  reminderPreference?: Prisma.ReminderPreferenceUpdateOneWithoutUserNestedInput
+  reminderDeliveries?: Prisma.ReminderDeliveryUpdateManyWithoutUserNestedInput
+  codingAccounts?: Prisma.CodingPlatformAccountUpdateManyWithoutUserNestedInput
+  problemSolves?: Prisma.ProblemSolveUpdateManyWithoutUserNestedInput
+  communityMemberships?: Prisma.CommunityMemberUpdateManyWithoutUserNestedInput
+  challengeEntries?: Prisma.ChallengeEntryUpdateManyWithoutUserNestedInput
+  interviewSessions?: Prisma.InterviewSessionUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutFollowedSheetsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  discordId?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.DeveloperProfileUncheckedUpdateOneWithoutUserNestedInput
+  skills?: Prisma.UserSkillUncheckedUpdateManyWithoutUserNestedInput
+  aiConfigurations?: Prisma.UserAIConfigurationUncheckedUpdateManyWithoutUserNestedInput
+  aiPreference?: Prisma.UserAIPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  aiUsageLogs?: Prisma.AIUsageLogUncheckedUpdateManyWithoutUserNestedInput
+  aIRequestReservations?: Prisma.AIRequestReservationUncheckedUpdateManyWithoutUserNestedInput
+  mentorConversation?: Prisma.MentorConversationUncheckedUpdateOneWithoutUserNestedInput
+  assessmentSessions?: Prisma.AssessmentSessionUncheckedUpdateManyWithoutUserNestedInput
+  learningRoadmaps?: Prisma.LearningRoadmapUncheckedUpdateManyWithoutUserNestedInput
+  practiceExercises?: Prisma.PracticeExerciseUncheckedUpdateManyWithoutUserNestedInput
+  studyNotes?: Prisma.StudyNoteUncheckedUpdateManyWithoutUserNestedInput
+  revisionCards?: Prisma.RevisionCardUncheckedUpdateManyWithoutUserNestedInput
+  reminderPreference?: Prisma.ReminderPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  reminderDeliveries?: Prisma.ReminderDeliveryUncheckedUpdateManyWithoutUserNestedInput
+  codingAccounts?: Prisma.CodingPlatformAccountUncheckedUpdateManyWithoutUserNestedInput
+  problemSolves?: Prisma.ProblemSolveUncheckedUpdateManyWithoutUserNestedInput
+  communityMemberships?: Prisma.CommunityMemberUncheckedUpdateManyWithoutUserNestedInput
+  challengeEntries?: Prisma.ChallengeEntryUncheckedUpdateManyWithoutUserNestedInput
+  interviewSessions?: Prisma.InterviewSessionUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutCommunityMembershipsInput = {
+  id?: string
+  discordId: string
+  username: string
+  displayName?: string | null
+  avatarUrl?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profile?: Prisma.DeveloperProfileCreateNestedOneWithoutUserInput
+  skills?: Prisma.UserSkillCreateNestedManyWithoutUserInput
+  aiConfigurations?: Prisma.UserAIConfigurationCreateNestedManyWithoutUserInput
+  aiPreference?: Prisma.UserAIPreferenceCreateNestedOneWithoutUserInput
+  aiUsageLogs?: Prisma.AIUsageLogCreateNestedManyWithoutUserInput
+  aIRequestReservations?: Prisma.AIRequestReservationCreateNestedManyWithoutUserInput
+  mentorConversation?: Prisma.MentorConversationCreateNestedOneWithoutUserInput
+  assessmentSessions?: Prisma.AssessmentSessionCreateNestedManyWithoutUserInput
+  learningRoadmaps?: Prisma.LearningRoadmapCreateNestedManyWithoutUserInput
+  practiceExercises?: Prisma.PracticeExerciseCreateNestedManyWithoutUserInput
+  studyNotes?: Prisma.StudyNoteCreateNestedManyWithoutUserInput
+  revisionCards?: Prisma.RevisionCardCreateNestedManyWithoutUserInput
+  reminderPreference?: Prisma.ReminderPreferenceCreateNestedOneWithoutUserInput
+  reminderDeliveries?: Prisma.ReminderDeliveryCreateNestedManyWithoutUserInput
+  codingAccounts?: Prisma.CodingPlatformAccountCreateNestedManyWithoutUserInput
+  problemSolves?: Prisma.ProblemSolveCreateNestedManyWithoutUserInput
+  followedSheets?: Prisma.FollowedSheetCreateNestedManyWithoutUserInput
+  challengeEntries?: Prisma.ChallengeEntryCreateNestedManyWithoutUserInput
+  interviewSessions?: Prisma.InterviewSessionCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutCommunityMembershipsInput = {
+  id?: string
+  discordId: string
+  username: string
+  displayName?: string | null
+  avatarUrl?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profile?: Prisma.DeveloperProfileUncheckedCreateNestedOneWithoutUserInput
+  skills?: Prisma.UserSkillUncheckedCreateNestedManyWithoutUserInput
+  aiConfigurations?: Prisma.UserAIConfigurationUncheckedCreateNestedManyWithoutUserInput
+  aiPreference?: Prisma.UserAIPreferenceUncheckedCreateNestedOneWithoutUserInput
+  aiUsageLogs?: Prisma.AIUsageLogUncheckedCreateNestedManyWithoutUserInput
+  aIRequestReservations?: Prisma.AIRequestReservationUncheckedCreateNestedManyWithoutUserInput
+  mentorConversation?: Prisma.MentorConversationUncheckedCreateNestedOneWithoutUserInput
+  assessmentSessions?: Prisma.AssessmentSessionUncheckedCreateNestedManyWithoutUserInput
+  learningRoadmaps?: Prisma.LearningRoadmapUncheckedCreateNestedManyWithoutUserInput
+  practiceExercises?: Prisma.PracticeExerciseUncheckedCreateNestedManyWithoutUserInput
+  studyNotes?: Prisma.StudyNoteUncheckedCreateNestedManyWithoutUserInput
+  revisionCards?: Prisma.RevisionCardUncheckedCreateNestedManyWithoutUserInput
+  reminderPreference?: Prisma.ReminderPreferenceUncheckedCreateNestedOneWithoutUserInput
+  reminderDeliveries?: Prisma.ReminderDeliveryUncheckedCreateNestedManyWithoutUserInput
+  codingAccounts?: Prisma.CodingPlatformAccountUncheckedCreateNestedManyWithoutUserInput
+  problemSolves?: Prisma.ProblemSolveUncheckedCreateNestedManyWithoutUserInput
+  followedSheets?: Prisma.FollowedSheetUncheckedCreateNestedManyWithoutUserInput
+  challengeEntries?: Prisma.ChallengeEntryUncheckedCreateNestedManyWithoutUserInput
+  interviewSessions?: Prisma.InterviewSessionUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutCommunityMembershipsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCommunityMembershipsInput, Prisma.UserUncheckedCreateWithoutCommunityMembershipsInput>
+}
+
+export type UserUpsertWithoutCommunityMembershipsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCommunityMembershipsInput, Prisma.UserUncheckedUpdateWithoutCommunityMembershipsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCommunityMembershipsInput, Prisma.UserUncheckedCreateWithoutCommunityMembershipsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCommunityMembershipsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCommunityMembershipsInput, Prisma.UserUncheckedUpdateWithoutCommunityMembershipsInput>
+}
+
+export type UserUpdateWithoutCommunityMembershipsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  discordId?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.DeveloperProfileUpdateOneWithoutUserNestedInput
+  skills?: Prisma.UserSkillUpdateManyWithoutUserNestedInput
+  aiConfigurations?: Prisma.UserAIConfigurationUpdateManyWithoutUserNestedInput
+  aiPreference?: Prisma.UserAIPreferenceUpdateOneWithoutUserNestedInput
+  aiUsageLogs?: Prisma.AIUsageLogUpdateManyWithoutUserNestedInput
+  aIRequestReservations?: Prisma.AIRequestReservationUpdateManyWithoutUserNestedInput
+  mentorConversation?: Prisma.MentorConversationUpdateOneWithoutUserNestedInput
+  assessmentSessions?: Prisma.AssessmentSessionUpdateManyWithoutUserNestedInput
+  learningRoadmaps?: Prisma.LearningRoadmapUpdateManyWithoutUserNestedInput
+  practiceExercises?: Prisma.PracticeExerciseUpdateManyWithoutUserNestedInput
+  studyNotes?: Prisma.StudyNoteUpdateManyWithoutUserNestedInput
+  revisionCards?: Prisma.RevisionCardUpdateManyWithoutUserNestedInput
+  reminderPreference?: Prisma.ReminderPreferenceUpdateOneWithoutUserNestedInput
+  reminderDeliveries?: Prisma.ReminderDeliveryUpdateManyWithoutUserNestedInput
+  codingAccounts?: Prisma.CodingPlatformAccountUpdateManyWithoutUserNestedInput
+  problemSolves?: Prisma.ProblemSolveUpdateManyWithoutUserNestedInput
+  followedSheets?: Prisma.FollowedSheetUpdateManyWithoutUserNestedInput
+  challengeEntries?: Prisma.ChallengeEntryUpdateManyWithoutUserNestedInput
+  interviewSessions?: Prisma.InterviewSessionUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCommunityMembershipsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  discordId?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.DeveloperProfileUncheckedUpdateOneWithoutUserNestedInput
+  skills?: Prisma.UserSkillUncheckedUpdateManyWithoutUserNestedInput
+  aiConfigurations?: Prisma.UserAIConfigurationUncheckedUpdateManyWithoutUserNestedInput
+  aiPreference?: Prisma.UserAIPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  aiUsageLogs?: Prisma.AIUsageLogUncheckedUpdateManyWithoutUserNestedInput
+  aIRequestReservations?: Prisma.AIRequestReservationUncheckedUpdateManyWithoutUserNestedInput
+  mentorConversation?: Prisma.MentorConversationUncheckedUpdateOneWithoutUserNestedInput
+  assessmentSessions?: Prisma.AssessmentSessionUncheckedUpdateManyWithoutUserNestedInput
+  learningRoadmaps?: Prisma.LearningRoadmapUncheckedUpdateManyWithoutUserNestedInput
+  practiceExercises?: Prisma.PracticeExerciseUncheckedUpdateManyWithoutUserNestedInput
+  studyNotes?: Prisma.StudyNoteUncheckedUpdateManyWithoutUserNestedInput
+  revisionCards?: Prisma.RevisionCardUncheckedUpdateManyWithoutUserNestedInput
+  reminderPreference?: Prisma.ReminderPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  reminderDeliveries?: Prisma.ReminderDeliveryUncheckedUpdateManyWithoutUserNestedInput
+  codingAccounts?: Prisma.CodingPlatformAccountUncheckedUpdateManyWithoutUserNestedInput
+  problemSolves?: Prisma.ProblemSolveUncheckedUpdateManyWithoutUserNestedInput
+  followedSheets?: Prisma.FollowedSheetUncheckedUpdateManyWithoutUserNestedInput
+  challengeEntries?: Prisma.ChallengeEntryUncheckedUpdateManyWithoutUserNestedInput
+  interviewSessions?: Prisma.InterviewSessionUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutChallengeEntriesInput = {
+  id?: string
+  discordId: string
+  username: string
+  displayName?: string | null
+  avatarUrl?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profile?: Prisma.DeveloperProfileCreateNestedOneWithoutUserInput
+  skills?: Prisma.UserSkillCreateNestedManyWithoutUserInput
+  aiConfigurations?: Prisma.UserAIConfigurationCreateNestedManyWithoutUserInput
+  aiPreference?: Prisma.UserAIPreferenceCreateNestedOneWithoutUserInput
+  aiUsageLogs?: Prisma.AIUsageLogCreateNestedManyWithoutUserInput
+  aIRequestReservations?: Prisma.AIRequestReservationCreateNestedManyWithoutUserInput
+  mentorConversation?: Prisma.MentorConversationCreateNestedOneWithoutUserInput
+  assessmentSessions?: Prisma.AssessmentSessionCreateNestedManyWithoutUserInput
+  learningRoadmaps?: Prisma.LearningRoadmapCreateNestedManyWithoutUserInput
+  practiceExercises?: Prisma.PracticeExerciseCreateNestedManyWithoutUserInput
+  studyNotes?: Prisma.StudyNoteCreateNestedManyWithoutUserInput
+  revisionCards?: Prisma.RevisionCardCreateNestedManyWithoutUserInput
+  reminderPreference?: Prisma.ReminderPreferenceCreateNestedOneWithoutUserInput
+  reminderDeliveries?: Prisma.ReminderDeliveryCreateNestedManyWithoutUserInput
+  codingAccounts?: Prisma.CodingPlatformAccountCreateNestedManyWithoutUserInput
+  problemSolves?: Prisma.ProblemSolveCreateNestedManyWithoutUserInput
+  followedSheets?: Prisma.FollowedSheetCreateNestedManyWithoutUserInput
+  communityMemberships?: Prisma.CommunityMemberCreateNestedManyWithoutUserInput
+  interviewSessions?: Prisma.InterviewSessionCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutChallengeEntriesInput = {
+  id?: string
+  discordId: string
+  username: string
+  displayName?: string | null
+  avatarUrl?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profile?: Prisma.DeveloperProfileUncheckedCreateNestedOneWithoutUserInput
+  skills?: Prisma.UserSkillUncheckedCreateNestedManyWithoutUserInput
+  aiConfigurations?: Prisma.UserAIConfigurationUncheckedCreateNestedManyWithoutUserInput
+  aiPreference?: Prisma.UserAIPreferenceUncheckedCreateNestedOneWithoutUserInput
+  aiUsageLogs?: Prisma.AIUsageLogUncheckedCreateNestedManyWithoutUserInput
+  aIRequestReservations?: Prisma.AIRequestReservationUncheckedCreateNestedManyWithoutUserInput
+  mentorConversation?: Prisma.MentorConversationUncheckedCreateNestedOneWithoutUserInput
+  assessmentSessions?: Prisma.AssessmentSessionUncheckedCreateNestedManyWithoutUserInput
+  learningRoadmaps?: Prisma.LearningRoadmapUncheckedCreateNestedManyWithoutUserInput
+  practiceExercises?: Prisma.PracticeExerciseUncheckedCreateNestedManyWithoutUserInput
+  studyNotes?: Prisma.StudyNoteUncheckedCreateNestedManyWithoutUserInput
+  revisionCards?: Prisma.RevisionCardUncheckedCreateNestedManyWithoutUserInput
+  reminderPreference?: Prisma.ReminderPreferenceUncheckedCreateNestedOneWithoutUserInput
+  reminderDeliveries?: Prisma.ReminderDeliveryUncheckedCreateNestedManyWithoutUserInput
+  codingAccounts?: Prisma.CodingPlatformAccountUncheckedCreateNestedManyWithoutUserInput
+  problemSolves?: Prisma.ProblemSolveUncheckedCreateNestedManyWithoutUserInput
+  followedSheets?: Prisma.FollowedSheetUncheckedCreateNestedManyWithoutUserInput
+  communityMemberships?: Prisma.CommunityMemberUncheckedCreateNestedManyWithoutUserInput
+  interviewSessions?: Prisma.InterviewSessionUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutChallengeEntriesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutChallengeEntriesInput, Prisma.UserUncheckedCreateWithoutChallengeEntriesInput>
+}
+
+export type UserUpsertWithoutChallengeEntriesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutChallengeEntriesInput, Prisma.UserUncheckedUpdateWithoutChallengeEntriesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutChallengeEntriesInput, Prisma.UserUncheckedCreateWithoutChallengeEntriesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutChallengeEntriesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutChallengeEntriesInput, Prisma.UserUncheckedUpdateWithoutChallengeEntriesInput>
+}
+
+export type UserUpdateWithoutChallengeEntriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  discordId?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.DeveloperProfileUpdateOneWithoutUserNestedInput
+  skills?: Prisma.UserSkillUpdateManyWithoutUserNestedInput
+  aiConfigurations?: Prisma.UserAIConfigurationUpdateManyWithoutUserNestedInput
+  aiPreference?: Prisma.UserAIPreferenceUpdateOneWithoutUserNestedInput
+  aiUsageLogs?: Prisma.AIUsageLogUpdateManyWithoutUserNestedInput
+  aIRequestReservations?: Prisma.AIRequestReservationUpdateManyWithoutUserNestedInput
+  mentorConversation?: Prisma.MentorConversationUpdateOneWithoutUserNestedInput
+  assessmentSessions?: Prisma.AssessmentSessionUpdateManyWithoutUserNestedInput
+  learningRoadmaps?: Prisma.LearningRoadmapUpdateManyWithoutUserNestedInput
+  practiceExercises?: Prisma.PracticeExerciseUpdateManyWithoutUserNestedInput
+  studyNotes?: Prisma.StudyNoteUpdateManyWithoutUserNestedInput
+  revisionCards?: Prisma.RevisionCardUpdateManyWithoutUserNestedInput
+  reminderPreference?: Prisma.ReminderPreferenceUpdateOneWithoutUserNestedInput
+  reminderDeliveries?: Prisma.ReminderDeliveryUpdateManyWithoutUserNestedInput
+  codingAccounts?: Prisma.CodingPlatformAccountUpdateManyWithoutUserNestedInput
+  problemSolves?: Prisma.ProblemSolveUpdateManyWithoutUserNestedInput
+  followedSheets?: Prisma.FollowedSheetUpdateManyWithoutUserNestedInput
+  communityMemberships?: Prisma.CommunityMemberUpdateManyWithoutUserNestedInput
+  interviewSessions?: Prisma.InterviewSessionUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutChallengeEntriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  discordId?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.DeveloperProfileUncheckedUpdateOneWithoutUserNestedInput
+  skills?: Prisma.UserSkillUncheckedUpdateManyWithoutUserNestedInput
+  aiConfigurations?: Prisma.UserAIConfigurationUncheckedUpdateManyWithoutUserNestedInput
+  aiPreference?: Prisma.UserAIPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  aiUsageLogs?: Prisma.AIUsageLogUncheckedUpdateManyWithoutUserNestedInput
+  aIRequestReservations?: Prisma.AIRequestReservationUncheckedUpdateManyWithoutUserNestedInput
+  mentorConversation?: Prisma.MentorConversationUncheckedUpdateOneWithoutUserNestedInput
+  assessmentSessions?: Prisma.AssessmentSessionUncheckedUpdateManyWithoutUserNestedInput
+  learningRoadmaps?: Prisma.LearningRoadmapUncheckedUpdateManyWithoutUserNestedInput
+  practiceExercises?: Prisma.PracticeExerciseUncheckedUpdateManyWithoutUserNestedInput
+  studyNotes?: Prisma.StudyNoteUncheckedUpdateManyWithoutUserNestedInput
+  revisionCards?: Prisma.RevisionCardUncheckedUpdateManyWithoutUserNestedInput
+  reminderPreference?: Prisma.ReminderPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  reminderDeliveries?: Prisma.ReminderDeliveryUncheckedUpdateManyWithoutUserNestedInput
+  codingAccounts?: Prisma.CodingPlatformAccountUncheckedUpdateManyWithoutUserNestedInput
+  problemSolves?: Prisma.ProblemSolveUncheckedUpdateManyWithoutUserNestedInput
+  followedSheets?: Prisma.FollowedSheetUncheckedUpdateManyWithoutUserNestedInput
+  communityMemberships?: Prisma.CommunityMemberUncheckedUpdateManyWithoutUserNestedInput
+  interviewSessions?: Prisma.InterviewSessionUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutInterviewSessionsInput = {
+  id?: string
+  discordId: string
+  username: string
+  displayName?: string | null
+  avatarUrl?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profile?: Prisma.DeveloperProfileCreateNestedOneWithoutUserInput
+  skills?: Prisma.UserSkillCreateNestedManyWithoutUserInput
+  aiConfigurations?: Prisma.UserAIConfigurationCreateNestedManyWithoutUserInput
+  aiPreference?: Prisma.UserAIPreferenceCreateNestedOneWithoutUserInput
+  aiUsageLogs?: Prisma.AIUsageLogCreateNestedManyWithoutUserInput
+  aIRequestReservations?: Prisma.AIRequestReservationCreateNestedManyWithoutUserInput
+  mentorConversation?: Prisma.MentorConversationCreateNestedOneWithoutUserInput
+  assessmentSessions?: Prisma.AssessmentSessionCreateNestedManyWithoutUserInput
+  learningRoadmaps?: Prisma.LearningRoadmapCreateNestedManyWithoutUserInput
+  practiceExercises?: Prisma.PracticeExerciseCreateNestedManyWithoutUserInput
+  studyNotes?: Prisma.StudyNoteCreateNestedManyWithoutUserInput
+  revisionCards?: Prisma.RevisionCardCreateNestedManyWithoutUserInput
+  reminderPreference?: Prisma.ReminderPreferenceCreateNestedOneWithoutUserInput
+  reminderDeliveries?: Prisma.ReminderDeliveryCreateNestedManyWithoutUserInput
+  codingAccounts?: Prisma.CodingPlatformAccountCreateNestedManyWithoutUserInput
+  problemSolves?: Prisma.ProblemSolveCreateNestedManyWithoutUserInput
+  followedSheets?: Prisma.FollowedSheetCreateNestedManyWithoutUserInput
+  communityMemberships?: Prisma.CommunityMemberCreateNestedManyWithoutUserInput
+  challengeEntries?: Prisma.ChallengeEntryCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutInterviewSessionsInput = {
+  id?: string
+  discordId: string
+  username: string
+  displayName?: string | null
+  avatarUrl?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profile?: Prisma.DeveloperProfileUncheckedCreateNestedOneWithoutUserInput
+  skills?: Prisma.UserSkillUncheckedCreateNestedManyWithoutUserInput
+  aiConfigurations?: Prisma.UserAIConfigurationUncheckedCreateNestedManyWithoutUserInput
+  aiPreference?: Prisma.UserAIPreferenceUncheckedCreateNestedOneWithoutUserInput
+  aiUsageLogs?: Prisma.AIUsageLogUncheckedCreateNestedManyWithoutUserInput
+  aIRequestReservations?: Prisma.AIRequestReservationUncheckedCreateNestedManyWithoutUserInput
+  mentorConversation?: Prisma.MentorConversationUncheckedCreateNestedOneWithoutUserInput
+  assessmentSessions?: Prisma.AssessmentSessionUncheckedCreateNestedManyWithoutUserInput
+  learningRoadmaps?: Prisma.LearningRoadmapUncheckedCreateNestedManyWithoutUserInput
+  practiceExercises?: Prisma.PracticeExerciseUncheckedCreateNestedManyWithoutUserInput
+  studyNotes?: Prisma.StudyNoteUncheckedCreateNestedManyWithoutUserInput
+  revisionCards?: Prisma.RevisionCardUncheckedCreateNestedManyWithoutUserInput
+  reminderPreference?: Prisma.ReminderPreferenceUncheckedCreateNestedOneWithoutUserInput
+  reminderDeliveries?: Prisma.ReminderDeliveryUncheckedCreateNestedManyWithoutUserInput
+  codingAccounts?: Prisma.CodingPlatformAccountUncheckedCreateNestedManyWithoutUserInput
+  problemSolves?: Prisma.ProblemSolveUncheckedCreateNestedManyWithoutUserInput
+  followedSheets?: Prisma.FollowedSheetUncheckedCreateNestedManyWithoutUserInput
+  communityMemberships?: Prisma.CommunityMemberUncheckedCreateNestedManyWithoutUserInput
+  challengeEntries?: Prisma.ChallengeEntryUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutInterviewSessionsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutInterviewSessionsInput, Prisma.UserUncheckedCreateWithoutInterviewSessionsInput>
+}
+
+export type UserUpsertWithoutInterviewSessionsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutInterviewSessionsInput, Prisma.UserUncheckedUpdateWithoutInterviewSessionsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutInterviewSessionsInput, Prisma.UserUncheckedCreateWithoutInterviewSessionsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutInterviewSessionsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutInterviewSessionsInput, Prisma.UserUncheckedUpdateWithoutInterviewSessionsInput>
+}
+
+export type UserUpdateWithoutInterviewSessionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  discordId?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.DeveloperProfileUpdateOneWithoutUserNestedInput
+  skills?: Prisma.UserSkillUpdateManyWithoutUserNestedInput
+  aiConfigurations?: Prisma.UserAIConfigurationUpdateManyWithoutUserNestedInput
+  aiPreference?: Prisma.UserAIPreferenceUpdateOneWithoutUserNestedInput
+  aiUsageLogs?: Prisma.AIUsageLogUpdateManyWithoutUserNestedInput
+  aIRequestReservations?: Prisma.AIRequestReservationUpdateManyWithoutUserNestedInput
+  mentorConversation?: Prisma.MentorConversationUpdateOneWithoutUserNestedInput
+  assessmentSessions?: Prisma.AssessmentSessionUpdateManyWithoutUserNestedInput
+  learningRoadmaps?: Prisma.LearningRoadmapUpdateManyWithoutUserNestedInput
+  practiceExercises?: Prisma.PracticeExerciseUpdateManyWithoutUserNestedInput
+  studyNotes?: Prisma.StudyNoteUpdateManyWithoutUserNestedInput
+  revisionCards?: Prisma.RevisionCardUpdateManyWithoutUserNestedInput
+  reminderPreference?: Prisma.ReminderPreferenceUpdateOneWithoutUserNestedInput
+  reminderDeliveries?: Prisma.ReminderDeliveryUpdateManyWithoutUserNestedInput
+  codingAccounts?: Prisma.CodingPlatformAccountUpdateManyWithoutUserNestedInput
+  problemSolves?: Prisma.ProblemSolveUpdateManyWithoutUserNestedInput
+  followedSheets?: Prisma.FollowedSheetUpdateManyWithoutUserNestedInput
+  communityMemberships?: Prisma.CommunityMemberUpdateManyWithoutUserNestedInput
+  challengeEntries?: Prisma.ChallengeEntryUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutInterviewSessionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  discordId?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.DeveloperProfileUncheckedUpdateOneWithoutUserNestedInput
+  skills?: Prisma.UserSkillUncheckedUpdateManyWithoutUserNestedInput
+  aiConfigurations?: Prisma.UserAIConfigurationUncheckedUpdateManyWithoutUserNestedInput
+  aiPreference?: Prisma.UserAIPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  aiUsageLogs?: Prisma.AIUsageLogUncheckedUpdateManyWithoutUserNestedInput
+  aIRequestReservations?: Prisma.AIRequestReservationUncheckedUpdateManyWithoutUserNestedInput
+  mentorConversation?: Prisma.MentorConversationUncheckedUpdateOneWithoutUserNestedInput
+  assessmentSessions?: Prisma.AssessmentSessionUncheckedUpdateManyWithoutUserNestedInput
+  learningRoadmaps?: Prisma.LearningRoadmapUncheckedUpdateManyWithoutUserNestedInput
+  practiceExercises?: Prisma.PracticeExerciseUncheckedUpdateManyWithoutUserNestedInput
+  studyNotes?: Prisma.StudyNoteUncheckedUpdateManyWithoutUserNestedInput
+  revisionCards?: Prisma.RevisionCardUncheckedUpdateManyWithoutUserNestedInput
+  reminderPreference?: Prisma.ReminderPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  reminderDeliveries?: Prisma.ReminderDeliveryUncheckedUpdateManyWithoutUserNestedInput
+  codingAccounts?: Prisma.CodingPlatformAccountUncheckedUpdateManyWithoutUserNestedInput
+  problemSolves?: Prisma.ProblemSolveUncheckedUpdateManyWithoutUserNestedInput
+  followedSheets?: Prisma.FollowedSheetUncheckedUpdateManyWithoutUserNestedInput
+  communityMemberships?: Prisma.CommunityMemberUncheckedUpdateManyWithoutUserNestedInput
+  challengeEntries?: Prisma.ChallengeEntryUncheckedUpdateManyWithoutUserNestedInput
 }
 
 
@@ -1275,6 +3543,17 @@ export type UserCountOutputType = {
   aiUsageLogs: number
   aIRequestReservations: number
   assessmentSessions: number
+  learningRoadmaps: number
+  practiceExercises: number
+  studyNotes: number
+  revisionCards: number
+  reminderDeliveries: number
+  codingAccounts: number
+  problemSolves: number
+  followedSheets: number
+  communityMemberships: number
+  challengeEntries: number
+  interviewSessions: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1283,6 +3562,17 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   aiUsageLogs?: boolean | UserCountOutputTypeCountAiUsageLogsArgs
   aIRequestReservations?: boolean | UserCountOutputTypeCountAIRequestReservationsArgs
   assessmentSessions?: boolean | UserCountOutputTypeCountAssessmentSessionsArgs
+  learningRoadmaps?: boolean | UserCountOutputTypeCountLearningRoadmapsArgs
+  practiceExercises?: boolean | UserCountOutputTypeCountPracticeExercisesArgs
+  studyNotes?: boolean | UserCountOutputTypeCountStudyNotesArgs
+  revisionCards?: boolean | UserCountOutputTypeCountRevisionCardsArgs
+  reminderDeliveries?: boolean | UserCountOutputTypeCountReminderDeliveriesArgs
+  codingAccounts?: boolean | UserCountOutputTypeCountCodingAccountsArgs
+  problemSolves?: boolean | UserCountOutputTypeCountProblemSolvesArgs
+  followedSheets?: boolean | UserCountOutputTypeCountFollowedSheetsArgs
+  communityMemberships?: boolean | UserCountOutputTypeCountCommunityMembershipsArgs
+  challengeEntries?: boolean | UserCountOutputTypeCountChallengeEntriesArgs
+  interviewSessions?: boolean | UserCountOutputTypeCountInterviewSessionsArgs
 }
 
 /**
@@ -1330,6 +3620,83 @@ export type UserCountOutputTypeCountAssessmentSessionsArgs<ExtArgs extends runti
   where?: Prisma.AssessmentSessionWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountLearningRoadmapsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.LearningRoadmapWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountPracticeExercisesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PracticeExerciseWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountStudyNotesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StudyNoteWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountRevisionCardsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.RevisionCardWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountReminderDeliveriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ReminderDeliveryWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCodingAccountsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CodingPlatformAccountWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountProblemSolvesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ProblemSolveWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountFollowedSheetsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.FollowedSheetWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCommunityMembershipsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CommunityMemberWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountChallengeEntriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ChallengeEntryWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountInterviewSessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.InterviewSessionWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1348,6 +3715,18 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   aIRequestReservations?: boolean | Prisma.User$aIRequestReservationsArgs<ExtArgs>
   mentorConversation?: boolean | Prisma.User$mentorConversationArgs<ExtArgs>
   assessmentSessions?: boolean | Prisma.User$assessmentSessionsArgs<ExtArgs>
+  learningRoadmaps?: boolean | Prisma.User$learningRoadmapsArgs<ExtArgs>
+  practiceExercises?: boolean | Prisma.User$practiceExercisesArgs<ExtArgs>
+  studyNotes?: boolean | Prisma.User$studyNotesArgs<ExtArgs>
+  revisionCards?: boolean | Prisma.User$revisionCardsArgs<ExtArgs>
+  reminderPreference?: boolean | Prisma.User$reminderPreferenceArgs<ExtArgs>
+  reminderDeliveries?: boolean | Prisma.User$reminderDeliveriesArgs<ExtArgs>
+  codingAccounts?: boolean | Prisma.User$codingAccountsArgs<ExtArgs>
+  problemSolves?: boolean | Prisma.User$problemSolvesArgs<ExtArgs>
+  followedSheets?: boolean | Prisma.User$followedSheetsArgs<ExtArgs>
+  communityMemberships?: boolean | Prisma.User$communityMembershipsArgs<ExtArgs>
+  challengeEntries?: boolean | Prisma.User$challengeEntriesArgs<ExtArgs>
+  interviewSessions?: boolean | Prisma.User$interviewSessionsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -1394,6 +3773,18 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   aIRequestReservations?: boolean | Prisma.User$aIRequestReservationsArgs<ExtArgs>
   mentorConversation?: boolean | Prisma.User$mentorConversationArgs<ExtArgs>
   assessmentSessions?: boolean | Prisma.User$assessmentSessionsArgs<ExtArgs>
+  learningRoadmaps?: boolean | Prisma.User$learningRoadmapsArgs<ExtArgs>
+  practiceExercises?: boolean | Prisma.User$practiceExercisesArgs<ExtArgs>
+  studyNotes?: boolean | Prisma.User$studyNotesArgs<ExtArgs>
+  revisionCards?: boolean | Prisma.User$revisionCardsArgs<ExtArgs>
+  reminderPreference?: boolean | Prisma.User$reminderPreferenceArgs<ExtArgs>
+  reminderDeliveries?: boolean | Prisma.User$reminderDeliveriesArgs<ExtArgs>
+  codingAccounts?: boolean | Prisma.User$codingAccountsArgs<ExtArgs>
+  problemSolves?: boolean | Prisma.User$problemSolvesArgs<ExtArgs>
+  followedSheets?: boolean | Prisma.User$followedSheetsArgs<ExtArgs>
+  communityMemberships?: boolean | Prisma.User$communityMembershipsArgs<ExtArgs>
+  challengeEntries?: boolean | Prisma.User$challengeEntriesArgs<ExtArgs>
+  interviewSessions?: boolean | Prisma.User$interviewSessionsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1410,6 +3801,18 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     aIRequestReservations: Prisma.$AIRequestReservationPayload<ExtArgs>[]
     mentorConversation: Prisma.$MentorConversationPayload<ExtArgs> | null
     assessmentSessions: Prisma.$AssessmentSessionPayload<ExtArgs>[]
+    learningRoadmaps: Prisma.$LearningRoadmapPayload<ExtArgs>[]
+    practiceExercises: Prisma.$PracticeExercisePayload<ExtArgs>[]
+    studyNotes: Prisma.$StudyNotePayload<ExtArgs>[]
+    revisionCards: Prisma.$RevisionCardPayload<ExtArgs>[]
+    reminderPreference: Prisma.$ReminderPreferencePayload<ExtArgs> | null
+    reminderDeliveries: Prisma.$ReminderDeliveryPayload<ExtArgs>[]
+    codingAccounts: Prisma.$CodingPlatformAccountPayload<ExtArgs>[]
+    problemSolves: Prisma.$ProblemSolvePayload<ExtArgs>[]
+    followedSheets: Prisma.$FollowedSheetPayload<ExtArgs>[]
+    communityMemberships: Prisma.$CommunityMemberPayload<ExtArgs>[]
+    challengeEntries: Prisma.$ChallengeEntryPayload<ExtArgs>[]
+    interviewSessions: Prisma.$InterviewSessionPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1822,6 +4225,18 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   aIRequestReservations<T extends Prisma.User$aIRequestReservationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$aIRequestReservationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AIRequestReservationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   mentorConversation<T extends Prisma.User$mentorConversationArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$mentorConversationArgs<ExtArgs>>): Prisma.Prisma__MentorConversationClient<runtime.Types.Result.GetResult<Prisma.$MentorConversationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   assessmentSessions<T extends Prisma.User$assessmentSessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$assessmentSessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AssessmentSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  learningRoadmaps<T extends Prisma.User$learningRoadmapsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$learningRoadmapsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LearningRoadmapPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  practiceExercises<T extends Prisma.User$practiceExercisesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$practiceExercisesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PracticeExercisePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  studyNotes<T extends Prisma.User$studyNotesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$studyNotesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StudyNotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  revisionCards<T extends Prisma.User$revisionCardsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$revisionCardsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RevisionCardPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  reminderPreference<T extends Prisma.User$reminderPreferenceArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$reminderPreferenceArgs<ExtArgs>>): Prisma.Prisma__ReminderPreferenceClient<runtime.Types.Result.GetResult<Prisma.$ReminderPreferencePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  reminderDeliveries<T extends Prisma.User$reminderDeliveriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$reminderDeliveriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReminderDeliveryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  codingAccounts<T extends Prisma.User$codingAccountsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$codingAccountsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CodingPlatformAccountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  problemSolves<T extends Prisma.User$problemSolvesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$problemSolvesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProblemSolvePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  followedSheets<T extends Prisma.User$followedSheetsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$followedSheetsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FollowedSheetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  communityMemberships<T extends Prisma.User$communityMembershipsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$communityMembershipsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CommunityMemberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  challengeEntries<T extends Prisma.User$challengeEntriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$challengeEntriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ChallengeEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  interviewSessions<T extends Prisma.User$interviewSessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$interviewSessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InterviewSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2426,6 +4841,289 @@ export type User$assessmentSessionsArgs<ExtArgs extends runtime.Types.Extensions
   take?: number
   skip?: number
   distinct?: Prisma.AssessmentSessionScalarFieldEnum | Prisma.AssessmentSessionScalarFieldEnum[]
+}
+
+/**
+ * User.learningRoadmaps
+ */
+export type User$learningRoadmapsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the LearningRoadmap
+   */
+  select?: Prisma.LearningRoadmapSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the LearningRoadmap
+   */
+  omit?: Prisma.LearningRoadmapOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LearningRoadmapInclude<ExtArgs> | null
+  where?: Prisma.LearningRoadmapWhereInput
+  orderBy?: Prisma.LearningRoadmapOrderByWithRelationInput | Prisma.LearningRoadmapOrderByWithRelationInput[]
+  cursor?: Prisma.LearningRoadmapWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.LearningRoadmapScalarFieldEnum | Prisma.LearningRoadmapScalarFieldEnum[]
+}
+
+/**
+ * User.practiceExercises
+ */
+export type User$practiceExercisesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PracticeExercise
+   */
+  select?: Prisma.PracticeExerciseSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PracticeExercise
+   */
+  omit?: Prisma.PracticeExerciseOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PracticeExerciseInclude<ExtArgs> | null
+  where?: Prisma.PracticeExerciseWhereInput
+  orderBy?: Prisma.PracticeExerciseOrderByWithRelationInput | Prisma.PracticeExerciseOrderByWithRelationInput[]
+  cursor?: Prisma.PracticeExerciseWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PracticeExerciseScalarFieldEnum | Prisma.PracticeExerciseScalarFieldEnum[]
+}
+
+/**
+ * User.studyNotes
+ */
+export type User$studyNotesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StudyNote
+   */
+  select?: Prisma.StudyNoteSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StudyNote
+   */
+  omit?: Prisma.StudyNoteOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StudyNoteInclude<ExtArgs> | null
+  where?: Prisma.StudyNoteWhereInput
+  orderBy?: Prisma.StudyNoteOrderByWithRelationInput | Prisma.StudyNoteOrderByWithRelationInput[]
+  cursor?: Prisma.StudyNoteWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StudyNoteScalarFieldEnum | Prisma.StudyNoteScalarFieldEnum[]
+}
+
+/**
+ * User.revisionCards
+ */
+export type User$revisionCardsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the RevisionCard
+   */
+  select?: Prisma.RevisionCardSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the RevisionCard
+   */
+  omit?: Prisma.RevisionCardOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RevisionCardInclude<ExtArgs> | null
+  where?: Prisma.RevisionCardWhereInput
+  orderBy?: Prisma.RevisionCardOrderByWithRelationInput | Prisma.RevisionCardOrderByWithRelationInput[]
+  cursor?: Prisma.RevisionCardWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.RevisionCardScalarFieldEnum | Prisma.RevisionCardScalarFieldEnum[]
+}
+
+/**
+ * User.reminderPreference
+ */
+export type User$reminderPreferenceArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ReminderPreference
+   */
+  select?: Prisma.ReminderPreferenceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ReminderPreference
+   */
+  omit?: Prisma.ReminderPreferenceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ReminderPreferenceInclude<ExtArgs> | null
+  where?: Prisma.ReminderPreferenceWhereInput
+}
+
+/**
+ * User.reminderDeliveries
+ */
+export type User$reminderDeliveriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ReminderDelivery
+   */
+  select?: Prisma.ReminderDeliverySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ReminderDelivery
+   */
+  omit?: Prisma.ReminderDeliveryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ReminderDeliveryInclude<ExtArgs> | null
+  where?: Prisma.ReminderDeliveryWhereInput
+  orderBy?: Prisma.ReminderDeliveryOrderByWithRelationInput | Prisma.ReminderDeliveryOrderByWithRelationInput[]
+  cursor?: Prisma.ReminderDeliveryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ReminderDeliveryScalarFieldEnum | Prisma.ReminderDeliveryScalarFieldEnum[]
+}
+
+/**
+ * User.codingAccounts
+ */
+export type User$codingAccountsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CodingPlatformAccount
+   */
+  select?: Prisma.CodingPlatformAccountSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CodingPlatformAccount
+   */
+  omit?: Prisma.CodingPlatformAccountOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CodingPlatformAccountInclude<ExtArgs> | null
+  where?: Prisma.CodingPlatformAccountWhereInput
+  orderBy?: Prisma.CodingPlatformAccountOrderByWithRelationInput | Prisma.CodingPlatformAccountOrderByWithRelationInput[]
+  cursor?: Prisma.CodingPlatformAccountWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CodingPlatformAccountScalarFieldEnum | Prisma.CodingPlatformAccountScalarFieldEnum[]
+}
+
+/**
+ * User.problemSolves
+ */
+export type User$problemSolvesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProblemSolve
+   */
+  select?: Prisma.ProblemSolveSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ProblemSolve
+   */
+  omit?: Prisma.ProblemSolveOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProblemSolveInclude<ExtArgs> | null
+  where?: Prisma.ProblemSolveWhereInput
+  orderBy?: Prisma.ProblemSolveOrderByWithRelationInput | Prisma.ProblemSolveOrderByWithRelationInput[]
+  cursor?: Prisma.ProblemSolveWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ProblemSolveScalarFieldEnum | Prisma.ProblemSolveScalarFieldEnum[]
+}
+
+/**
+ * User.followedSheets
+ */
+export type User$followedSheetsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the FollowedSheet
+   */
+  select?: Prisma.FollowedSheetSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the FollowedSheet
+   */
+  omit?: Prisma.FollowedSheetOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FollowedSheetInclude<ExtArgs> | null
+  where?: Prisma.FollowedSheetWhereInput
+  orderBy?: Prisma.FollowedSheetOrderByWithRelationInput | Prisma.FollowedSheetOrderByWithRelationInput[]
+  cursor?: Prisma.FollowedSheetWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.FollowedSheetScalarFieldEnum | Prisma.FollowedSheetScalarFieldEnum[]
+}
+
+/**
+ * User.communityMemberships
+ */
+export type User$communityMembershipsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CommunityMember
+   */
+  select?: Prisma.CommunityMemberSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CommunityMember
+   */
+  omit?: Prisma.CommunityMemberOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CommunityMemberInclude<ExtArgs> | null
+  where?: Prisma.CommunityMemberWhereInput
+  orderBy?: Prisma.CommunityMemberOrderByWithRelationInput | Prisma.CommunityMemberOrderByWithRelationInput[]
+  cursor?: Prisma.CommunityMemberWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CommunityMemberScalarFieldEnum | Prisma.CommunityMemberScalarFieldEnum[]
+}
+
+/**
+ * User.challengeEntries
+ */
+export type User$challengeEntriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ChallengeEntry
+   */
+  select?: Prisma.ChallengeEntrySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ChallengeEntry
+   */
+  omit?: Prisma.ChallengeEntryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ChallengeEntryInclude<ExtArgs> | null
+  where?: Prisma.ChallengeEntryWhereInput
+  orderBy?: Prisma.ChallengeEntryOrderByWithRelationInput | Prisma.ChallengeEntryOrderByWithRelationInput[]
+  cursor?: Prisma.ChallengeEntryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ChallengeEntryScalarFieldEnum | Prisma.ChallengeEntryScalarFieldEnum[]
+}
+
+/**
+ * User.interviewSessions
+ */
+export type User$interviewSessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the InterviewSession
+   */
+  select?: Prisma.InterviewSessionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the InterviewSession
+   */
+  omit?: Prisma.InterviewSessionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InterviewSessionInclude<ExtArgs> | null
+  where?: Prisma.InterviewSessionWhereInput
+  orderBy?: Prisma.InterviewSessionOrderByWithRelationInput | Prisma.InterviewSessionOrderByWithRelationInput[]
+  cursor?: Prisma.InterviewSessionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.InterviewSessionScalarFieldEnum | Prisma.InterviewSessionScalarFieldEnum[]
 }
 
 /**

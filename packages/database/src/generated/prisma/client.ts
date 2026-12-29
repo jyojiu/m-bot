@@ -101,3 +101,93 @@ export type AIUsageLog = Prisma.AIUsageLogModel
  * 
  */
 export type AIRequestReservation = Prisma.AIRequestReservationModel
+/**
+ * Model LearningRoadmap
+ * 
+ */
+export type LearningRoadmap = Prisma.LearningRoadmapModel
+/**
+ * Model LearningRoadmapTask
+ * 
+ */
+export type LearningRoadmapTask = Prisma.LearningRoadmapTaskModel
+/**
+ * Model PracticeExercise
+ * 
+ */
+export type PracticeExercise = Prisma.PracticeExerciseModel
+/**
+ * Model PracticeReview
+ * 
+ */
+export type PracticeReview = Prisma.PracticeReviewModel
+/**
+ * Model StudyNote
+ * 
+ */
+export type StudyNote = Prisma.StudyNoteModel
+/**
+ * Model RevisionCard
+ * 
+ */
+export type RevisionCard = Prisma.RevisionCardModel
+/**
+ * Model ReminderPreference
+ * 
+ */
+export type ReminderPreference = Prisma.ReminderPreferenceModel
+/**
+ * Model ReminderDelivery
+ * 
+ */
+export type ReminderDelivery = Prisma.ReminderDeliveryModel
+/**
+ * Model CodingPlatformAccount
+ * 
+ */
+export type CodingPlatformAccount = Prisma.CodingPlatformAccountModel
+/**
+ * Model ProblemSolve
+ * 
+ */
+export type ProblemSolve = Prisma.ProblemSolveModel
+/**
+ * Model FollowedSheet
+ * 
+ */
+export type FollowedSheet = Prisma.FollowedSheetModel
+/**
+ * Model SheetProblem
+ * 
+ */
+export type SheetProblem = Prisma.SheetProblemModel
+/**
+ * Model CommunityMember
+ * 
+ */
+export type CommunityMember = Prisma.CommunityMemberModel
+/**
+ * Model CommunityChallenge
+ * 
+ */
+export type CommunityChallenge = Prisma.CommunityChallengeModel
+/**
+ * Model ChallengeEntry
+ * 
+ */
+export type ChallengeEntry = Prisma.ChallengeEntryModel
+/**
+ * Model RevisionReview
+ * 
+ */
+export type RevisionReview = Prisma.RevisionReviewModel
+/**
+ * Model InterviewSession
+ * 
+ */
+export type InterviewSession = Prisma.InterviewSessionModel
+/**
+ * Model InterviewTurn
+ * 
+ */
+export type InterviewTurn = Prisma.InterviewTurnModel
