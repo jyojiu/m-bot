@@ -38,8 +38,14 @@ export interface AIRequest {
 }
 
 export interface AIGatewayRequest extends AIRequest {
+
   userId: string;
+
   feature: AIFeature;
+
   configurationId?: string;
+
   requestId?: string;
+
+  developerContext?: string;
 }

@@ -1,27 +1,123 @@
-import { MessageFlags, SlashCommandBuilder } from "discord.js";
-import { Command } from "../types/index.js";
+import {
+  SlashCommandBuilder,
+  EmbedBuilder,
+  MessageFlags
+} from "discord.js";
 
-const Help: Command = {
+import type {
+  Command
+} from "../types/index.js";
+
+const help: Command = {
+
   data: new SlashCommandBuilder()
     .setName("help")
-    .setDescription("See what TARS can help you with."),
+    .setDescription(
+      "See what TARS can help you with."
+    ),
 
   async execute(interaction) {
+
+    const embed = new EmbedBuilder()
+      .setColor(0x5865F2)
+
+      .setTitle(
+        "🤖 TARS — AI Developer Companion"
+      )
+
+      .setDescription(
+        "Your personalized companion for learning and practicing software engineering."
+      )
+
+      .addFields(
+        {
+          name: "👤 Developer Profile",
+
+          value: [
+            "`/start` — Start or resume onboarding.",
+            "`/profile` — View your developer profile.",
+            "`/settings` — Manage your preferences.",
+            "`/skill` — Manage your technical skills."
+          ].join("\n")
+        },
+
+        {
+          name: "🧠 AI Configuration",
+
+          value: [
+            "`/ai setup` — Connect an AI provider.",
+            "`/ai configurations` — View saved configurations.",
+            "`/ai select` — Select the default configuration.",
+            "`/ai update` — Update configuration details.",
+            "`/ai remove` — Remove a configuration.",
+            "`/ai enable` — Enable a configuration.",
+            "`/ai disable` — Disable a configuration.",
+            "`/ai preferences` — Manage AI preferences.",
+            "/ai test — Test an AI provider connection.",
+          ].join("\n")
+        },
+
+        {
+          name: "💻 Learning and Practice",
+
+          value: [
+            "/ask — Ask your AI mentor a programming question.",
+            "`/practice` — Practice coding topics (coming soon)."
+          ].join("\n")
+        },
+
+        {
+          name: "🛠️ Utilities",
+
+          value: [
+            "`/ping` — Check bot availability.",
+            "`/help` — View this command list."
+          ].join("\n")
+        },
+        {
+          name: "🧠 Conversation Memory",
+
+          value: [
+
+            "/memory status — View conversation memory.",
+
+            "/memory enable — Remember previous questions.",
+
+            "/memory clear — Delete conversation history.",
+
+            "/memory disable — Disable and delete memory."
+
+          ].join("\n")
+        },
+        {
+          name: "📝 Technical Assessment",
+
+          value: [
+
+            "/assessment start — Start a technical assessment.",
+
+            "/assessment next — Continue your assessment.",
+
+            "/assessment status — View assessment progress.",
+
+            "/assessment cancel — Cancel the active assessment."
+
+          ].join("\n")
+        }
+      )
+
+      .setFooter({
+        text: "TARS • AI Developer Companion"
+      })
+
+      .setTimestamp();
+
     await interaction.reply({
-      content: [
-        "**Hey! I'm TARS, your AI Developer Companion. 🤖**",
-        "",
-        "**Available commands:**",
-        "`/ping` - Check whether I'm online.",
-        "`/help` - Show available commands.",
-        "`/ask` - Ask a programming question.",
-        "`/practice` - Start coding practice.",
-        "",
-        "More intelligent mentoring features are coming soon!"
-      ].join("\n"),
-      ephemeral: true
+      embeds: [embed],
+
+      flags: MessageFlags.Ephemeral
     });
   }
 };
 
-export default Help;
+export default help;

@@ -1,4 +1,4 @@
-import type {
+import type{
   AIFeature
 } from "../../types/index.js";
 

@@ -212,6 +212,8 @@ export type UserWhereInput = {
   aiPreference?: Prisma.XOR<Prisma.UserAIPreferenceNullableScalarRelationFilter, Prisma.UserAIPreferenceWhereInput> | null
   aiUsageLogs?: Prisma.AIUsageLogListRelationFilter
   aIRequestReservations?: Prisma.AIRequestReservationListRelationFilter
+  mentorConversation?: Prisma.XOR<Prisma.MentorConversationNullableScalarRelationFilter, Prisma.MentorConversationWhereInput> | null
+  assessmentSessions?: Prisma.AssessmentSessionListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -229,6 +231,8 @@ export type UserOrderByWithRelationInput = {
   aiPreference?: Prisma.UserAIPreferenceOrderByWithRelationInput
   aiUsageLogs?: Prisma.AIUsageLogOrderByRelationAggregateInput
   aIRequestReservations?: Prisma.AIRequestReservationOrderByRelationAggregateInput
+  mentorConversation?: Prisma.MentorConversationOrderByWithRelationInput
+  assessmentSessions?: Prisma.AssessmentSessionOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -249,6 +253,8 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   aiPreference?: Prisma.XOR<Prisma.UserAIPreferenceNullableScalarRelationFilter, Prisma.UserAIPreferenceWhereInput> | null
   aiUsageLogs?: Prisma.AIUsageLogListRelationFilter
   aIRequestReservations?: Prisma.AIRequestReservationListRelationFilter
+  mentorConversation?: Prisma.XOR<Prisma.MentorConversationNullableScalarRelationFilter, Prisma.MentorConversationWhereInput> | null
+  assessmentSessions?: Prisma.AssessmentSessionListRelationFilter
 }, "id" | "discordId">
 
 export type UserOrderByWithAggregationInput = {
@@ -294,6 +300,8 @@ export type UserCreateInput = {
   aiPreference?: Prisma.UserAIPreferenceCreateNestedOneWithoutUserInput
   aiUsageLogs?: Prisma.AIUsageLogCreateNestedManyWithoutUserInput
   aIRequestReservations?: Prisma.AIRequestReservationCreateNestedManyWithoutUserInput
+  mentorConversation?: Prisma.MentorConversationCreateNestedOneWithoutUserInput
+  assessmentSessions?: Prisma.AssessmentSessionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -311,6 +319,8 @@ export type UserUncheckedCreateInput = {
   aiPreference?: Prisma.UserAIPreferenceUncheckedCreateNestedOneWithoutUserInput
   aiUsageLogs?: Prisma.AIUsageLogUncheckedCreateNestedManyWithoutUserInput
   aIRequestReservations?: Prisma.AIRequestReservationUncheckedCreateNestedManyWithoutUserInput
+  mentorConversation?: Prisma.MentorConversationUncheckedCreateNestedOneWithoutUserInput
+  assessmentSessions?: Prisma.AssessmentSessionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserUpdateInput = {
@@ -328,6 +338,8 @@ export type UserUpdateInput = {
   aiPreference?: Prisma.UserAIPreferenceUpdateOneWithoutUserNestedInput
   aiUsageLogs?: Prisma.AIUsageLogUpdateManyWithoutUserNestedInput
   aIRequestReservations?: Prisma.AIRequestReservationUpdateManyWithoutUserNestedInput
+  mentorConversation?: Prisma.MentorConversationUpdateOneWithoutUserNestedInput
+  assessmentSessions?: Prisma.AssessmentSessionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -345,6 +357,8 @@ export type UserUncheckedUpdateInput = {
   aiPreference?: Prisma.UserAIPreferenceUncheckedUpdateOneWithoutUserNestedInput
   aiUsageLogs?: Prisma.AIUsageLogUncheckedUpdateManyWithoutUserNestedInput
   aIRequestReservations?: Prisma.AIRequestReservationUncheckedUpdateManyWithoutUserNestedInput
+  mentorConversation?: Prisma.MentorConversationUncheckedUpdateOneWithoutUserNestedInput
+  assessmentSessions?: Prisma.AssessmentSessionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -434,6 +448,34 @@ export type DateTimeFieldUpdateOperationsInput = {
   set?: Date | string
 }
 
+export type UserCreateNestedOneWithoutAssessmentSessionsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAssessmentSessionsInput, Prisma.UserUncheckedCreateWithoutAssessmentSessionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAssessmentSessionsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutAssessmentSessionsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAssessmentSessionsInput, Prisma.UserUncheckedCreateWithoutAssessmentSessionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAssessmentSessionsInput
+  upsert?: Prisma.UserUpsertWithoutAssessmentSessionsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAssessmentSessionsInput, Prisma.UserUpdateWithoutAssessmentSessionsInput>, Prisma.UserUncheckedUpdateWithoutAssessmentSessionsInput>
+}
+
+export type UserCreateNestedOneWithoutMentorConversationInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutMentorConversationInput, Prisma.UserUncheckedCreateWithoutMentorConversationInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutMentorConversationInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutMentorConversationNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutMentorConversationInput, Prisma.UserUncheckedCreateWithoutMentorConversationInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutMentorConversationInput
+  upsert?: Prisma.UserUpsertWithoutMentorConversationInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutMentorConversationInput, Prisma.UserUpdateWithoutMentorConversationInput>, Prisma.UserUncheckedUpdateWithoutMentorConversationInput>
+}
+
 export type UserCreateNestedOneWithoutProfileInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutProfileInput, Prisma.UserUncheckedCreateWithoutProfileInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutProfileInput
@@ -518,6 +560,182 @@ export type UserUpdateOneRequiredWithoutAIRequestReservationsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAIRequestReservationsInput, Prisma.UserUpdateWithoutAIRequestReservationsInput>, Prisma.UserUncheckedUpdateWithoutAIRequestReservationsInput>
 }
 
+export type UserCreateWithoutAssessmentSessionsInput = {
+  id?: string
+  discordId: string
+  username: string
+  displayName?: string | null
+  avatarUrl?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profile?: Prisma.DeveloperProfileCreateNestedOneWithoutUserInput
+  skills?: Prisma.UserSkillCreateNestedManyWithoutUserInput
+  aiConfigurations?: Prisma.UserAIConfigurationCreateNestedManyWithoutUserInput
+  aiPreference?: Prisma.UserAIPreferenceCreateNestedOneWithoutUserInput
+  aiUsageLogs?: Prisma.AIUsageLogCreateNestedManyWithoutUserInput
+  aIRequestReservations?: Prisma.AIRequestReservationCreateNestedManyWithoutUserInput
+  mentorConversation?: Prisma.MentorConversationCreateNestedOneWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutAssessmentSessionsInput = {
+  id?: string
+  discordId: string
+  username: string
+  displayName?: string | null
+  avatarUrl?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profile?: Prisma.DeveloperProfileUncheckedCreateNestedOneWithoutUserInput
+  skills?: Prisma.UserSkillUncheckedCreateNestedManyWithoutUserInput
+  aiConfigurations?: Prisma.UserAIConfigurationUncheckedCreateNestedManyWithoutUserInput
+  aiPreference?: Prisma.UserAIPreferenceUncheckedCreateNestedOneWithoutUserInput
+  aiUsageLogs?: Prisma.AIUsageLogUncheckedCreateNestedManyWithoutUserInput
+  aIRequestReservations?: Prisma.AIRequestReservationUncheckedCreateNestedManyWithoutUserInput
+  mentorConversation?: Prisma.MentorConversationUncheckedCreateNestedOneWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutAssessmentSessionsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutAssessmentSessionsInput, Prisma.UserUncheckedCreateWithoutAssessmentSessionsInput>
+}
+
+export type UserUpsertWithoutAssessmentSessionsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutAssessmentSessionsInput, Prisma.UserUncheckedUpdateWithoutAssessmentSessionsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutAssessmentSessionsInput, Prisma.UserUncheckedCreateWithoutAssessmentSessionsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutAssessmentSessionsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutAssessmentSessionsInput, Prisma.UserUncheckedUpdateWithoutAssessmentSessionsInput>
+}
+
+export type UserUpdateWithoutAssessmentSessionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  discordId?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.DeveloperProfileUpdateOneWithoutUserNestedInput
+  skills?: Prisma.UserSkillUpdateManyWithoutUserNestedInput
+  aiConfigurations?: Prisma.UserAIConfigurationUpdateManyWithoutUserNestedInput
+  aiPreference?: Prisma.UserAIPreferenceUpdateOneWithoutUserNestedInput
+  aiUsageLogs?: Prisma.AIUsageLogUpdateManyWithoutUserNestedInput
+  aIRequestReservations?: Prisma.AIRequestReservationUpdateManyWithoutUserNestedInput
+  mentorConversation?: Prisma.MentorConversationUpdateOneWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutAssessmentSessionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  discordId?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.DeveloperProfileUncheckedUpdateOneWithoutUserNestedInput
+  skills?: Prisma.UserSkillUncheckedUpdateManyWithoutUserNestedInput
+  aiConfigurations?: Prisma.UserAIConfigurationUncheckedUpdateManyWithoutUserNestedInput
+  aiPreference?: Prisma.UserAIPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  aiUsageLogs?: Prisma.AIUsageLogUncheckedUpdateManyWithoutUserNestedInput
+  aIRequestReservations?: Prisma.AIRequestReservationUncheckedUpdateManyWithoutUserNestedInput
+  mentorConversation?: Prisma.MentorConversationUncheckedUpdateOneWithoutUserNestedInput
+}
+
+export type UserCreateWithoutMentorConversationInput = {
+  id?: string
+  discordId: string
+  username: string
+  displayName?: string | null
+  avatarUrl?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profile?: Prisma.DeveloperProfileCreateNestedOneWithoutUserInput
+  skills?: Prisma.UserSkillCreateNestedManyWithoutUserInput
+  aiConfigurations?: Prisma.UserAIConfigurationCreateNestedManyWithoutUserInput
+  aiPreference?: Prisma.UserAIPreferenceCreateNestedOneWithoutUserInput
+  aiUsageLogs?: Prisma.AIUsageLogCreateNestedManyWithoutUserInput
+  aIRequestReservations?: Prisma.AIRequestReservationCreateNestedManyWithoutUserInput
+  assessmentSessions?: Prisma.AssessmentSessionCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutMentorConversationInput = {
+  id?: string
+  discordId: string
+  username: string
+  displayName?: string | null
+  avatarUrl?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profile?: Prisma.DeveloperProfileUncheckedCreateNestedOneWithoutUserInput
+  skills?: Prisma.UserSkillUncheckedCreateNestedManyWithoutUserInput
+  aiConfigurations?: Prisma.UserAIConfigurationUncheckedCreateNestedManyWithoutUserInput
+  aiPreference?: Prisma.UserAIPreferenceUncheckedCreateNestedOneWithoutUserInput
+  aiUsageLogs?: Prisma.AIUsageLogUncheckedCreateNestedManyWithoutUserInput
+  aIRequestReservations?: Prisma.AIRequestReservationUncheckedCreateNestedManyWithoutUserInput
+  assessmentSessions?: Prisma.AssessmentSessionUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutMentorConversationInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutMentorConversationInput, Prisma.UserUncheckedCreateWithoutMentorConversationInput>
+}
+
+export type UserUpsertWithoutMentorConversationInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutMentorConversationInput, Prisma.UserUncheckedUpdateWithoutMentorConversationInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutMentorConversationInput, Prisma.UserUncheckedCreateWithoutMentorConversationInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutMentorConversationInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutMentorConversationInput, Prisma.UserUncheckedUpdateWithoutMentorConversationInput>
+}
+
+export type UserUpdateWithoutMentorConversationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  discordId?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.DeveloperProfileUpdateOneWithoutUserNestedInput
+  skills?: Prisma.UserSkillUpdateManyWithoutUserNestedInput
+  aiConfigurations?: Prisma.UserAIConfigurationUpdateManyWithoutUserNestedInput
+  aiPreference?: Prisma.UserAIPreferenceUpdateOneWithoutUserNestedInput
+  aiUsageLogs?: Prisma.AIUsageLogUpdateManyWithoutUserNestedInput
+  aIRequestReservations?: Prisma.AIRequestReservationUpdateManyWithoutUserNestedInput
+  assessmentSessions?: Prisma.AssessmentSessionUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutMentorConversationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  discordId?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.DeveloperProfileUncheckedUpdateOneWithoutUserNestedInput
+  skills?: Prisma.UserSkillUncheckedUpdateManyWithoutUserNestedInput
+  aiConfigurations?: Prisma.UserAIConfigurationUncheckedUpdateManyWithoutUserNestedInput
+  aiPreference?: Prisma.UserAIPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  aiUsageLogs?: Prisma.AIUsageLogUncheckedUpdateManyWithoutUserNestedInput
+  aIRequestReservations?: Prisma.AIRequestReservationUncheckedUpdateManyWithoutUserNestedInput
+  assessmentSessions?: Prisma.AssessmentSessionUncheckedUpdateManyWithoutUserNestedInput
+}
+
 export type UserCreateWithoutProfileInput = {
   id?: string
   discordId: string
@@ -532,6 +750,8 @@ export type UserCreateWithoutProfileInput = {
   aiPreference?: Prisma.UserAIPreferenceCreateNestedOneWithoutUserInput
   aiUsageLogs?: Prisma.AIUsageLogCreateNestedManyWithoutUserInput
   aIRequestReservations?: Prisma.AIRequestReservationCreateNestedManyWithoutUserInput
+  mentorConversation?: Prisma.MentorConversationCreateNestedOneWithoutUserInput
+  assessmentSessions?: Prisma.AssessmentSessionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutProfileInput = {
@@ -548,6 +768,8 @@ export type UserUncheckedCreateWithoutProfileInput = {
   aiPreference?: Prisma.UserAIPreferenceUncheckedCreateNestedOneWithoutUserInput
   aiUsageLogs?: Prisma.AIUsageLogUncheckedCreateNestedManyWithoutUserInput
   aIRequestReservations?: Prisma.AIRequestReservationUncheckedCreateNestedManyWithoutUserInput
+  mentorConversation?: Prisma.MentorConversationUncheckedCreateNestedOneWithoutUserInput
+  assessmentSessions?: Prisma.AssessmentSessionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutProfileInput = {
@@ -580,6 +802,8 @@ export type UserUpdateWithoutProfileInput = {
   aiPreference?: Prisma.UserAIPreferenceUpdateOneWithoutUserNestedInput
   aiUsageLogs?: Prisma.AIUsageLogUpdateManyWithoutUserNestedInput
   aIRequestReservations?: Prisma.AIRequestReservationUpdateManyWithoutUserNestedInput
+  mentorConversation?: Prisma.MentorConversationUpdateOneWithoutUserNestedInput
+  assessmentSessions?: Prisma.AssessmentSessionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutProfileInput = {
@@ -596,6 +820,8 @@ export type UserUncheckedUpdateWithoutProfileInput = {
   aiPreference?: Prisma.UserAIPreferenceUncheckedUpdateOneWithoutUserNestedInput
   aiUsageLogs?: Prisma.AIUsageLogUncheckedUpdateManyWithoutUserNestedInput
   aIRequestReservations?: Prisma.AIRequestReservationUncheckedUpdateManyWithoutUserNestedInput
+  mentorConversation?: Prisma.MentorConversationUncheckedUpdateOneWithoutUserNestedInput
+  assessmentSessions?: Prisma.AssessmentSessionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutSkillsInput = {
@@ -612,6 +838,8 @@ export type UserCreateWithoutSkillsInput = {
   aiPreference?: Prisma.UserAIPreferenceCreateNestedOneWithoutUserInput
   aiUsageLogs?: Prisma.AIUsageLogCreateNestedManyWithoutUserInput
   aIRequestReservations?: Prisma.AIRequestReservationCreateNestedManyWithoutUserInput
+  mentorConversation?: Prisma.MentorConversationCreateNestedOneWithoutUserInput
+  assessmentSessions?: Prisma.AssessmentSessionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutSkillsInput = {
@@ -628,6 +856,8 @@ export type UserUncheckedCreateWithoutSkillsInput = {
   aiPreference?: Prisma.UserAIPreferenceUncheckedCreateNestedOneWithoutUserInput
   aiUsageLogs?: Prisma.AIUsageLogUncheckedCreateNestedManyWithoutUserInput
   aIRequestReservations?: Prisma.AIRequestReservationUncheckedCreateNestedManyWithoutUserInput
+  mentorConversation?: Prisma.MentorConversationUncheckedCreateNestedOneWithoutUserInput
+  assessmentSessions?: Prisma.AssessmentSessionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutSkillsInput = {
@@ -660,6 +890,8 @@ export type UserUpdateWithoutSkillsInput = {
   aiPreference?: Prisma.UserAIPreferenceUpdateOneWithoutUserNestedInput
   aiUsageLogs?: Prisma.AIUsageLogUpdateManyWithoutUserNestedInput
   aIRequestReservations?: Prisma.AIRequestReservationUpdateManyWithoutUserNestedInput
+  mentorConversation?: Prisma.MentorConversationUpdateOneWithoutUserNestedInput
+  assessmentSessions?: Prisma.AssessmentSessionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSkillsInput = {
@@ -676,6 +908,8 @@ export type UserUncheckedUpdateWithoutSkillsInput = {
   aiPreference?: Prisma.UserAIPreferenceUncheckedUpdateOneWithoutUserNestedInput
   aiUsageLogs?: Prisma.AIUsageLogUncheckedUpdateManyWithoutUserNestedInput
   aIRequestReservations?: Prisma.AIRequestReservationUncheckedUpdateManyWithoutUserNestedInput
+  mentorConversation?: Prisma.MentorConversationUncheckedUpdateOneWithoutUserNestedInput
+  assessmentSessions?: Prisma.AssessmentSessionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutAiConfigurationsInput = {
@@ -692,6 +926,8 @@ export type UserCreateWithoutAiConfigurationsInput = {
   aiPreference?: Prisma.UserAIPreferenceCreateNestedOneWithoutUserInput
   aiUsageLogs?: Prisma.AIUsageLogCreateNestedManyWithoutUserInput
   aIRequestReservations?: Prisma.AIRequestReservationCreateNestedManyWithoutUserInput
+  mentorConversation?: Prisma.MentorConversationCreateNestedOneWithoutUserInput
+  assessmentSessions?: Prisma.AssessmentSessionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAiConfigurationsInput = {
@@ -708,6 +944,8 @@ export type UserUncheckedCreateWithoutAiConfigurationsInput = {
   aiPreference?: Prisma.UserAIPreferenceUncheckedCreateNestedOneWithoutUserInput
   aiUsageLogs?: Prisma.AIUsageLogUncheckedCreateNestedManyWithoutUserInput
   aIRequestReservations?: Prisma.AIRequestReservationUncheckedCreateNestedManyWithoutUserInput
+  mentorConversation?: Prisma.MentorConversationUncheckedCreateNestedOneWithoutUserInput
+  assessmentSessions?: Prisma.AssessmentSessionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAiConfigurationsInput = {
@@ -740,6 +978,8 @@ export type UserUpdateWithoutAiConfigurationsInput = {
   aiPreference?: Prisma.UserAIPreferenceUpdateOneWithoutUserNestedInput
   aiUsageLogs?: Prisma.AIUsageLogUpdateManyWithoutUserNestedInput
   aIRequestReservations?: Prisma.AIRequestReservationUpdateManyWithoutUserNestedInput
+  mentorConversation?: Prisma.MentorConversationUpdateOneWithoutUserNestedInput
+  assessmentSessions?: Prisma.AssessmentSessionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAiConfigurationsInput = {
@@ -756,6 +996,8 @@ export type UserUncheckedUpdateWithoutAiConfigurationsInput = {
   aiPreference?: Prisma.UserAIPreferenceUncheckedUpdateOneWithoutUserNestedInput
   aiUsageLogs?: Prisma.AIUsageLogUncheckedUpdateManyWithoutUserNestedInput
   aIRequestReservations?: Prisma.AIRequestReservationUncheckedUpdateManyWithoutUserNestedInput
+  mentorConversation?: Prisma.MentorConversationUncheckedUpdateOneWithoutUserNestedInput
+  assessmentSessions?: Prisma.AssessmentSessionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutAiPreferenceInput = {
@@ -772,6 +1014,8 @@ export type UserCreateWithoutAiPreferenceInput = {
   aiConfigurations?: Prisma.UserAIConfigurationCreateNestedManyWithoutUserInput
   aiUsageLogs?: Prisma.AIUsageLogCreateNestedManyWithoutUserInput
   aIRequestReservations?: Prisma.AIRequestReservationCreateNestedManyWithoutUserInput
+  mentorConversation?: Prisma.MentorConversationCreateNestedOneWithoutUserInput
+  assessmentSessions?: Prisma.AssessmentSessionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAiPreferenceInput = {
@@ -788,6 +1032,8 @@ export type UserUncheckedCreateWithoutAiPreferenceInput = {
   aiConfigurations?: Prisma.UserAIConfigurationUncheckedCreateNestedManyWithoutUserInput
   aiUsageLogs?: Prisma.AIUsageLogUncheckedCreateNestedManyWithoutUserInput
   aIRequestReservations?: Prisma.AIRequestReservationUncheckedCreateNestedManyWithoutUserInput
+  mentorConversation?: Prisma.MentorConversationUncheckedCreateNestedOneWithoutUserInput
+  assessmentSessions?: Prisma.AssessmentSessionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAiPreferenceInput = {
@@ -820,6 +1066,8 @@ export type UserUpdateWithoutAiPreferenceInput = {
   aiConfigurations?: Prisma.UserAIConfigurationUpdateManyWithoutUserNestedInput
   aiUsageLogs?: Prisma.AIUsageLogUpdateManyWithoutUserNestedInput
   aIRequestReservations?: Prisma.AIRequestReservationUpdateManyWithoutUserNestedInput
+  mentorConversation?: Prisma.MentorConversationUpdateOneWithoutUserNestedInput
+  assessmentSessions?: Prisma.AssessmentSessionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAiPreferenceInput = {
@@ -836,6 +1084,8 @@ export type UserUncheckedUpdateWithoutAiPreferenceInput = {
   aiConfigurations?: Prisma.UserAIConfigurationUncheckedUpdateManyWithoutUserNestedInput
   aiUsageLogs?: Prisma.AIUsageLogUncheckedUpdateManyWithoutUserNestedInput
   aIRequestReservations?: Prisma.AIRequestReservationUncheckedUpdateManyWithoutUserNestedInput
+  mentorConversation?: Prisma.MentorConversationUncheckedUpdateOneWithoutUserNestedInput
+  assessmentSessions?: Prisma.AssessmentSessionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutAiUsageLogsInput = {
@@ -852,6 +1102,8 @@ export type UserCreateWithoutAiUsageLogsInput = {
   aiConfigurations?: Prisma.UserAIConfigurationCreateNestedManyWithoutUserInput
   aiPreference?: Prisma.UserAIPreferenceCreateNestedOneWithoutUserInput
   aIRequestReservations?: Prisma.AIRequestReservationCreateNestedManyWithoutUserInput
+  mentorConversation?: Prisma.MentorConversationCreateNestedOneWithoutUserInput
+  assessmentSessions?: Prisma.AssessmentSessionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAiUsageLogsInput = {
@@ -868,6 +1120,8 @@ export type UserUncheckedCreateWithoutAiUsageLogsInput = {
   aiConfigurations?: Prisma.UserAIConfigurationUncheckedCreateNestedManyWithoutUserInput
   aiPreference?: Prisma.UserAIPreferenceUncheckedCreateNestedOneWithoutUserInput
   aIRequestReservations?: Prisma.AIRequestReservationUncheckedCreateNestedManyWithoutUserInput
+  mentorConversation?: Prisma.MentorConversationUncheckedCreateNestedOneWithoutUserInput
+  assessmentSessions?: Prisma.AssessmentSessionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAiUsageLogsInput = {
@@ -900,6 +1154,8 @@ export type UserUpdateWithoutAiUsageLogsInput = {
   aiConfigurations?: Prisma.UserAIConfigurationUpdateManyWithoutUserNestedInput
   aiPreference?: Prisma.UserAIPreferenceUpdateOneWithoutUserNestedInput
   aIRequestReservations?: Prisma.AIRequestReservationUpdateManyWithoutUserNestedInput
+  mentorConversation?: Prisma.MentorConversationUpdateOneWithoutUserNestedInput
+  assessmentSessions?: Prisma.AssessmentSessionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAiUsageLogsInput = {
@@ -916,6 +1172,8 @@ export type UserUncheckedUpdateWithoutAiUsageLogsInput = {
   aiConfigurations?: Prisma.UserAIConfigurationUncheckedUpdateManyWithoutUserNestedInput
   aiPreference?: Prisma.UserAIPreferenceUncheckedUpdateOneWithoutUserNestedInput
   aIRequestReservations?: Prisma.AIRequestReservationUncheckedUpdateManyWithoutUserNestedInput
+  mentorConversation?: Prisma.MentorConversationUncheckedUpdateOneWithoutUserNestedInput
+  assessmentSessions?: Prisma.AssessmentSessionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutAIRequestReservationsInput = {
@@ -932,6 +1190,8 @@ export type UserCreateWithoutAIRequestReservationsInput = {
   aiConfigurations?: Prisma.UserAIConfigurationCreateNestedManyWithoutUserInput
   aiPreference?: Prisma.UserAIPreferenceCreateNestedOneWithoutUserInput
   aiUsageLogs?: Prisma.AIUsageLogCreateNestedManyWithoutUserInput
+  mentorConversation?: Prisma.MentorConversationCreateNestedOneWithoutUserInput
+  assessmentSessions?: Prisma.AssessmentSessionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAIRequestReservationsInput = {
@@ -948,6 +1208,8 @@ export type UserUncheckedCreateWithoutAIRequestReservationsInput = {
   aiConfigurations?: Prisma.UserAIConfigurationUncheckedCreateNestedManyWithoutUserInput
   aiPreference?: Prisma.UserAIPreferenceUncheckedCreateNestedOneWithoutUserInput
   aiUsageLogs?: Prisma.AIUsageLogUncheckedCreateNestedManyWithoutUserInput
+  mentorConversation?: Prisma.MentorConversationUncheckedCreateNestedOneWithoutUserInput
+  assessmentSessions?: Prisma.AssessmentSessionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAIRequestReservationsInput = {
@@ -980,6 +1242,8 @@ export type UserUpdateWithoutAIRequestReservationsInput = {
   aiConfigurations?: Prisma.UserAIConfigurationUpdateManyWithoutUserNestedInput
   aiPreference?: Prisma.UserAIPreferenceUpdateOneWithoutUserNestedInput
   aiUsageLogs?: Prisma.AIUsageLogUpdateManyWithoutUserNestedInput
+  mentorConversation?: Prisma.MentorConversationUpdateOneWithoutUserNestedInput
+  assessmentSessions?: Prisma.AssessmentSessionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAIRequestReservationsInput = {
@@ -996,6 +1260,8 @@ export type UserUncheckedUpdateWithoutAIRequestReservationsInput = {
   aiConfigurations?: Prisma.UserAIConfigurationUncheckedUpdateManyWithoutUserNestedInput
   aiPreference?: Prisma.UserAIPreferenceUncheckedUpdateOneWithoutUserNestedInput
   aiUsageLogs?: Prisma.AIUsageLogUncheckedUpdateManyWithoutUserNestedInput
+  mentorConversation?: Prisma.MentorConversationUncheckedUpdateOneWithoutUserNestedInput
+  assessmentSessions?: Prisma.AssessmentSessionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 
@@ -1008,6 +1274,7 @@ export type UserCountOutputType = {
   aiConfigurations: number
   aiUsageLogs: number
   aIRequestReservations: number
+  assessmentSessions: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1015,6 +1282,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   aiConfigurations?: boolean | UserCountOutputTypeCountAiConfigurationsArgs
   aiUsageLogs?: boolean | UserCountOutputTypeCountAiUsageLogsArgs
   aIRequestReservations?: boolean | UserCountOutputTypeCountAIRequestReservationsArgs
+  assessmentSessions?: boolean | UserCountOutputTypeCountAssessmentSessionsArgs
 }
 
 /**
@@ -1055,6 +1323,13 @@ export type UserCountOutputTypeCountAIRequestReservationsArgs<ExtArgs extends ru
   where?: Prisma.AIRequestReservationWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountAssessmentSessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AssessmentSessionWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1071,6 +1346,8 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   aiPreference?: boolean | Prisma.User$aiPreferenceArgs<ExtArgs>
   aiUsageLogs?: boolean | Prisma.User$aiUsageLogsArgs<ExtArgs>
   aIRequestReservations?: boolean | Prisma.User$aIRequestReservationsArgs<ExtArgs>
+  mentorConversation?: boolean | Prisma.User$mentorConversationArgs<ExtArgs>
+  assessmentSessions?: boolean | Prisma.User$assessmentSessionsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -1115,6 +1392,8 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   aiPreference?: boolean | Prisma.User$aiPreferenceArgs<ExtArgs>
   aiUsageLogs?: boolean | Prisma.User$aiUsageLogsArgs<ExtArgs>
   aIRequestReservations?: boolean | Prisma.User$aIRequestReservationsArgs<ExtArgs>
+  mentorConversation?: boolean | Prisma.User$mentorConversationArgs<ExtArgs>
+  assessmentSessions?: boolean | Prisma.User$assessmentSessionsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1129,6 +1408,8 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     aiPreference: Prisma.$UserAIPreferencePayload<ExtArgs> | null
     aiUsageLogs: Prisma.$AIUsageLogPayload<ExtArgs>[]
     aIRequestReservations: Prisma.$AIRequestReservationPayload<ExtArgs>[]
+    mentorConversation: Prisma.$MentorConversationPayload<ExtArgs> | null
+    assessmentSessions: Prisma.$AssessmentSessionPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1539,6 +1820,8 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   aiPreference<T extends Prisma.User$aiPreferenceArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$aiPreferenceArgs<ExtArgs>>): Prisma.Prisma__UserAIPreferenceClient<runtime.Types.Result.GetResult<Prisma.$UserAIPreferencePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   aiUsageLogs<T extends Prisma.User$aiUsageLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$aiUsageLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AIUsageLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   aIRequestReservations<T extends Prisma.User$aIRequestReservationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$aIRequestReservationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AIRequestReservationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  mentorConversation<T extends Prisma.User$mentorConversationArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$mentorConversationArgs<ExtArgs>>): Prisma.Prisma__MentorConversationClient<runtime.Types.Result.GetResult<Prisma.$MentorConversationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  assessmentSessions<T extends Prisma.User$assessmentSessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$assessmentSessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AssessmentSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2100,6 +2383,49 @@ export type User$aIRequestReservationsArgs<ExtArgs extends runtime.Types.Extensi
   take?: number
   skip?: number
   distinct?: Prisma.AIRequestReservationScalarFieldEnum | Prisma.AIRequestReservationScalarFieldEnum[]
+}
+
+/**
+ * User.mentorConversation
+ */
+export type User$mentorConversationArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the MentorConversation
+   */
+  select?: Prisma.MentorConversationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the MentorConversation
+   */
+  omit?: Prisma.MentorConversationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MentorConversationInclude<ExtArgs> | null
+  where?: Prisma.MentorConversationWhereInput
+}
+
+/**
+ * User.assessmentSessions
+ */
+export type User$assessmentSessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AssessmentSession
+   */
+  select?: Prisma.AssessmentSessionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AssessmentSession
+   */
+  omit?: Prisma.AssessmentSessionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AssessmentSessionInclude<ExtArgs> | null
+  where?: Prisma.AssessmentSessionWhereInput
+  orderBy?: Prisma.AssessmentSessionOrderByWithRelationInput | Prisma.AssessmentSessionOrderByWithRelationInput[]
+  cursor?: Prisma.AssessmentSessionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AssessmentSessionScalarFieldEnum | Prisma.AssessmentSessionScalarFieldEnum[]
 }
 
 /**

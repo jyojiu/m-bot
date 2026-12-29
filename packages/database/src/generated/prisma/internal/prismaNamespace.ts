@@ -398,6 +398,10 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 
 export const ModelName = {
   User: 'User',
+  AssessmentSession: 'AssessmentSession',
+  AssessmentQuestion: 'AssessmentQuestion',
+  MentorConversation: 'MentorConversation',
+  MentorConversationTurn: 'MentorConversationTurn',
   DeveloperProfile: 'DeveloperProfile',
   UserSkill: 'UserSkill',
   Skill: 'Skill',
@@ -420,7 +424,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "developerProfile" | "userSkill" | "skill" | "userAIConfiguration" | "userAIPreference" | "aIUsageLog" | "aIRequestReservation"
+    modelProps: "user" | "assessmentSession" | "assessmentQuestion" | "mentorConversation" | "mentorConversationTurn" | "developerProfile" | "userSkill" | "skill" | "userAIConfiguration" | "userAIPreference" | "aIUsageLog" | "aIRequestReservation"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -495,6 +499,302 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.UserCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.UserCountAggregateOutputType> | number
+        }
+      }
+    }
+    AssessmentSession: {
+      payload: Prisma.$AssessmentSessionPayload<ExtArgs>
+      fields: Prisma.AssessmentSessionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AssessmentSessionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AssessmentSessionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AssessmentSessionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AssessmentSessionPayload>
+        }
+        findFirst: {
+          args: Prisma.AssessmentSessionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AssessmentSessionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AssessmentSessionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AssessmentSessionPayload>
+        }
+        findMany: {
+          args: Prisma.AssessmentSessionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AssessmentSessionPayload>[]
+        }
+        create: {
+          args: Prisma.AssessmentSessionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AssessmentSessionPayload>
+        }
+        createMany: {
+          args: Prisma.AssessmentSessionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.AssessmentSessionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AssessmentSessionPayload>[]
+        }
+        delete: {
+          args: Prisma.AssessmentSessionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AssessmentSessionPayload>
+        }
+        update: {
+          args: Prisma.AssessmentSessionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AssessmentSessionPayload>
+        }
+        deleteMany: {
+          args: Prisma.AssessmentSessionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AssessmentSessionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.AssessmentSessionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AssessmentSessionPayload>[]
+        }
+        upsert: {
+          args: Prisma.AssessmentSessionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AssessmentSessionPayload>
+        }
+        aggregate: {
+          args: Prisma.AssessmentSessionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAssessmentSession>
+        }
+        groupBy: {
+          args: Prisma.AssessmentSessionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AssessmentSessionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AssessmentSessionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AssessmentSessionCountAggregateOutputType> | number
+        }
+      }
+    }
+    AssessmentQuestion: {
+      payload: Prisma.$AssessmentQuestionPayload<ExtArgs>
+      fields: Prisma.AssessmentQuestionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AssessmentQuestionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AssessmentQuestionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AssessmentQuestionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AssessmentQuestionPayload>
+        }
+        findFirst: {
+          args: Prisma.AssessmentQuestionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AssessmentQuestionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AssessmentQuestionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AssessmentQuestionPayload>
+        }
+        findMany: {
+          args: Prisma.AssessmentQuestionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AssessmentQuestionPayload>[]
+        }
+        create: {
+          args: Prisma.AssessmentQuestionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AssessmentQuestionPayload>
+        }
+        createMany: {
+          args: Prisma.AssessmentQuestionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.AssessmentQuestionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AssessmentQuestionPayload>[]
+        }
+        delete: {
+          args: Prisma.AssessmentQuestionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AssessmentQuestionPayload>
+        }
+        update: {
+          args: Prisma.AssessmentQuestionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AssessmentQuestionPayload>
+        }
+        deleteMany: {
+          args: Prisma.AssessmentQuestionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AssessmentQuestionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.AssessmentQuestionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AssessmentQuestionPayload>[]
+        }
+        upsert: {
+          args: Prisma.AssessmentQuestionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AssessmentQuestionPayload>
+        }
+        aggregate: {
+          args: Prisma.AssessmentQuestionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAssessmentQuestion>
+        }
+        groupBy: {
+          args: Prisma.AssessmentQuestionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AssessmentQuestionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AssessmentQuestionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AssessmentQuestionCountAggregateOutputType> | number
+        }
+      }
+    }
+    MentorConversation: {
+      payload: Prisma.$MentorConversationPayload<ExtArgs>
+      fields: Prisma.MentorConversationFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MentorConversationFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MentorConversationPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MentorConversationFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MentorConversationPayload>
+        }
+        findFirst: {
+          args: Prisma.MentorConversationFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MentorConversationPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MentorConversationFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MentorConversationPayload>
+        }
+        findMany: {
+          args: Prisma.MentorConversationFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MentorConversationPayload>[]
+        }
+        create: {
+          args: Prisma.MentorConversationCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MentorConversationPayload>
+        }
+        createMany: {
+          args: Prisma.MentorConversationCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.MentorConversationCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MentorConversationPayload>[]
+        }
+        delete: {
+          args: Prisma.MentorConversationDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MentorConversationPayload>
+        }
+        update: {
+          args: Prisma.MentorConversationUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MentorConversationPayload>
+        }
+        deleteMany: {
+          args: Prisma.MentorConversationDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MentorConversationUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.MentorConversationUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MentorConversationPayload>[]
+        }
+        upsert: {
+          args: Prisma.MentorConversationUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MentorConversationPayload>
+        }
+        aggregate: {
+          args: Prisma.MentorConversationAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMentorConversation>
+        }
+        groupBy: {
+          args: Prisma.MentorConversationGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MentorConversationGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MentorConversationCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MentorConversationCountAggregateOutputType> | number
+        }
+      }
+    }
+    MentorConversationTurn: {
+      payload: Prisma.$MentorConversationTurnPayload<ExtArgs>
+      fields: Prisma.MentorConversationTurnFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MentorConversationTurnFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MentorConversationTurnPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MentorConversationTurnFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MentorConversationTurnPayload>
+        }
+        findFirst: {
+          args: Prisma.MentorConversationTurnFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MentorConversationTurnPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MentorConversationTurnFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MentorConversationTurnPayload>
+        }
+        findMany: {
+          args: Prisma.MentorConversationTurnFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MentorConversationTurnPayload>[]
+        }
+        create: {
+          args: Prisma.MentorConversationTurnCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MentorConversationTurnPayload>
+        }
+        createMany: {
+          args: Prisma.MentorConversationTurnCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.MentorConversationTurnCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MentorConversationTurnPayload>[]
+        }
+        delete: {
+          args: Prisma.MentorConversationTurnDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MentorConversationTurnPayload>
+        }
+        update: {
+          args: Prisma.MentorConversationTurnUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MentorConversationTurnPayload>
+        }
+        deleteMany: {
+          args: Prisma.MentorConversationTurnDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MentorConversationTurnUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.MentorConversationTurnUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MentorConversationTurnPayload>[]
+        }
+        upsert: {
+          args: Prisma.MentorConversationTurnUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MentorConversationTurnPayload>
+        }
+        aggregate: {
+          args: Prisma.MentorConversationTurnAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMentorConversationTurn>
+        }
+        groupBy: {
+          args: Prisma.MentorConversationTurnGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MentorConversationTurnGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MentorConversationTurnCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MentorConversationTurnCountAggregateOutputType> | number
         }
       }
     }
@@ -1069,6 +1369,79 @@ export const UserScalarFieldEnum = {
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
 
 
+export const AssessmentSessionScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  activeUserId: 'activeUserId',
+  topic: 'topic',
+  status: 'status',
+  nextDifficulty: 'nextDifficulty',
+  questionCount: 'questionCount',
+  answeredCount: 'answeredCount',
+  correctCount: 'correctCount',
+  generationRequestId: 'generationRequestId',
+  generationExpiresAt: 'generationExpiresAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  finishedAt: 'finishedAt',
+  mode: 'mode',
+  pointsEarned: 'pointsEarned'
+} as const
+
+export type AssessmentSessionScalarFieldEnum = (typeof AssessmentSessionScalarFieldEnum)[keyof typeof AssessmentSessionScalarFieldEnum]
+
+
+export const AssessmentQuestionScalarFieldEnum = {
+  id: 'id',
+  sessionId: 'sessionId',
+  position: 'position',
+  difficulty: 'difficulty',
+  concept: 'concept',
+  question: 'question',
+  options: 'options',
+  correctIndex: 'correctIndex',
+  explanation: 'explanation',
+  generationRequestId: 'generationRequestId',
+  selectedIndex: 'selectedIndex',
+  isCorrect: 'isCorrect',
+  answeredAt: 'answeredAt',
+  createdAt: 'createdAt',
+  rubric: 'rubric',
+  rubricScores: 'rubricScores',
+  writtenAnswer: 'writtenAnswer',
+  score: 'score',
+  evaluationFeedback: 'evaluationFeedback',
+  misconceptions: 'misconceptions'
+} as const
+
+export type AssessmentQuestionScalarFieldEnum = (typeof AssessmentQuestionScalarFieldEnum)[keyof typeof AssessmentQuestionScalarFieldEnum]
+
+
+export const MentorConversationScalarFieldEnum = {
+  userId: 'userId',
+  enabled: 'enabled',
+  revision: 'revision',
+  pendingRequestId: 'pendingRequestId',
+  pendingUntil: 'pendingUntil',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MentorConversationScalarFieldEnum = (typeof MentorConversationScalarFieldEnum)[keyof typeof MentorConversationScalarFieldEnum]
+
+
+export const MentorConversationTurnScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  requestId: 'requestId',
+  question: 'question',
+  answer: 'answer',
+  createdAt: 'createdAt'
+} as const
+
+export type MentorConversationTurnScalarFieldEnum = (typeof MentorConversationTurnScalarFieldEnum)[keyof typeof MentorConversationTurnScalarFieldEnum]
+
+
 export const DeveloperProfileScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
@@ -1260,6 +1633,76 @@ export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaM
 
 
 /**
+ * Reference to a field of type 'AssessmentStatus'
+ */
+export type EnumAssessmentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AssessmentStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'AssessmentStatus[]'
+ */
+export type ListEnumAssessmentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AssessmentStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'AssessmentDifficulty'
+ */
+export type EnumAssessmentDifficultyFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AssessmentDifficulty'>
+    
+
+
+/**
+ * Reference to a field of type 'AssessmentDifficulty[]'
+ */
+export type ListEnumAssessmentDifficultyFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AssessmentDifficulty[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Int'
+ */
+export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
+    
+
+
+/**
+ * Reference to a field of type 'Int[]'
+ */
+export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
+    
+
+
+/**
+ * Reference to a field of type 'AssessmentMode'
+ */
+export type EnumAssessmentModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AssessmentMode'>
+    
+
+
+/**
+ * Reference to a field of type 'AssessmentMode[]'
+ */
+export type ListEnumAssessmentModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AssessmentMode[]'>
+    
+
+
+/**
+ * Reference to a field of type 'BigInt'
+ */
+export type BigIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BigInt'>
+    
+
+
+/**
+ * Reference to a field of type 'BigInt[]'
+ */
+export type ListBigIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BigInt[]'>
+    
+
+
+/**
  * Reference to a field of type 'ExperienceLevel'
  */
 export type EnumExperienceLevelFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ExperienceLevel'>
@@ -1284,20 +1727,6 @@ export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, '
  * Reference to a field of type 'Float[]'
  */
 export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
-    
-
-
-/**
- * Reference to a field of type 'Int'
- */
-export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
-    
-
-
-/**
- * Reference to a field of type 'Int[]'
- */
-export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
     
 
 
@@ -1550,6 +1979,10 @@ export interface PrismaClientOptionsWithAdapter extends PrismaClientBaseOptions 
 export type PrismaClientOptions = PrismaClientOptionsWithAccelerateUrl | PrismaClientOptionsWithAdapter
 export type GlobalOmitConfig = {
   user?: Prisma.UserOmit
+  assessmentSession?: Prisma.AssessmentSessionOmit
+  assessmentQuestion?: Prisma.AssessmentQuestionOmit
+  mentorConversation?: Prisma.MentorConversationOmit
+  mentorConversationTurn?: Prisma.MentorConversationTurnOmit
   developerProfile?: Prisma.DeveloperProfileOmit
   userSkill?: Prisma.UserSkillOmit
   skill?: Prisma.SkillOmit

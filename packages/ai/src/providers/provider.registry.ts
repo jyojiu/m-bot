@@ -22,7 +22,10 @@ import {
 import {
   COMPATIBLE_PROVIDERS
 } from "./compatible/compatible.constants.js";
-import { AnthropicProvider } from "../index.js";
+
+import {
+  AnthropicProvider
+} from "./anthropic/anthropic.provider.js";
 
 export class AIProviderRegistry {
 

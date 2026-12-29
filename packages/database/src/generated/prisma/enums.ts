@@ -111,3 +111,29 @@ export const AIRequestReservationStatus = {
 } as const
 
 export type AIRequestReservationStatus = (typeof AIRequestReservationStatus)[keyof typeof AIRequestReservationStatus]
+
+
+export const AssessmentStatus = {
+  ACTIVE: 'ACTIVE',
+  COMPLETED: 'COMPLETED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type AssessmentStatus = (typeof AssessmentStatus)[keyof typeof AssessmentStatus]
+
+
+export const AssessmentDifficulty = {
+  EASY: 'EASY',
+  MEDIUM: 'MEDIUM',
+  HARD: 'HARD'
+} as const
+
+export type AssessmentDifficulty = (typeof AssessmentDifficulty)[keyof typeof AssessmentDifficulty]
+
+
+export const AssessmentMode = {
+  MCQ: 'MCQ',
+  DESCRIPTIVE: 'DESCRIPTIVE'
+} as const
+
+export type AssessmentMode = (typeof AssessmentMode)[keyof typeof AssessmentMode]

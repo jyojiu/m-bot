@@ -41,7 +41,7 @@ import {
 
 } from "../validation/feature-policies.js";
 
-import type {
+import{
 
   AIFeature
 
@@ -62,68 +62,101 @@ export class AIConfigurationResolver {
 
   ) {}
 
-  async resolve(
-    input: ResolveConfigurationInput
-  ): Promise<ResolvedAIConfiguration> {
 
-    if (!input.userId?.trim()) {
+async resolve(
+  input: ResolveConfigurationInput
+): Promise<ResolvedAIConfiguration> {
 
-      throw new AIError(
-        AIErrorCode.INVALID_REQUEST,
-        "User ID is required."
-      );
-    }
+  if (!input.userId?.trim()) {
 
-    // Step 1: Retrieve user AI preferences.
+    throw new AIError(
+      AIErrorCode.INVALID_REQUEST,
+      "User ID is required."
+    );
+  }
 
-    const preferences =
-      await this.repository.getUserPreferences(
-        input.userId
-      );
+  const isConnectionTest =
+    input.feature === AIFeature.CONNECTION_TEST;
 
-    if (!preferences?.aiEnabled) {
+  // 1. Retrieve user AI preferences.
 
-      throw new AIError(
-        AIErrorCode.AI_DISABLED,
-        "AI features are not enabled for this user."
-      );
-    }
+  const preferences =
+    await this.repository.getUserPreferences(
+      input.userId
+    );
 
-    // Step 2: Resolve configuration ID.
+  if (
+    !preferences ||
+    (!isConnectionTest && !preferences.aiEnabled)
+  ) {
 
-    const configurationId =
-      input.configurationId ??
-      preferences.defaultConfigurationId;
+    throw new AIError(
+      AIErrorCode.AI_DISABLED,
+      "AI features are not enabled for this user."
+    );
+  }
 
-    if (!configurationId) {
+  // 2. Connection tests require an explicit configuration.
 
-      throw new AIError(
-        AIErrorCode.DEFAULT_CONFIGURATION_NOT_SET,
-        "No AI configuration has been selected."
-      );
-    }
+  if (
+    isConnectionTest &&
+    !input.configurationId
+  ) {
 
-    // Step 3: Retrieve owned configuration.
+    throw new AIError(
+      AIErrorCode.INVALID_REQUEST,
+      "A configuration ID is required for connection testing."
+    );
+  }
 
-    const configuration =
-      await this.repository.getConfiguration(
-        input.userId,
-        configurationId
-      );
+  const configurationId =
+    input.configurationId ??
+    preferences.defaultConfigurationId;
+
+  if (!configurationId) {
+
+    throw new AIError(
+      AIErrorCode.DEFAULT_CONFIGURATION_NOT_SET,
+      "No AI configuration has been selected."
+    );
+  }
+
+  // 3. Retrieve owned configuration.
+
+  const configuration =
+    await this.repository.getConfiguration(
+      input.userId,
+      configurationId
+    );
+
+  if (
+    !configuration ||
+    configuration.userId !== input.userId ||
+    configuration.id !== configurationId
+  ) {
+
+    throw new AIError(
+      AIErrorCode.CONFIGURATION_NOT_FOUND,
+      "AI configuration was not found."
+    );
+  }
+
+  // 4. Validate configuration status.
+
+  if (isConnectionTest) {
 
     if (
-      !configuration ||
-      configuration.userId !== input.userId ||
-      configuration.id !== configurationId
+      configuration.status ===
+      AIConfigurationStatus.DISABLED
     ) {
 
       throw new AIError(
-        AIErrorCode.CONFIGURATION_NOT_FOUND,
-        "AI configuration was not found."
+        AIErrorCode.CONFIGURATION_INACTIVE,
+        "Enable this configuration before testing it."
       );
     }
 
-    // Step 4: Validate configuration status.
+  } else {
 
     if (
       configuration.status !==
@@ -138,67 +171,79 @@ export class AIConfigurationResolver {
         }
       );
     }
-
-    // Step 5: Verify provider registration.
-
-    this.providerRegistry.get(
-      configuration.provider
-    );
-
-    // Step 6: Resolve generation options.
-
-    const options = this.resolveOptions(
-      configuration,
-      input.feature,
-      input.options
-    );
-
-    // Step 7: Decrypt API credentials.
-
-    const apiKey = this.decryptCredential(
-      configuration
-    );
-
-    // Step 8: Validate provider configuration.
-
-    const providerConfig: AIProviderConfig = {
-
-      provider: configuration.provider,
-
-      model: configuration.model,
-
-      apiKey,
-
-      baseUrl:
-        configuration.baseUrl ?? undefined
-    };
-
-    credentialValidator.validate(
-      providerConfig
-    );
-
-    // Step 9: Return internal configuration.
-
-    return {
-
-      configurationId: configuration.id,
-
-      userId: configuration.userId,
-
-      configurationName: configuration.name,
-
-      providerConfig,
-
-      options,
-
-      dailyRequestLimit:
-        preferences.dailyRequestLimit,
-
-      contextSharingEnabled:
-        preferences.contextSharingEnabled &&
-        preferences.contextConsentAt !== null
-    };
   }
+
+  // 5. Verify provider registration.
+
+  this.providerRegistry.get(
+    configuration.provider
+  );
+
+  // 6. Resolve generation options.
+
+  const options: AIGenerationOptions =
+    isConnectionTest
+      ? {
+          maxOutputTokens: 512,
+
+          timeoutMs:
+            AI_DEFAULTS.CONNECTION_TEST_TIMEOUT_MS,
+
+          responseFormat: "text"
+        }
+      : this.resolveOptions(
+          configuration,
+          input.feature,
+          input.options
+        );
+
+  // 7. Decrypt credentials.
+
+  const apiKey =
+    this.decryptCredential(configuration);
+
+  // 8. Validate provider configuration.
+
+  const providerConfig: AIProviderConfig = {
+
+    provider: configuration.provider,
+
+    model: configuration.model,
+
+    apiKey,
+
+    baseUrl:
+      configuration.baseUrl ?? undefined
+  };
+
+  credentialValidator.validate(
+    providerConfig
+  );
+
+  // 9. Return internal configuration.
+
+  return {
+
+    configurationId: configuration.id,
+
+    userId: configuration.userId,
+
+    configurationName: configuration.name,
+
+    providerConfig,
+
+    options,
+
+    dailyRequestLimit:
+      preferences.dailyRequestLimit,
+
+    contextSharingEnabled:
+      !isConnectionTest &&
+      preferences.contextSharingEnabled &&
+      preferences.contextConsentAt !== null
+  };
+}
+
 
   private decryptCredential(
     configuration: StoredAIConfiguration

@@ -26,11 +26,16 @@ import type {
   AIGatewayDependencies
 } from "./gateway.types.js";
 
+import {
+  AIFeature,
+  AIRole
+} from "../types/index.js";
+
 export class AIGatewayService {
 
   constructor(
     private readonly dependencies: AIGatewayDependencies
-  ) {}
+  ) { }
 
   async generate(
     input: AIGatewayRequest
@@ -71,6 +76,79 @@ export class AIGatewayService {
           options: request.options
         });
 
+      // Prepare provider messages.
+
+      let providerMessages =
+        request.messages;
+
+      // Only attach developer context when the user
+      // has provided context-sharing consent.
+
+      if (
+
+        request.developerContext &&
+
+        configuration.contextSharingEnabled
+
+      ) {
+
+        const contextMessage = [
+
+          "Developer profile context:",
+
+          "Use this information only to personalize technical explanations.",
+
+          request.developerContext
+
+        ].join("\n");
+
+        const [firstMessage, ...remainingMessages] =
+          request.messages;
+
+        if (
+          firstMessage?.role === AIRole.SYSTEM
+        ) {
+
+          providerMessages = [
+
+            {
+              role: AIRole.SYSTEM,
+
+              content:
+                `${firstMessage.content}\n\n${contextMessage}`
+            },
+
+            ...remainingMessages
+          ];
+
+        } else {
+
+          providerMessages = [
+
+            {
+              role: AIRole.SYSTEM,
+
+              content: contextMessage
+            },
+
+            ...request.messages
+          ];
+        }
+
+        // Validate the final message payload, including
+        // the additional personalization context.
+
+        providerMessages =
+          validator.validate({
+
+            ...request,
+
+            messages: providerMessages,
+
+            developerContext: undefined
+
+          }).messages;
+      }
       // 3. Validate final generation options.
 
       const options = validator.validateOptions(
@@ -185,7 +263,7 @@ export class AIGatewayService {
           configuration.providerConfig,
 
           {
-            messages: request.messages,
+            messages: providerMessages,
             options,
             signal: request.signal
           }
@@ -237,21 +315,28 @@ export class AIGatewayService {
 
       // 9. Update configuration last-used timestamp.
 
-      await this.runBestEffort(
+      // 9. Update configuration last-used timestamp.
 
-        AIGatewayEvent.CONFIGURATION_UPDATE_FAILED,
+      if (
+        request.feature !== AIFeature.CONNECTION_TEST
+      ) {
 
-        request.requestId,
+        await this.runBestEffort(
 
-        () => configurationRepository.updateLastUsedAt(
+          AIGatewayEvent.CONFIGURATION_UPDATE_FAILED,
 
-          request.userId,
+          request.requestId,
 
-          configuration.configurationId,
+          () => configurationRepository.updateLastUsedAt(
 
-          new Date()
-        )
-      );
+            request.userId,
+
+            configuration.configurationId,
+
+            new Date()
+          )
+        );
+      }
 
       return response;
 
@@ -270,12 +355,12 @@ export class AIGatewayService {
             ? 0
 
             : Math.max(
-                0,
-                Math.round(
-                  performance.now() -
-                  providerStartedAt
-                )
-              );
+              0,
+              Math.round(
+                performance.now() -
+                providerStartedAt
+              )
+            );
 
         await this.runBestEffort(
 

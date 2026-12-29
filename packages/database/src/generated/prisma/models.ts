@@ -9,6 +9,10 @@
  * 🟢 You can import this file directly.
  */
 export type * from './models/User.js'
+export type * from './models/AssessmentSession.js'
+export type * from './models/AssessmentQuestion.js'
+export type * from './models/MentorConversation.js'
+export type * from './models/MentorConversationTurn.js'
 export type * from './models/DeveloperProfile.js'
 export type * from './models/UserSkill.js'
 export type * from './models/Skill.js'

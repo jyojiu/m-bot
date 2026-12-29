@@ -47,6 +47,26 @@ export { Prisma }
  */
 export type User = Prisma.UserModel
 /**
+ * Model AssessmentSession
+ * 
+ */
+export type AssessmentSession = Prisma.AssessmentSessionModel
+/**
+ * Model AssessmentQuestion
+ * 
+ */
+export type AssessmentQuestion = Prisma.AssessmentQuestionModel
+/**
+ * Model MentorConversation
+ * 
+ */
+export type MentorConversation = Prisma.MentorConversationModel
+/**
+ * Model MentorConversationTurn
+ * 
+ */
+export type MentorConversationTurn = Prisma.MentorConversationTurnModel
+/**
  * Model DeveloperProfile
  * 
  */

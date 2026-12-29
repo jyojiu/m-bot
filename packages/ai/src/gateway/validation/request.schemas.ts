@@ -86,9 +86,11 @@ export const gatewayRequestSchema = z.object({
 
   feature: z.nativeEnum(AIFeature),
 
-  configurationId: identifierSchema.optional(),
+  configurationId:
+    identifierSchema.optional(),
 
-  requestId: identifierSchema.optional(),
+  requestId:
+    identifierSchema.optional(),
 
   messages: z.array(aiMessageSchema)
 
@@ -96,8 +98,20 @@ export const gatewayRequestSchema = z.object({
 
     .max(LIMITS.MAX_MESSAGES),
 
-  options: generationOptionsSchema.optional(),
+  options:
+    generationOptionsSchema.optional(),
 
-  signal: z.instanceof(AbortSignal).optional()
+  developerContext: z.string()
+
+    .trim()
+
+    .min(1)
+
+    .max(4000)
+
+    .optional(),
+
+  signal:
+    z.instanceof(AbortSignal).optional()
 
 }).strict();

@@ -764,14 +764,6 @@ export type EnumAIProviderFieldUpdateOperationsInput = {
   set?: $Enums.AIProvider
 }
 
-export type NullableIntFieldUpdateOperationsInput = {
-  set?: number | null
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
-}
-
 export type EnumAIConfigurationStatusFieldUpdateOperationsInput = {
   set?: $Enums.AIConfigurationStatus
 }

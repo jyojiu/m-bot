@@ -84,6 +84,22 @@ export class AIRequestValidator {
 
     const request = parsed.data;
 
+    if (
+
+      request.developerContext !== undefined &&
+
+      request.feature !== AIFeature.GENERAL_CHAT
+
+    ) {
+
+      throw new AIError(
+
+        AIErrorCode.INVALID_REQUEST,
+
+        "Developer context is not supported for this feature."
+      );
+    }
+
     this.validateCancellation(
       request.signal
     );
@@ -266,13 +282,13 @@ export class AIRequestValidator {
 
     if (
       totalCharacters >
-        LIMITS.MAX_TOTAL_CHARACTERS ||
+      LIMITS.MAX_TOTAL_CHARACTERS ||
 
       totalCharacters >
-        policy.maxInputCharacters ||
+      policy.maxInputCharacters ||
 
       totalBytes >
-        LIMITS.MAX_TOTAL_INPUT_BYTES
+      LIMITS.MAX_TOTAL_INPUT_BYTES
     ) {
 
       throw new AIError(
@@ -323,7 +339,7 @@ export class AIRequestValidator {
       validated.maxOutputTokens !== undefined &&
 
       validated.maxOutputTokens >
-        policy.maxOutputTokens
+      policy.maxOutputTokens
 
     ) {
 
@@ -340,7 +356,7 @@ export class AIRequestValidator {
       validated.timeoutMs !== undefined &&
 
       validated.timeoutMs >
-        policy.maxTimeoutMs
+      policy.maxTimeoutMs
 
     ) {
 

@@ -1,0 +1,7 @@
+export const MEMORY_CONSTANTS = {
+
+  MAX_HISTORY_CHARACTERS: 24000,
+
+  MAX_HISTORY_TURNS: 10
+
+} as const;

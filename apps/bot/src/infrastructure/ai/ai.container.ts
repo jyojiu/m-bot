@@ -34,12 +34,13 @@ import {
 } from "@m-bot/database";
 
 export interface AIContainer {
-
   gateway: AIGatewayService;
 
   requestGuard: AIRequestGuard;
 
   usageService: AIUsageService;
+
+  encryptionService: EncryptionService;
 }
 
 let container: AIContainer | undefined;
@@ -131,7 +132,9 @@ export function getAIContainer(): AIContainer {
 
     requestGuard,
 
-    usageService
+    usageService,
+
+    encryptionService
   };
 
   return container;
@@ -140,4 +143,8 @@ export function getAIContainer(): AIContainer {
 export function getAIGateway(): AIGatewayService {
 
   return getAIContainer().gateway;
+}
+
+export function getAIEncryptionService(): EncryptionService {
+  return getAIContainer().encryptionService;
 }

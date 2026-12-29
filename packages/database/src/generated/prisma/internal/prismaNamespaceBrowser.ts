@@ -52,6 +52,10 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   User: 'User',
+  AssessmentSession: 'AssessmentSession',
+  AssessmentQuestion: 'AssessmentQuestion',
+  MentorConversation: 'MentorConversation',
+  MentorConversationTurn: 'MentorConversationTurn',
   DeveloperProfile: 'DeveloperProfile',
   UserSkill: 'UserSkill',
   Skill: 'Skill',
@@ -89,6 +93,79 @@ export const UserScalarFieldEnum = {
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+export const AssessmentSessionScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  activeUserId: 'activeUserId',
+  topic: 'topic',
+  status: 'status',
+  nextDifficulty: 'nextDifficulty',
+  questionCount: 'questionCount',
+  answeredCount: 'answeredCount',
+  correctCount: 'correctCount',
+  generationRequestId: 'generationRequestId',
+  generationExpiresAt: 'generationExpiresAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  finishedAt: 'finishedAt',
+  mode: 'mode',
+  pointsEarned: 'pointsEarned'
+} as const
+
+export type AssessmentSessionScalarFieldEnum = (typeof AssessmentSessionScalarFieldEnum)[keyof typeof AssessmentSessionScalarFieldEnum]
+
+
+export const AssessmentQuestionScalarFieldEnum = {
+  id: 'id',
+  sessionId: 'sessionId',
+  position: 'position',
+  difficulty: 'difficulty',
+  concept: 'concept',
+  question: 'question',
+  options: 'options',
+  correctIndex: 'correctIndex',
+  explanation: 'explanation',
+  generationRequestId: 'generationRequestId',
+  selectedIndex: 'selectedIndex',
+  isCorrect: 'isCorrect',
+  answeredAt: 'answeredAt',
+  createdAt: 'createdAt',
+  rubric: 'rubric',
+  rubricScores: 'rubricScores',
+  writtenAnswer: 'writtenAnswer',
+  score: 'score',
+  evaluationFeedback: 'evaluationFeedback',
+  misconceptions: 'misconceptions'
+} as const
+
+export type AssessmentQuestionScalarFieldEnum = (typeof AssessmentQuestionScalarFieldEnum)[keyof typeof AssessmentQuestionScalarFieldEnum]
+
+
+export const MentorConversationScalarFieldEnum = {
+  userId: 'userId',
+  enabled: 'enabled',
+  revision: 'revision',
+  pendingRequestId: 'pendingRequestId',
+  pendingUntil: 'pendingUntil',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MentorConversationScalarFieldEnum = (typeof MentorConversationScalarFieldEnum)[keyof typeof MentorConversationScalarFieldEnum]
+
+
+export const MentorConversationTurnScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  requestId: 'requestId',
+  question: 'question',
+  answer: 'answer',
+  createdAt: 'createdAt'
+} as const
+
+export type MentorConversationTurnScalarFieldEnum = (typeof MentorConversationTurnScalarFieldEnum)[keyof typeof MentorConversationTurnScalarFieldEnum]
 
 
 export const DeveloperProfileScalarFieldEnum = {

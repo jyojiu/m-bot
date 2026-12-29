@@ -505,10 +505,6 @@ export type UserSkillUncheckedUpdateManyWithoutUserNestedInput = {
   deleteMany?: Prisma.UserSkillScalarWhereInput | Prisma.UserSkillScalarWhereInput[]
 }
 
-export type NullableDateTimeFieldUpdateOperationsInput = {
-  set?: Date | string | null
-}
-
 export type UserSkillCreateNestedManyWithoutSkillInput = {
   create?: Prisma.XOR<Prisma.UserSkillCreateWithoutSkillInput, Prisma.UserSkillUncheckedCreateWithoutSkillInput> | Prisma.UserSkillCreateWithoutSkillInput[] | Prisma.UserSkillUncheckedCreateWithoutSkillInput[]
   connectOrCreate?: Prisma.UserSkillCreateOrConnectWithoutSkillInput | Prisma.UserSkillCreateOrConnectWithoutSkillInput[]
