@@ -114,6 +114,8 @@ model User {
   assessmentSessions AssessmentSession[]
   learningRoadmaps LearningRoadmap[]
   practiceExercises PracticeExercise[]
+  studyNotes StudyNote[]
+  revisionCards RevisionCard[]
 }
 
 model AssessmentSession {
@@ -476,4 +478,31 @@ model PracticeReview {
   exercise PracticeExercise @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
 
   @@index([exerciseId, createdAt])
+}
+
+model StudyNote {
+  id        String   @id @default(uuid())
+  userId    String
+  topic     String
+  content   String
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+}
+
+model RevisionCard {
+  id        String   @id @default(uuid())
+  userId    String
+  topic     String
+  question  String
+  answer    String
+  stage     Int      @default(0)
+  dueAt     DateTime @default(now())
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, dueAt])
 }

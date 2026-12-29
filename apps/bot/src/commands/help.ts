@@ -68,7 +68,9 @@ const help: Command = {
             "`/practice view/list/hint/submit` — Resume, get hints, and request static AI code review.",
             "`/roadmap create` — Generate a weekly learning plan.",
             "`/roadmap view/list/complete` — Track learning milestones.",
-            "`/progress` — Track personal XP, level and streak."
+            "`/progress` — Track personal XP, level and streak.",
+            "`/notes add/list/view/delete` — Private study notes.",
+            "`/revision add/due/list/reveal/grade/delete` — Spaced flashcard practice."
           ].join("\n")
         },
 
