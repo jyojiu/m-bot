@@ -1,0 +1,41 @@
+name: TARS CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: mbot
+          POSTGRES_PASSWORD: mbot_ci_test_only
+          POSTGRES_DB: mbot
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U mbot -d mbot"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      # Local, disposable CI database; no cloud database or Discord credentials.
+      DATABASE_URL: postgresql://mbot:mbot_ci_test_only@localhost:5432/mbot?schema=public
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @m-bot/database exec prisma migrate deploy --config prisma7.config.ts
+      - run: pnpm verify

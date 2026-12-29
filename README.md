@@ -41,12 +41,16 @@ Keep all real credentials outside the repository. When pulling new migrations, b
 - `/roadmap view`, `list`, `complete` — Retrieve and complete saved milestones. Plan IDs are shown in the bot.
 
 - `/progress` — Derived XP, level, streak and completion counts.
+- `/notes add/list/view/delete` — Save and manage private study notes.
+- `/revision add/due/list/reveal/grade/delete` — Create and self-grade flashcards on a fixed spaced repetition schedule.
 
 Run the dependency-free scoring and roadmap validation tests with Node.js 24:
 
 ```bash
-node --experimental-strip-types --test apps/bot/tests/*.test.ts
+pnpm test
 ```
+
+Run `pnpm verify` to generate Prisma, build, typecheck, run unit tests and validate Discord command payloads without Discord credentials. CI is configured to run migrations against an isolated PostgreSQL service.
 
 Roadmap and assessment insights are private. A roadmap includes stored profile/assessment context only if context sharing is enabled.
 
