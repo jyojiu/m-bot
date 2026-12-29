@@ -1,0 +1,20 @@
+import { DatabaseSync } from "node:sqlite";
+import { readFileSync } from "node:fs";
+// Real SQLite SQL in an isolated in-memory DB, wrapped in the subset of D1 used here.
+export function createTestDb() {
+  const db = new DatabaseSync(":memory:");
+  db.exec(readFileSync(new URL("../migrations/0001_experiment.sql", import.meta.url), "utf8"));
+  db.exec(readFileSync(new URL("../migrations/0002_profiles.sql", import.meta.url), "utf8"));
+  const binding = {
+    prepare(sql) {
+      const statement = db.prepare(sql);
+      const bind = (...args) => ({
+        async run() { return { meta: { changes: Number(statement.run(...args).changes) } }; },
+        async first() { return statement.get(...args) ?? null; },
+        async all() { return { results: statement.all(...args) }; }
+      });
+      return { bind, ...bind() };
+    }
+  };
+  return { db, binding };
+}

@@ -1,0 +1,198 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { createWorker } from "../src/worker.mjs";
+import { createTestDb } from "./sqlite-d1.mjs";
+import { commands } from "../src/commands.mjs";
+
+const now = 1798500000000;
+const user = "123456789012345678";
+const guild = "123456789012345679";
+const app = "123456789012345680";
+const channel = "123456789012345681";
+const idFor = n => String(123456789012345700n + BigInt(n));
+const { publicKey, privateKey } = await crypto.subtle.generateKey("Ed25519", true, ["sign", "verify"]);
+const publicHex = Buffer.from(await crypto.subtle.exportKey("raw", publicKey)).toString("hex");
+const envFor = DB => ({ DB, DISCORD_PUBLIC_KEY: publicHex, DISCORD_APPLICATION_ID: app, TEST_GUILD_ID: guild, TEST_USER_ID: user, DISCORD_BOT_TOKEN: "fake-test-token", GROQ_API_KEY: "fake-test-key", GROQ_MODEL: "fake-model" });
+function interaction(name, options = [], n = 0) {
+  return { id: idFor(n), application_id: app, type: 2, guild_id: guild, member: { user: { id: user } }, token: "test-interaction-token", data: { name, options } };
+}
+async function signed(payload, ts = now, tamper = false) {
+  const body = typeof payload === "string" ? payload : JSON.stringify(payload);
+  const timestamp = String(Math.floor(ts / 1000));
+  const signature = Buffer.from(await crypto.subtle.sign("Ed25519", privateKey, new TextEncoder().encode(timestamp + body))).toString("hex");
+  return new Request("https://edge.example/interactions", { method: "POST", headers: {
+    "X-Signature-Ed25519": signature, "X-Signature-Timestamp": timestamp, "Content-Type": "application/json"
+  }, body: tamper ? body + " " : body });
+}
+function mockNetwork() {
+  const calls = [];
+  const network = async (url, init) => {
+    calls.push({ url, method: init.method, body: JSON.parse(init.body) });
+    if (url.includes("api.groq.com")) return Response.json({ choices: [{ message: { content: "Use a hash map." } }] });
+    if (url.endsWith("/users/@me/channels")) return Response.json({ id: channel });
+    return Response.json({ ok: true });
+  };
+  return { calls, network };
+}
+async function invoke(worker, env, request) {
+  const tasks = [];
+  const response = await worker.fetch(request, env, { waitUntil(promise) { tasks.push(promise); } });
+  const body = await response.json();
+  await Promise.all(tasks);
+  return { status: response.status, body };
+}
+
+test("health, signed PING, tampering, stale signature, invalid JSON and oversized payload", async () => {
+  const worker = createWorker(() => { throw new Error("No network expected"); }, () => now);
+  const env = envFor(null);
+  assert.equal((await worker.fetch(new Request("https://edge.example/health"), env, {})).status, 200);
+  assert.deepEqual((await invoke(worker, env, await signed({ type: 1 }))).body, { type: 1 });
+  assert.equal((await invoke(worker, env, await signed({ type: 1 }, now, true))).status, 401);
+  assert.equal((await invoke(worker, env, await signed({ type: 1 }, now - 301000))).status, 401);
+  assert.equal((await invoke(worker, env, await signed("{"))).status, 400);
+  assert.equal((await invoke(worker, env, await signed("x".repeat(33000)))).status, 413);
+  const unsigned = new Request("https://edge.example/interactions", { method: "POST", body: '{"type":1}' });
+  assert.equal((await invoke(worker, env, unsigned)).status, 401);
+});
+
+test("only the dedicated guild, application and tester may execute commands", async () => {
+  const worker = createWorker(() => { throw new Error("No network expected"); }, () => now);
+  const env = envFor(null);
+  const valid = await invoke(worker, env, await signed(interaction("edge-ping")));
+  assert.equal(valid.body.type, 4);
+  assert.equal(valid.body.data.flags, 64);
+  assert.deepEqual(valid.body.data.allowed_mentions.parse, []);
+  for (const config of [
+    { TEST_USER_ID: channel }, { TEST_GUILD_ID: channel }, { DISCORD_APPLICATION_ID: channel }, { TEST_USER_ID: "" }
+  ]) {
+    const denied = await invoke(worker, { ...env, ...config }, await signed(interaction("edge-ping")));
+    assert.match(denied.body.data.content, /restricted/);
+  }
+  assert.equal((await invoke(worker, env, await signed({ ...interaction("edge-ping"), type: 3 }))).status, 400);
+});
+
+test("D1 status, deferred AI reply, duplicate protection and five-request UTC limit", async t => {
+  const { db, binding } = createTestDb(); t.after(() => db.close());
+  const { calls, network } = mockNetwork();
+  const worker = createWorker(network, () => now);
+  const env = envFor(binding);
+  const status = await invoke(worker, env, await signed(interaction("edge-status")));
+  assert.equal(status.body.type, 5);
+  assert.match(calls.at(-1).body.content, /not observed/);
+  const ask = n => interaction("edge-ask", [{ name: "question", value: "How do I use a map?" }], n);
+  for (const n of [1, 1, 2, 3, 4, 5, 6]) {
+    const result = await invoke(worker, env, await signed(ask(n)));
+    assert.equal(result.body.type, 5);
+    assert.equal(result.body.data.flags, 64);
+  }
+  const aiCalls = calls.filter(call => call.url.includes("api.groq.com"));
+  assert.equal(aiCalls.length, 5);
+  assert.equal(aiCalls[0].body.messages[1].content, "How do I use a map?");
+  assert.equal(db.prepare("SELECT COUNT(*) AS count FROM edge_ai_requests").get().count, 5);
+  assert.match(calls.at(-1).body.content, /limit reached/);
+});
+
+test("one-time reminder survives requests, cancellation replay is safe, cron claims exactly once", async t => {
+  const { db, binding } = createTestDb(); t.after(() => db.close());
+  const { calls, network } = mockNetwork();
+  let time = now;
+  const worker = createWorker(network, () => time);
+  const env = envFor(binding);
+  const reminder = (action, n) => interaction("edge-reminder", [{ name: "action", value: action }, { name: "minutes", value: 2 }], n);
+  await invoke(worker, env, await signed(reminder("set", 10)));
+  await invoke(worker, env, await signed(reminder("set", 11)));
+  assert.equal(db.prepare("SELECT COUNT(*) AS count FROM edge_reminders").get().count, 1);
+  await invoke(worker, env, await signed(reminder("cancel", 12)));
+  await invoke(worker, env, await signed(reminder("set", 13)));
+  await invoke(worker, env, await signed(reminder("cancel", 12)));
+  assert.equal(db.prepare("SELECT status FROM edge_reminders WHERE id = ?").get(idFor(13)).status, "pending");
+  await worker.scheduled({}, env);
+  assert.equal(calls.filter(c => c.url.endsWith("/users/@me/channels")).length, 0);
+  time += 120000;
+  await Promise.all([worker.scheduled({}, env), worker.scheduled({}, env)]);
+  await worker.scheduled({}, env);
+  assert.equal(calls.filter(c => c.url.endsWith(`/channels/${channel}/messages`)).length, 1);
+  assert.equal(db.prepare("SELECT status FROM edge_reminders WHERE id = ?").get(idFor(13)).status, "sent");
+  assert.equal(db.prepare("SELECT last_tick FROM edge_scheduler").get().last_tick, time);
+});
+
+test("failed or ambiguous sends are not retried by later cron ticks", async t => {
+  const { db, binding } = createTestDb(); t.after(() => db.close());
+  let time = now, attempts = 0;
+  const worker = createWorker(async (url) => {
+    if (url.endsWith("/users/@me/channels")) { attempts++; return new Response("", { status: 403 }); }
+    return Response.json({});
+  }, () => time);
+  const env = envFor(binding);
+  await invoke(worker, env, await signed(interaction("edge-reminder", [{ name: "action", value: "set" }, { name: "minutes", value: 1 }], 25)));
+  time += 60000;
+  await worker.scheduled({}, env);
+  await worker.scheduled({}, env);
+  assert.equal(attempts, 1);
+  assert.equal(db.prepare("SELECT status FROM edge_reminders").get().status, "failed");
+});
+
+test("experimental command names are separate from production names", () => {
+  assert.equal(new Set(commands.map(c => c.name)).size, commands.length);
+  assert.ok(commands.every(c => c.name.startsWith("edge-")));
+});
+
+test("profile onboarding is resumable, validated and durable across Worker instances", async t => {
+  const { db, binding } = createTestDb(); t.after(() => db.close());
+  const { calls, network } = mockNetwork();
+  const env = envFor(binding);
+  const command = async (name, options, n) => {
+    const result = await invoke(createWorker(network, () => now), env,
+      await signed(interaction(name, Object.entries(options).map(([name, value]) => ({ name, value })), n)));
+    assert.equal(result.body.type, 5); assert.equal(result.body.data.flags, 64);
+    return calls.at(-1).body.content;
+  };
+  assert.match(await command("edge-profile", {}, 40), /haven't registered/);
+  assert.match(await command("edge-settings", { minutes: 30 }, 41), /start first/);
+  assert.match(await command("edge-start", { level: "INTERMEDIATE", languages: "Java, C#" }, 42), /Onboarding incomplete/);
+  assert.match(await command("edge-start", { interests: "DSA", goals: "Interview prep", minutes: 90, timezone: "Asia/Kolkata" }, 43), /Onboarding complete/);
+  assert.match(await command("edge-profile", {}, 44), /Daily commitment: 90 minutes/);
+  assert.match(await command("edge-settings", { minutes: 45 }, 45), /45 minutes/);
+  assert.match(await command("edge-settings", { minutes: 90 }, 43), /45 minutes/);
+  assert.match(await command("edge-settings", { timezone: "Invalid/Zone" }, 46), /Invalid preference/);
+  assert.match(await command("edge-profile", {}, 47), /Asia\/Kolkata/);
+  const row = db.prepare("SELECT * FROM developer_profiles WHERE user_id = ?").get(user);
+  assert.equal(row.languages, "Java, C#");
+  assert.equal(row.daily_minutes, 45);
+  assert.equal(row.timezone, "Asia/Kolkata");
+  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM developer_profiles").get().n, 1);
+  const other = { ...interaction("edge-profile", [], 48), member: { user: { id: channel } } };
+  const denied = await invoke(createWorker(network, () => now), env, await signed(other));
+  assert.match(denied.body.data.content, /restricted/);
+  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM developer_profiles").get().n, 1);
+});
+
+test("skill tracking supports case-insensitive edits, replay protection, limits and isolation", async t => {
+  const { db, binding } = createTestDb(); t.after(() => db.close());
+  const { calls, network } = mockNetwork();
+  const env = envFor(binding);
+  const worker = createWorker(network, () => now);
+  const cmd = async (name, data, n) => {
+    await invoke(worker, env, await signed(interaction(name, Object.entries(data).map(([name,value])=>({name,value})), n)));
+    return calls.at(-1).body.content;
+  };
+  assert.match(await cmd("edge-skill", { action: "list" }, 49), /start/);
+  await cmd("edge-start", {}, 50);
+  const skill = (action, name, level, id) => cmd("edge-skill", { action, name, ...(level ? { level } : {}) }, id);
+  assert.match(await skill("set", "Java", "BEGINNER", 51), /Skill saved/);
+  assert.match(await skill("set", "java", "ADVANCED", 52), /ADVANCED/);
+  assert.match(await skill("remove", "JAVA", null, 53), /removed/);
+  assert.match(await skill("set", "Java", "BEGINNER", 51), /already processed/);
+  assert.match(await cmd("edge-skill", { action: "list" }, 54), /No skills/);
+  assert.match(await skill("remove", "SQL", null, 56), /removed/);
+  assert.match(await skill("set", "SQL", "BEGINNER", 55), /already processed/);
+  assert.match(await skill("set", "Java", "EXPERT", 57), /EXPERT/);
+  for(let i=0;i<19;i++) assert.match(await skill("set", "Skill " + i, "BEGINNER", 60+i), /saved/);
+  assert.match(await skill("set", "Overflow", "BEGINNER", 80), /limit reached/);
+  assert.match(await skill("set", "Java", "INTERMEDIATE", 81), /saved/);
+  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM developer_skills WHERE user_id = ? AND active = 1").get(user).n,20);
+  const list = await cmd("edge-skill", { action: "list" }, 82);
+  assert.match(list, /Java: INTERMEDIATE/);
+  assert.doesNotMatch(list, /Overflow/);
+  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM developer_skills WHERE user_id != ?").get(user).n,0);
+});

@@ -1,0 +1,10 @@
+# Copy to .dev.vars only for local testing; use Wrangler secrets for remote deployment.
+# Use a NEW Discord application and separate test server, not the main TARS application.
+DISCORD_PUBLIC_KEY=""
+DISCORD_APPLICATION_ID=""
+DISCORD_BOT_TOKEN=""
+TEST_GUILD_ID=""
+TEST_USER_ID=""
+# Optional: use a dedicated test key and a valid model from Groq.
+GROQ_API_KEY=""
+GROQ_MODEL="openai/gpt-oss-120b"
