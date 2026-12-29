@@ -86,6 +86,7 @@ const help: Command = {
           name: "🛠️ Utilities",
 
           value: [
+            "`/reminder enable/status/disable` — Opt into daily DMs.",
             "`/ping` — Check bot availability.",
             "`/help` — View this command list."
           ].join("\n")

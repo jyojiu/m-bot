@@ -116,6 +116,8 @@ model User {
   practiceExercises PracticeExercise[]
   studyNotes StudyNote[]
   revisionCards RevisionCard[]
+  reminderPreference ReminderPreference?
+  reminderDeliveries ReminderDelivery[]
 }
 
 model AssessmentSession {
@@ -505,4 +507,26 @@ model RevisionCard {
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId, dueAt])
+}
+
+model ReminderPreference {
+  userId   String  @id
+  enabled  Boolean @default(false)
+  hour     Int     @default(19)
+  timezone String  @default("UTC")
+  learning Boolean @default(true)
+  revision Boolean @default(true)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@index([enabled, userId])
+}
+
+model ReminderDelivery {
+  id        String   @id @default(uuid())
+  userId    String
+  localDay  String
+  status    String   @default("CLAIMED")
+  createdAt DateTime @default(now())
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@unique([userId, localDay])
+  @@index([createdAt])
 }
