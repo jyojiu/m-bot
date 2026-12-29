@@ -583,6 +583,7 @@ model SheetProblem {
   sheetId    String
   problemKey String
   url        String
+  position Int @default(0)
   sheet FollowedSheet @relation(fields: [sheetId], references: [id], onDelete: Cascade)
   @@unique([sheetId, problemKey])
 }

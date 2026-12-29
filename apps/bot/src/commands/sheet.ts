@@ -36,8 +36,8 @@ const sheet: Command = {
         await interaction.editReply({embeds:[new EmbedBuilder().setTitle("Followed sheets").setDescription(list.map(s=>`**${escapeMarkdown(s.title)}** · ${s._count.problems} problems · \`${s.id}\``).join("\n")||"No followed sheets.")],allowedMentions:{parse:[]}});
       } else {
         const result=await codingTracker.view(user,interaction.options.getString("id",true),interaction.options.getInteger("page")??1);
-        const lines=result.items.map(p=>`${p.solved?"✅":"⬜"} [Problem](${p.url.replaceAll(")","%29")})`);
-        await interaction.editReply({embeds:[new EmbedBuilder().setTitle(result.sheet.title).setDescription(`${result.completed}/${result.sheet._count.problems} imported problems completed.\n${result.sheet.sourceUrl??""}\n${lines.join("\n").slice(0,3000)||"Import links to start."}\nUse /solve log to mark a solution.`)],allowedMentions:{parse:[]}});
+        const lines=result.items.map(p=>`${p.solved?"✅":"⬜"} ${p.position}. [${escapeMarkdown(p.problemKey.split(":").at(-1)!.replaceAll("-"," ").slice(0,60)).replaceAll("]","\\]")}](${p.url.replaceAll(")","%29")})`);
+        await interaction.editReply({embeds:[new EmbedBuilder().setTitle(result.sheet.title).setDescription(`${result.completed}/${result.sheet._count.problems} tracked problems completed. Page ${interaction.options.getInteger("page")??1}/${Math.max(1,Math.ceil(result.sheet._count.problems/5))}.\n${result.sheet.sourceUrl??""}\n${lines.join("\n").slice(0,3000)||"Import links to start."}\nUse /solve log to mark a solution.`)],allowedMentions:{parse:[]}});
       }
     } catch(error){await interaction.editReply({content:getAIErrorMessage(error),allowedMentions:{parse:[]}});}
   }

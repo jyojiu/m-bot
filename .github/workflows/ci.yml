@@ -39,3 +39,6 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter @m-bot/database exec prisma migrate deploy --config prisma7.config.ts
       - run: pnpm verify
+      - run: node scripts/check-learning-db.mjs
+        env:
+          TARS_CI_INTEGRATION: "1"

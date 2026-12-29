@@ -63,3 +63,16 @@ Roadmap and assessment insights are private. A roadmap includes stored profile/a
 - `packages/database` — Prisma schema and database client
 - `packages/shared` — shared types and utilities
 - `packages/config` — shared tooling configuration
+
+
+## Learning automation and coding community
+
+- Start Redis with `docker compose up -d redis`, set `REDIS_URL=redis://localhost:16379` in your existing .env, then restart TARS. `/reminder enable` opts into daily learning/revision DMs. BullMQ runs a five-minute sweep; PostgreSQL prevents duplicated daily delivery.
+- `/assessment start mode:Mixed` alternates MCQ and written questions; when difficulty is omitted, recent completed performance on the topic informs the starting difficulty.
+- `/revision generate` saves AI cards; `/revision analytics` shows due workload, advanced stages and recall grades. `/interview start/answer/status/cancel` persists private questions, answers and AI feedback.
+- `/sheet explore/follow/custom/import/progress` tracks problem links. TARS Foundations, the 75-question Interview Handbook collection (MIT-licensed link data; see licenses), and AtCoder Educational DP have preloaded problem links. Other source sheets are followed as links and populated by user imports; no scraped or guessed full lists.
+- `/platform link/accounts/sync` links LeetCode and Codeforces public handles. Codeforces sync reads 100 public submissions per requested page using its documented user.status API. LeetCode is manual-only for solves; no unsupported private API or session credentials are used.
+- `/solve log/import/points` records unique solved problems, including other HTTPS platforms. Self-reported problems earn 5 personal points; accepted public Codeforces submissions earn 10 instead, not an additional 10. Linked handle ownership is not verified.
+- `/badges` shows computed achievements; `/community join/leave/challenges/enter/leaderboard/rankings` supports opt-in guild challenges. Managers can create timed contests. Rankings are informal, separate self-reported from accepted-profile counts, and are not identity-verified or prize-bearing.
+
+Existing installs: pull main, preserve .env, run `pnpm install --frozen-lockfile`, deploy migrations, build, redeploy Discord commands, and restart the bot.

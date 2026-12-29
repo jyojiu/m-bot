@@ -1,7 +1,7 @@
 import { getPrisma } from "@m-bot/database";
 import { userRepository } from "../repositories/index.js";
 import { MentorRequestError } from "./mentor.service.js";
-import { SHEET_CATALOG, STARTER_PROBLEMS } from "../data/sheet-catalog.js";
+import { SHEET_CATALOG, preloadedProblems } from "../data/sheet-catalog.js";
 import { problemIdentity, acceptedCodeforces, solvePoints } from "../utils/problem-identity.utils.js";
 
 async function owner(discordId: string) {
@@ -18,6 +18,12 @@ export const codingTracker = {
     // A canonical problem can earn points once, even if present in many sheets.
     const created = await getPrisma().problemSolve.createMany({ data: [{ userId, ...problem }], skipDuplicates: true });
     return created.count === 1;
+  },
+  async bulkLog(discordId: string, input:string) {
+    const userId=await owner(discordId),urls=input.trim().split(/\s+/).filter(Boolean);
+    if(!urls.length||urls.length>50)throw new MentorRequestError("Provide 1–50 direct problem URLs.");
+    const data=urls.map(url=>({userId,...identity(url)}));
+    return (await getPrisma().problemSolve.createMany({data,skipDuplicates:true})).count;
   },
   async points(discordId: string) {
     const userId = await owner(discordId), p = getPrisma();
@@ -66,8 +72,11 @@ export const codingTracker = {
     const catalog = SHEET_CATALOG.find(sheet => sheet.id === catalogId);
     if (!catalog && catalogId !== "tars-starter") throw new MentorRequestError("Unknown sheet. Use /sheet explore.");
     const data = catalog ? { title: catalog.title, sourceUrl: catalog.url } : { title: "TARS Foundations", sourceUrl: null };
-    return p.followedSheet.upsert({ where: { userId_catalogId: { userId, catalogId }},
-      create: { userId, catalogId, ...data, problems: { create: catalog ? [] : STARTER_PROBLEMS.map(url => { const {problemKey,url:canonical}=identity(url); return {problemKey,url:canonical}; }) } }, update: {} });
+    const sheet=await p.followedSheet.upsert({ where: { userId_catalogId: { userId, catalogId }},
+      create: { userId, catalogId, ...data }, update: {} });
+    const problems=preloadedProblems(catalogId).map((url,index)=>{const {problemKey,url:canonical}=identity(url);return {sheetId:sheet.id,problemKey,url:canonical,position:index+1};});
+    if(problems.length)await p.sheetProblem.createMany({data:problems,skipDuplicates:true});
+    return sheet;
   },
   async custom(discordId: string, title: string) {
     return getPrisma().followedSheet.create({ data: { userId: await owner(discordId), title: title.trim() || "My sheet" } });
@@ -78,7 +87,8 @@ export const codingTracker = {
     if (!sheet) throw new MentorRequestError("Sheet not found.");
     const urls = input.trim().split(/\s+/).filter(Boolean);
     if (!urls.length || urls.length > 50) throw new MentorRequestError("Import 1–50 problem URLs per request.");
-    const data = urls.map(url => { const problem = identity(url); return { sheetId, problemKey: problem.problemKey, url: problem.url }; });
+    const max=await p.sheetProblem.aggregate({where:{sheetId},_max:{position:true}});
+    const data = urls.map((url,index) => { const problem = identity(url); return { sheetId, problemKey: problem.problemKey, url: problem.url, position:(max._max.position??0)+index+1 }; });
     return (await p.sheetProblem.createMany({ data, skipDuplicates: true })).count;
   },
   async list(discordId: string) {
@@ -89,7 +99,7 @@ export const codingTracker = {
     const sheet = await p.followedSheet.findFirst({ where: { id: sheetId, userId }, include: { _count: { select: { problems: true } } } });
     if (!sheet) throw new MentorRequestError("Sheet not found.");
     const [items, completed] = await p.$transaction([
-      p.sheetProblem.findMany({ where: { sheetId }, orderBy: { id: "asc" }, skip: (page-1)*10, take: 10 }),
+      p.sheetProblem.findMany({ where: { sheetId }, orderBy: [{ position: "asc" },{id:"asc"}], skip: (page-1)*5, take: 5 }),
       // Count distinct canonical problems via the join; avoid unbounded IN lists.
       p.$queryRaw<{ count: bigint }[]>`SELECT COUNT(*) AS count FROM "SheetProblem" sp JOIN "ProblemSolve" ps ON ps."problemKey"=sp."problemKey" AND ps."userId"=${userId} WHERE sp."sheetId"=${sheetId}`
     ]);
