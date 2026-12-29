@@ -1,7 +1,7 @@
 {
   "name": "@m-bot/database",
   "version": "0.1.0",
-  "private": "true",
+  "private": true,
   "type": "module",
   "description": "",
   "main": "./dist/index.js",
@@ -23,7 +23,6 @@
   "license": "ISC",
   "dependencies": {
     "@m-bot/ai": "workspace:*",
-    "@m-bot/database": "workspace:*",
     "@prisma/adapter-pg": "7",
     "@prisma/client": "7",
     "dotenv": "^16.4.7",

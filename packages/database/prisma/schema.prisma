@@ -112,6 +112,18 @@ model User {
   aIRequestReservations AIRequestReservation[]
   mentorConversation MentorConversation?
   assessmentSessions AssessmentSession[]
+  learningRoadmaps LearningRoadmap[]
+  practiceExercises PracticeExercise[]
+  studyNotes StudyNote[]
+  revisionCards RevisionCard[]
+  reminderPreference ReminderPreference?
+  reminderDeliveries ReminderDelivery[]
+  codingAccounts CodingPlatformAccount[]
+  problemSolves ProblemSolve[]
+  followedSheets FollowedSheet[]
+  communityMemberships CommunityMember[]
+  challengeEntries ChallengeEntry[]
+  interviewSessions InterviewSession[]
 }
 
 model AssessmentSession {
@@ -411,5 +423,235 @@ enum AssessmentDifficulty {
 enum AssessmentMode {
   MCQ
   DESCRIPTIVE
+  MIXED
 }
 
+
+// Learning plans are immutable after creation; completing a task only records its completion.
+model LearningRoadmap {
+  id           String   @id @default(uuid())
+  userId       String
+  requestId    String   @unique
+  goal         String
+  weeks        Int
+  dailyMinutes Int
+  createdAt    DateTime @default(now())
+
+  user  User                  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tasks LearningRoadmapTask[]
+
+  @@index([userId, createdAt])
+}
+
+model LearningRoadmapTask {
+  id          String    @id @default(uuid())
+  roadmapId   String
+  position    Int
+  title       String
+  description String
+  completedAt DateTime?
+
+  roadmap LearningRoadmap @relation(fields: [roadmapId], references: [id], onDelete: Cascade)
+
+  @@unique([roadmapId, position])
+}
+
+model PracticeExercise {
+  id             String   @id @default(uuid())
+  userId         String
+  requestId      String   @unique
+  topic          String
+  difficulty     AssessmentDifficulty
+  title          String
+  prompt         String
+  examples       String
+  hints          String[]
+  reviewCount    Int      @default(0)
+  lastReviewedAt DateTime?
+  createdAt      DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  reviews PracticeReview[]
+
+}
+
+// Metadata-only activity events; source code and AI review content are not retained.
+model PracticeReview {
+  id         String   @id @default(uuid())
+  exerciseId String
+  requestId  String   @unique
+  createdAt  DateTime @default(now())
+
+  exercise PracticeExercise @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
+
+  @@index([exerciseId, createdAt])
+}
+
+model StudyNote {
+  id        String   @id @default(uuid())
+  userId    String
+  topic     String
+  content   String
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+}
+
+model RevisionCard {
+  id        String   @id @default(uuid())
+  userId    String
+  topic     String
+  question  String
+  answer    String
+  stage     Int      @default(0)
+  dueAt     DateTime @default(now())
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, dueAt])
+  reviews RevisionReview[]
+}
+
+model ReminderPreference {
+  userId   String  @id
+  enabled  Boolean @default(false)
+  hour     Int     @default(19)
+  timezone String  @default("UTC")
+  learning Boolean @default(true)
+  revision Boolean @default(true)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@index([enabled, userId])
+}
+
+model ReminderDelivery {
+  id        String   @id @default(uuid())
+  userId    String
+  localDay  String
+  status    String   @default("CLAIMED")
+  createdAt DateTime @default(now())
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@unique([userId, localDay])
+  @@index([createdAt])
+}
+
+model CodingPlatformAccount {
+  id        String   @id @default(uuid())
+  userId    String
+  platform  String
+  handle    String
+  handleKey String
+  syncedAt  DateTime?
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@unique([userId, platform])
+  @@unique([platform, handleKey])
+}
+
+model ProblemSolve {
+  id         String   @id @default(uuid())
+  userId     String
+  problemKey String
+  platform   String
+  url        String
+  verified   Boolean  @default(false)
+  solvedAt   DateTime @default(now())
+  reportedAt DateTime @default(now())
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@unique([userId, problemKey])
+  @@index([userId, solvedAt])
+}
+
+model FollowedSheet {
+  id        String   @id @default(uuid())
+  userId    String
+  catalogId String?
+  title     String
+  sourceUrl String?
+  createdAt DateTime @default(now())
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  problems SheetProblem[]
+  @@unique([userId, catalogId])
+  @@index([userId, createdAt])
+}
+
+model SheetProblem {
+  id         String @id @default(uuid())
+  sheetId    String
+  problemKey String
+  url        String
+  position Int @default(0)
+  sheet FollowedSheet @relation(fields: [sheetId], references: [id], onDelete: Cascade)
+  @@unique([sheetId, problemKey])
+}
+
+model CommunityMember {
+  guildId String
+  userId  String
+  joinedAt DateTime @default(now())
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@id([guildId, userId])
+}
+
+model CommunityChallenge {
+  id       String   @id @default(uuid())
+  guildId  String
+  title    String
+  startsAt DateTime @default(now())
+  endsAt   DateTime
+  entries ChallengeEntry[]
+  @@index([guildId, endsAt])
+}
+
+model ChallengeEntry {
+  challengeId String
+  userId      String
+  joinedAt    DateTime @default(now())
+  challenge CommunityChallenge @relation(fields: [challengeId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@id([challengeId, userId])
+}
+
+model RevisionReview {
+  id        String @id @default(uuid())
+  cardId    String
+  grade     String
+  createdAt DateTime @default(now())
+  card RevisionCard @relation(fields: [cardId], references: [id], onDelete: Cascade)
+  @@index([cardId, createdAt])
+}
+
+model InterviewSession {
+  id              String   @id @default(uuid())
+  userId          String
+  activeUserId    String?  @unique
+  topic           String
+  difficulty      AssessmentDifficulty
+  roundCount      Int
+  answeredCount   Int      @default(0)
+  scoreTotal      Int      @default(0)
+  currentQuestion String
+  status          String   @default("ACTIVE")
+  pendingRequestId String?
+  pendingUntil     DateTime?
+  createdAt       DateTime @default(now())
+  finishedAt      DateTime?
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  turns InterviewTurn[]
+  @@index([userId, createdAt])
+}
+
+model InterviewTurn {
+  id          String @id @default(uuid())
+  sessionId   String
+  position    Int
+  question    String
+  answer      String
+  feedback    String
+  score       Int
+  session InterviewSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  @@unique([sessionId, position])
+}

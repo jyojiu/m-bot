@@ -1,5 +1,6 @@
 import dotenv from "dotenv";
 dotenv.config({ path: "../../.env" });
+import { startReminderWorker } from "./workers/reminder.worker.js";
 import { getPrisma } from "@m-bot/database";
 
 import {
@@ -51,6 +52,18 @@ registerInteractionEvent(client, commandCollection);
 async function bootstrap(): Promise<void> {
   await connectDatabase();
 
+  client.once(Events.ClientReady, () => {
+    void startReminderWorker(client).then(close => {
+      if (!close) return;
+      for (const signal of ["SIGINT", "SIGTERM"] as const) {
+        process.once(signal, () => { void close().finally(async () => {
+          client.destroy();
+          await getPrisma().$disconnect();
+          process.exit(0);
+        }); });
+      }
+    }).catch(() => console.warn("[Reminders] Worker startup failed."));
+  });
   await client.login(process.env.DISCORD_TOKEN);
 }
 

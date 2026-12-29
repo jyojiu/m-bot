@@ -1,3 +1,4 @@
+import { isDescriptivePosition } from "./assessment-mode.js";
 
 import {
 
@@ -540,7 +541,7 @@ async saveQuestion(
 
     if (
 
-  session.mode === AssessmentMode.DESCRIPTIVE &&
+  isDescriptivePosition(session.mode, reservation.position) &&
 
   (
     generated.correctIndex !== null ||
@@ -559,7 +560,7 @@ async saveQuestion(
 
 if (
 
-  session.mode === AssessmentMode.MCQ &&
+  !isDescriptivePosition(session.mode, reservation.position) &&
 
   generated.correctIndex === null
 
@@ -710,7 +711,7 @@ if (
 
   !question ||
 
-  question.session.mode !== AssessmentMode.MCQ ||
+  isDescriptivePosition(question.session.mode, question.position) ||
 
   question.correctIndex === null
 
@@ -934,8 +935,7 @@ async claimDescriptiveEvaluation(
               status:
                 AssessmentStatus.ACTIVE,
 
-              mode:
-                AssessmentMode.DESCRIPTIVE
+              mode: { in: [AssessmentMode.DESCRIPTIVE, AssessmentMode.MIXED] }
             }
           },
 
@@ -972,8 +972,7 @@ async claimDescriptiveEvaluation(
             status:
               AssessmentStatus.ACTIVE,
 
-            mode:
-              AssessmentMode.DESCRIPTIVE,
+            mode: { in: [AssessmentMode.DESCRIPTIVE, AssessmentMode.MIXED] },
 
             answeredCount:
               question.position - 1,
@@ -1124,8 +1123,7 @@ async completeDescriptiveEvaluation(
           status:
             AssessmentStatus.ACTIVE,
 
-          mode:
-            AssessmentMode.DESCRIPTIVE
+          mode: { in: [AssessmentMode.DESCRIPTIVE, AssessmentMode.MIXED] }
         },
 
         select: sessionSelect

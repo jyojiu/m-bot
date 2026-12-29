@@ -16,7 +16,8 @@ import {
     AssessmentStatus,
 
     AssessmentDifficulty,
-    AssessmentMode
+    AssessmentMode,
+    isDescriptivePosition
 
 } from "@m-bot/database";
 
@@ -82,8 +83,7 @@ export function buildAssessmentQuestion(
 
     if (
 
-        session.mode ===
-        AssessmentMode.DESCRIPTIVE
+        isDescriptivePosition(session.mode, question.position)
 
     ) {
 
@@ -255,7 +255,7 @@ export function buildAssessmentAnswer(
                 name: "Score",
 
                 value:
-                    `${session.correctCount}/${session.answeredCount}`,
+                    `${session.pointsEarned}/${session.answeredCount * 10}`,
 
                 inline: true
             },
@@ -282,9 +282,9 @@ export function buildAssessmentAnswer(
         const percentage =
             Math.round(
 
-                session.correctCount /
+                session.pointsEarned /
 
-                session.questionCount *
+                (session.questionCount * 10) *
 
                 100
             );
@@ -295,9 +295,9 @@ export function buildAssessmentAnswer(
 
             value: [
 
-                `Final score: **${session.correctCount}/${session.questionCount}**`,
+                `Final score: **${session.pointsEarned}/${session.questionCount * 10}**`,
 
-                `Accuracy: **${percentage}%**`,
+                `Score: **${percentage}%**`,
 
                 "Use `/assessment start` to attempt another topic."
 
