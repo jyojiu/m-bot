@@ -113,6 +113,7 @@ model User {
   mentorConversation MentorConversation?
   assessmentSessions AssessmentSession[]
   learningRoadmaps LearningRoadmap[]
+  practiceExercises PracticeExercise[]
 }
 
 model AssessmentSession {
@@ -442,4 +443,23 @@ model LearningRoadmapTask {
   roadmap LearningRoadmap @relation(fields: [roadmapId], references: [id], onDelete: Cascade)
 
   @@unique([roadmapId, position])
+}
+
+model PracticeExercise {
+  id             String   @id @default(uuid())
+  userId         String
+  requestId      String   @unique
+  topic          String
+  difficulty     AssessmentDifficulty
+  title          String
+  prompt         String
+  examples       String
+  hints          String[]
+  reviewCount    Int      @default(0)
+  lastReviewedAt DateTime?
+  createdAt      DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
 }

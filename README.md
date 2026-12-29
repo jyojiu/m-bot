@@ -36,6 +36,7 @@ Keep all real credentials outside the repository. When pulling new migrations, b
 - `/ai usage` — Inspect recorded AI usage by date range.
 - `/assessment start`, `next`, `status`, `cancel` — Adaptive MCQ or written assessments.
 - `/assessment history`, `insights` — Recent sessions and evidence-based proficiency, strengths and gaps.
+- `/practice start`, `list`, `view`, `hint`, `submit` — Save coding challenges and request static AI feedback. Submitted code is sent to the selected provider, not executed or stored by TARS.
 - `/roadmap create` — Generate one measurable milestone per week for 1–8 weeks.
 - `/roadmap view`, `list`, `complete` — Retrieve and complete saved milestones. Plan IDs are shown in the bot.
 
