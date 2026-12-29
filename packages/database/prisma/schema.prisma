@@ -121,6 +121,8 @@ model User {
   codingAccounts CodingPlatformAccount[]
   problemSolves ProblemSolve[]
   followedSheets FollowedSheet[]
+  communityMemberships CommunityMember[]
+  challengeEntries ChallengeEntry[]
 }
 
 model AssessmentSession {
@@ -580,4 +582,31 @@ model SheetProblem {
   url        String
   sheet FollowedSheet @relation(fields: [sheetId], references: [id], onDelete: Cascade)
   @@unique([sheetId, problemKey])
+}
+
+model CommunityMember {
+  guildId String
+  userId  String
+  joinedAt DateTime @default(now())
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@id([guildId, userId])
+}
+
+model CommunityChallenge {
+  id       String   @id @default(uuid())
+  guildId  String
+  title    String
+  startsAt DateTime @default(now())
+  endsAt   DateTime
+  entries ChallengeEntry[]
+  @@index([guildId, endsAt])
+}
+
+model ChallengeEntry {
+  challengeId String
+  userId      String
+  joinedAt    DateTime @default(now())
+  challenge CommunityChallenge @relation(fields: [challengeId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@id([challengeId, userId])
 }

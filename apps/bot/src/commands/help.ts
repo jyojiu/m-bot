@@ -69,6 +69,8 @@ const help: Command = {
             "`/roadmap create` — Generate a weekly learning plan.",
             "`/roadmap view/list/complete` — Track learning milestones.",
             "`/progress` — Track personal XP, level and streak.",
+            "`/badges` — Achievements and rewards.",
+            "`/community join/challenges/leaderboard` — Opt-in server challenges.",
             "`/sheet explore/follow/import/progress` — Track coding sheets.",
             "`/platform link/sync` · `/solve log/points` — Coding profiles and problem points.",
             "`/notes add/list/view/delete` — Private study notes.",
