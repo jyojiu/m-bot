@@ -13,3 +13,4 @@ export { default as roadmap } from "./roadmap.js";
 export { default as progress } from "./progress.js";
 export { default as notes } from "./notes.js";
 export { default as revision } from "./revision.js";
+export { default as dev } from "./dev.js";

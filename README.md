@@ -43,6 +43,7 @@ Keep all real credentials outside the repository. When pulling new migrations, b
 - `/progress` — Derived XP, level, streak and completion counts.
 - `/notes add/list/view/delete` — Save and manage private study notes.
 - `/revision add/due/list/reveal/grade/delete` — Create and self-grade flashcards on a fixed spaced repetition schedule.
+- `/dev review/debug/explain/refactor/systemdesign/interview/interview_feedback/project` — Focused stateless AI tools. No code execution or persistent interview sessions.
 
 Run the dependency-free scoring and roadmap validation tests with Node.js 24:
 

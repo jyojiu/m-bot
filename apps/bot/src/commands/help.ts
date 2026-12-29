@@ -75,6 +75,14 @@ const help: Command = {
         },
 
         {
+          name: "Developer tools",
+          value: [
+            "`/dev review` · `/dev debug` · `/dev explain` · `/dev refactor`",
+            "`/dev systemdesign` · `/dev interview` · `/dev interview_feedback` · `/dev project`"
+          ].join("\n")
+        },
+
+        {
           name: "🛠️ Utilities",
 
           value: [
