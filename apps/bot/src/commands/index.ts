@@ -20,3 +20,4 @@ export { default as solve } from "./solve.js";
 export { default as platform } from "./platform.js";
 export { default as badges } from "./badges.js";
 export { default as community } from "./community.js";
+export { default as interview } from "./interview.js";

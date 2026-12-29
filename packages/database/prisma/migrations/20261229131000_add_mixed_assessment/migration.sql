@@ -1,0 +1,1 @@
+ALTER TYPE "AssessmentMode" ADD VALUE 'MIXED';

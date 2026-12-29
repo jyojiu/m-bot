@@ -74,7 +74,8 @@ const help: Command = {
             "`/sheet explore/follow/import/progress` — Track coding sheets.",
             "`/platform link/sync` · `/solve log/points` — Coding profiles and problem points.",
             "`/notes add/list/view/delete` — Private study notes.",
-            "`/revision add/due/list/reveal/grade/delete` — Spaced flashcard practice."
+            "`/revision add/generate/due/grade/analytics` — Spaced flashcard practice.",
+            "`/interview start/answer/status/cancel` — Stateful mock interviews."
           ].join("\n")
         },
 

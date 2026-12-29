@@ -10,6 +10,10 @@ const revision: Command = {
       .addStringOption(opt => opt.setName("topic").setDescription("Topic").setRequired(true).setMaxLength(100))
       .addStringOption(opt => opt.setName("question").setDescription("Question").setRequired(true).setMaxLength(500))
       .addStringOption(opt => opt.setName("answer").setDescription("Answer").setRequired(true).setMaxLength(1500)))
+    .addSubcommand(sub => sub.setName("generate").setDescription("Generate and save AI flashcards.")
+      .addStringOption(opt=>opt.setName("topic").setDescription("Technical topic").setRequired(true).setMaxLength(100))
+      .addIntegerOption(opt=>opt.setName("count").setDescription("Number of cards").setMinValue(1).setMaxValue(5)))
+    .addSubcommand(sub=>sub.setName("analytics").setDescription("View due workload, advanced cards and recall outcomes."))
     .addSubcommand(sub => sub.setName("due").setDescription("Show up to five flashcards due for review."))
     .addSubcommand(sub => sub.setName("list").setDescription("Show the next five flashcards by due date."))
     .addSubcommand(sub => sub.setName("reveal").setDescription("Reveal a flashcard answer.")
@@ -25,7 +29,19 @@ const revision: Command = {
     const user = interaction.user.id;
     const action = interaction.options.getSubcommand();
     try {
-      if (action === "add") {
+      if(action==="generate") {
+        const count=await studyService.generate(user,interaction.id,interaction.options.getString("topic",true),interaction.options.getInteger("count")??3);
+        await interaction.editReply(`Generated and saved ${count} cards. Use /revision due.`);
+      } else if(action==="analytics") {
+        const stats=await studyService.analytics(user);
+        await interaction.editReply({embeds:[new EmbedBuilder().setTitle("Revision analytics").setDescription(`Total cards: ${stats.total} · due: ${stats.due} · advanced stage: ${stats.mastered}
+
+**Recall grades (since tracking began):**
+${stats.grades.map(g=>`${g.grade}: ${g.count}`).join("\n")||"No grades yet"}
+
+**Due topics:**
+${stats.topics.map(t=>`${escapeMarkdown(t.topic)}: ${t.count}`).join("\n")||"None"}`)],allowedMentions:{parse:[]}});
+      } else if (action === "add") {
         const card = await studyService.addCard(user, interaction.options.getString("topic", true), interaction.options.getString("question", true), interaction.options.getString("answer", true));
         await interaction.editReply({ content: `Flashcard saved and due now. ID: \`${card.id}\`` });
       } else if (action === "due" || action === "list") {

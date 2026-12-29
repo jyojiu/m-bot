@@ -123,6 +123,7 @@ model User {
   followedSheets FollowedSheet[]
   communityMemberships CommunityMember[]
   challengeEntries ChallengeEntry[]
+  interviewSessions InterviewSession[]
 }
 
 model AssessmentSession {
@@ -422,6 +423,7 @@ enum AssessmentDifficulty {
 enum AssessmentMode {
   MCQ
   DESCRIPTIVE
+  MIXED
 }
 
 
@@ -512,6 +514,7 @@ model RevisionCard {
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId, dueAt])
+  reviews RevisionReview[]
 }
 
 model ReminderPreference {
@@ -609,4 +612,45 @@ model ChallengeEntry {
   challenge CommunityChallenge @relation(fields: [challengeId], references: [id], onDelete: Cascade)
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
   @@id([challengeId, userId])
+}
+
+model RevisionReview {
+  id        String @id @default(uuid())
+  cardId    String
+  grade     String
+  createdAt DateTime @default(now())
+  card RevisionCard @relation(fields: [cardId], references: [id], onDelete: Cascade)
+  @@index([cardId, createdAt])
+}
+
+model InterviewSession {
+  id              String   @id @default(uuid())
+  userId          String
+  activeUserId    String?  @unique
+  topic           String
+  difficulty      AssessmentDifficulty
+  roundCount      Int
+  answeredCount   Int      @default(0)
+  scoreTotal      Int      @default(0)
+  currentQuestion String
+  status          String   @default("ACTIVE")
+  pendingRequestId String?
+  pendingUntil     DateTime?
+  createdAt       DateTime @default(now())
+  finishedAt      DateTime?
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  turns InterviewTurn[]
+  @@index([userId, createdAt])
+}
+
+model InterviewTurn {
+  id          String @id @default(uuid())
+  sessionId   String
+  position    Int
+  question    String
+  answer      String
+  feedback    String
+  score       Int
+  session InterviewSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  @@unique([sessionId, position])
 }

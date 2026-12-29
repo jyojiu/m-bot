@@ -10,7 +10,12 @@ import {
   AssessmentDifficulty,
 
   assessmentRepository,
-  AssessmentMode
+  AssessmentMode,
+  isDescriptivePosition,
+  suggestedDifficulty,
+  getPrisma,
+  AssessmentStatus,
+  aiConfigurationRepository
 
 } from "@m-bot/database";
 
@@ -119,7 +124,7 @@ async start(
 
   topic: string,
 
-  difficulty: AssessmentDifficulty,
+  difficulty: AssessmentDifficulty | undefined,
 
   mode: AssessmentMode = AssessmentMode.MCQ
 
@@ -146,6 +151,14 @@ async start(
       );
     }
 
+// Prefer explicitly chosen difficulty; otherwise adapt to recent completed evidence on this exact topic.
+const recent = difficulty ? [] : await getPrisma().assessmentQuestion.findMany({
+  where: { score: { not: null }, session: { userId: user.id, status: AssessmentStatus.COMPLETED,
+    topic: { equals: normalizedTopic, mode: "insensitive" } } },
+  orderBy: { answeredAt: "desc" }, take: 20, select: { score: true }
+});
+const initialDifficulty = difficulty ?? AssessmentDifficulty[suggestedDifficulty(recent.flatMap(row => row.score === null ? [] : [row.score]))];
+
 const session =
   await assessmentRepository.createSession(
 
@@ -153,7 +166,7 @@ const session =
 
     normalizedTopic,
 
-    difficulty,
+    initialDifficulty,
 
     mode
   );
@@ -228,8 +241,7 @@ const session =
 
 const isDescriptive =
 
-  reservation.session.mode ===
-    AssessmentMode.DESCRIPTIVE;
+  isDescriptivePosition(reservation.session.mode, reservation.position);
 
 const messages =
 
@@ -242,6 +254,18 @@ const messages =
     : buildAssessmentMessages(
         reservation
       );
+
+      // Personalize weak concepts only when the learner has explicitly enabled profile context sharing.
+      const preferences = await aiConfigurationRepository.getUserPreferences(user.id);
+      let developerContext: string | undefined;
+      if (preferences?.contextSharingEnabled && preferences.contextConsentAt) {
+        const weak = await getPrisma().assessmentQuestion.findMany({
+          where: { score: { lt: 7 }, session: { userId: user.id, status: AssessmentStatus.COMPLETED,
+            topic: { equals: reservation.session.topic, mode: "insensitive" } } },
+          orderBy: { answeredAt: "desc" }, take: 10, select: { concept: true }
+        });
+        if (weak.length) developerContext = "Previously weak concepts (assessment data only): " + JSON.stringify([...new Set(weak.map(row => row.concept))].slice(0, 5));
+      }
 
       // Reuse the existing gateway.
 
@@ -256,6 +280,7 @@ const messages =
             AIFeature.TECHNICAL_ASSESSMENT,
 
           messages,
+          developerContext,
 
           options: {
 

@@ -162,7 +162,8 @@ const assessment: Command = {
                             {
                                 name: "Descriptive",
                                 value: AssessmentMode.DESCRIPTIVE
-                            }
+                            },
+                            { name: "Mixed", value: AssessmentMode.MIXED }
                         )
                 )
         )
@@ -246,20 +247,14 @@ const assessment: Command = {
                         interaction.options.getString("mode");
 
                     const mode =
-                        modeInput === AssessmentMode.DESCRIPTIVE
-
-                            ? AssessmentMode.DESCRIPTIVE
-
-                            : AssessmentMode.MCQ;
+                        Object.values(AssessmentMode).find(value => value === modeInput) ?? AssessmentMode.MCQ;
 
                     const difficulty =
                         Object.values(AssessmentDifficulty)
 
                             .find(value =>
                                 value === difficultyInput
-                            )
-
-                        ?? AssessmentDifficulty.EASY;
+                            );
 
                     await assessmentService.start(
 
