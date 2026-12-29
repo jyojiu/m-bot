@@ -118,6 +118,9 @@ model User {
   revisionCards RevisionCard[]
   reminderPreference ReminderPreference?
   reminderDeliveries ReminderDelivery[]
+  codingAccounts CodingPlatformAccount[]
+  problemSolves ProblemSolve[]
+  followedSheets FollowedSheet[]
 }
 
 model AssessmentSession {
@@ -529,4 +532,52 @@ model ReminderDelivery {
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
   @@unique([userId, localDay])
   @@index([createdAt])
+}
+
+model CodingPlatformAccount {
+  id        String   @id @default(uuid())
+  userId    String
+  platform  String
+  handle    String
+  handleKey String
+  syncedAt  DateTime?
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@unique([userId, platform])
+  @@unique([platform, handleKey])
+}
+
+model ProblemSolve {
+  id         String   @id @default(uuid())
+  userId     String
+  problemKey String
+  platform   String
+  url        String
+  verified   Boolean  @default(false)
+  solvedAt   DateTime @default(now())
+  reportedAt DateTime @default(now())
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@unique([userId, problemKey])
+  @@index([userId, solvedAt])
+}
+
+model FollowedSheet {
+  id        String   @id @default(uuid())
+  userId    String
+  catalogId String?
+  title     String
+  sourceUrl String?
+  createdAt DateTime @default(now())
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  problems SheetProblem[]
+  @@unique([userId, catalogId])
+  @@index([userId, createdAt])
+}
+
+model SheetProblem {
+  id         String @id @default(uuid())
+  sheetId    String
+  problemKey String
+  url        String
+  sheet FollowedSheet @relation(fields: [sheetId], references: [id], onDelete: Cascade)
+  @@unique([sheetId, problemKey])
 }

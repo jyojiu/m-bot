@@ -15,3 +15,6 @@ export { default as notes } from "./notes.js";
 export { default as revision } from "./revision.js";
 export { default as dev } from "./dev.js";
 export { default as reminder } from "./reminder.js";
+export { default as sheet } from "./sheet.js";
+export { default as solve } from "./solve.js";
+export { default as platform } from "./platform.js";
