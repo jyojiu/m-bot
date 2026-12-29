@@ -37,7 +37,7 @@ const help: Command = {
             "`/start` — Start or resume onboarding.",
             "`/profile` — View your developer profile.",
             "`/settings` — Manage your preferences.",
-            "`/skill` — Manage your technical skills."
+            "`/skills` — Manage your technical skills."
           ].join("\n")
         },
 
@@ -100,7 +100,9 @@ const help: Command = {
 
             "/assessment status — View assessment progress.",
 
-            "/assessment cancel — Cancel the active assessment."
+            "/assessment cancel — Cancel the active assessment.",
+            "/assessment history — View past assessments.",
+            "/assessment insights — View proficiency and skill gaps."
 
           ].join("\n")
         }
