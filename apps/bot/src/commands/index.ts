@@ -9,3 +9,4 @@ export { default as skill } from "./skill.js";
 export { default as ai } from "./ai.js";
 export { default as memory } from "./memory.js";
 export { default as assessment } from "./assessment.js";
+export { default as roadmap } from "./roadmap.js";

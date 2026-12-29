@@ -13,16 +13,39 @@ A Discord-first AI companion for learning and practicing software engineering, w
 
 ## Getting started
 
-Requirements: Node.js 22+, pnpm 10+, Docker.
+Requirements: Node.js 22.12+ (Node.js 24 recommended), pnpm 10+, Docker.
 
 ```bash
-pnpm install
+pnpm install --frozen-lockfile
 cp .env.example .env
+# Fill in the Discord credentials, database URL and AI encryption key in .env.
 docker compose up -d postgres
+pnpm --filter @m-bot/database exec prisma migrate deploy --config prisma7.config.ts
+pnpm build
+pnpm --filter @m-bot/bot deploy:commands
 pnpm dev
 ```
 
-The first milestone focuses on the Discord bot and workspace foundation. API, database package, and web app will be added incrementally.
+On Windows PowerShell, use `Copy-Item .env.example .env` for initial setup.
+Keep all real credentials outside the repository. When pulling new migrations, back up your database and run the migration and build steps again before redeploying commands.
+
+## Learning commands
+
+- `/ask` — AI mentor; profile context and memory are optional.
+- `/ai models configuration:<name>` — Fetch model identifiers from an owned provider configuration.
+- `/ai usage` — Inspect recorded AI usage by date range.
+- `/assessment start`, `next`, `status`, `cancel` — Adaptive MCQ or written assessments.
+- `/assessment history`, `insights` — Recent sessions and evidence-based proficiency, strengths and gaps.
+- `/roadmap create` — Generate one measurable milestone per week for 1–8 weeks.
+- `/roadmap view`, `list`, `complete` — Retrieve and complete saved milestones. Plan IDs are shown in the bot.
+
+Run the dependency-free scoring and roadmap validation tests with Node.js 24:
+
+```bash
+node --experimental-strip-types --test apps/bot/tests/*.test.ts
+```
+
+Roadmap and assessment insights are private. A roadmap includes stored profile/assessment context only if context sharing is enabled.
 
 ## Project structure
 

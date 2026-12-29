@@ -64,7 +64,9 @@ const help: Command = {
 
           value: [
             "/ask — Ask your AI mentor a programming question.",
-            "`/practice` — Practice coding topics (coming soon)."
+            "`/practice` — Practice coding topics (coming soon).",
+            "`/roadmap create` — Generate a weekly learning plan.",
+            "`/roadmap view/list/complete` — Track learning milestones."
           ].join("\n")
         },
 

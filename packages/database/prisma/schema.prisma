@@ -112,6 +112,7 @@ model User {
   aIRequestReservations AIRequestReservation[]
   mentorConversation MentorConversation?
   assessmentSessions AssessmentSession[]
+  learningRoadmaps LearningRoadmap[]
 }
 
 model AssessmentSession {
@@ -413,3 +414,32 @@ enum AssessmentMode {
   DESCRIPTIVE
 }
 
+
+// Learning plans are immutable after creation; completing a task only records its completion.
+model LearningRoadmap {
+  id           String   @id @default(uuid())
+  userId       String
+  requestId    String   @unique
+  goal         String
+  weeks        Int
+  dailyMinutes Int
+  createdAt    DateTime @default(now())
+
+  user  User                  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tasks LearningRoadmapTask[]
+
+  @@index([userId, createdAt])
+}
+
+model LearningRoadmapTask {
+  id          String    @id @default(uuid())
+  roadmapId   String
+  position    Int
+  title       String
+  description String
+  completedAt DateTime?
+
+  roadmap LearningRoadmap @relation(fields: [roadmapId], references: [id], onDelete: Cascade)
+
+  @@unique([roadmapId, position])
+}
