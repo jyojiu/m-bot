@@ -33,4 +33,7 @@ async function deployCommands() {
     console.log("Successfully deployed all slash commands.");
 }
 
-deployCommands().catch(console.error);
+deployCommands().catch(() => {
+    console.error("Discord command registration failed. Check application/token/guild settings and bot permissions.");
+    process.exitCode = 1;
+});
