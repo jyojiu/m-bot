@@ -10,6 +10,9 @@
     "lint": "pnpm -r lint",
     "test": "node --experimental-strip-types --test apps/bot/tests/*.test.ts",
     "check:commands": "node scripts/check-commands.mjs",
-    "verify": "pnpm build && pnpm typecheck && pnpm test && pnpm check:commands"
+    "verify": "pnpm build && pnpm typecheck && pnpm test && pnpm check:commands",
+    "production:check": "node scripts/production.mjs check",
+    "production:prepare": "node scripts/production.mjs prepare",
+    "start": "node scripts/production.mjs"
   }
 }

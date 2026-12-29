@@ -76,3 +76,7 @@ Roadmap and assessment insights are private. A roadmap includes stored profile/a
 - `/badges` shows computed achievements; `/community join/leave/challenges/enter/leaderboard/rankings` supports opt-in guild challenges. Managers can create timed contests. Rankings are informal, separate self-reported from accepted-profile counts, and are not identity-verified or prize-bearing.
 
 Existing installs: pull main, preserve .env, run `pnpm install --frozen-lockfile`, deploy migrations, build, redeploy Discord commands, and restart the bot.
+
+## Hosting TARS
+
+For the budget Linux bot-host + managed PostgreSQL/Valkey setup, see [Soft Host deployment](docs/soft-host-deployment.md). Use `pnpm production:check` to validate the private environment, `pnpm production:prepare` for a controlled release, and `node scripts/production.mjs` as the persistent startup command. Keep real credentials and database backups outside Git.

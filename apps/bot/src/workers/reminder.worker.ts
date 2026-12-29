@@ -55,7 +55,8 @@ export async function dispatchReminders(client: Client, now = new Date()) {
 export async function startReminderWorker(client: Client) {
   const value = process.env.REDIS_URL;
   if (!value) { console.info("[Reminders] REDIS_URL not configured; background reminders disabled."); return; }
-  const url = new URL(value);
+  // Aiven labels its TLS Redis-compatible URL valkeys://.
+  const url = new URL(value.replace(/^valkeys:\/\//, "rediss://"));
   if (!["redis:", "rediss:"].includes(url.protocol)) throw new Error("Invalid REDIS_URL protocol.");
   const connection = {
     host: url.hostname, port: Number(url.port || 6379),
@@ -76,5 +77,6 @@ export async function startReminderWorker(client: Client) {
       name: "sweep", data: {}, opts: { attempts: 3, backoff: { type: "exponential", delay: 10_000 }, removeOnComplete: 50, removeOnFail: 50 }
     });
   } catch (error) { await shutdown(); throw error; }
+  console.info("[Reminders] Worker and daily scheduler ready.");
   return shutdown;
 }

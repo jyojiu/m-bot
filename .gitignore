@@ -7,3 +7,7 @@ coverage/
 .turbo/
 .DS_Store
 package-lock.json
+
+# Provider certificates and database backups stay outside source control.
+certs/
+backups/
