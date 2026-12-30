@@ -241,3 +241,28 @@ test("AI setup modal is signed, encrypted at rest, validated before selection, a
   const denied=await invoke(worker,env,await signed({...submit,id:idFor(116),member:{user:{id:channel}}}));
   assert.match(denied.body.data.content,/restricted/);
 });
+
+test("AI connection test distinguishes decryption failures and upstream quota without leaking a key",async t=>{
+  const {db,binding}=createTestDb();t.after(()=>db.close());
+  const env={...envFor(binding),AI_ENCRYPTION_KEY:"ab".repeat(32)};
+  const calls=[];
+  let providerRequests=0;
+  const network=async(url,init)=>{
+    if(url.includes("api.groq.com")){providerRequests++;return Response.json({error:{message:"secret provider detail"}},{status:429});}
+    calls.push(JSON.parse(init.body));return Response.json({});
+  };
+  const worker=createWorker(network,()=>now);
+  const payload={...interaction("unused",[],180),type:5,data:{custom_id:"edge-ai-setup-v1",components:
+    Object.entries({name:"edge",provider:"groq",model:"openai/gpt-oss-120b",key:"private-test-key"}).map(([custom_id,value])=>({type:18,component:{type:4,custom_id,value}}))}};
+  await invoke(worker,env,await signed(payload));
+  const testCmd=n=>interaction("edge-ai",[{name:"action",value:"test"},{name:"name",value:"edge"}],n);
+  await invoke(worker,{...env,AI_ENCRYPTION_KEY:"cd".repeat(32)},await signed(testCmd(181)));
+  assert.match(calls.at(-1).content,/cannot decrypt/);
+  assert.equal(providerRequests,0);
+  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM edge_ai_requests").get().n,0);
+  await invoke(worker,env,await signed(testCmd(182)));
+  assert.match(calls.at(-1).content,/HTTP 429.*quota/);
+  assert.doesNotMatch(calls.at(-1).content,/secret provider detail|private-test-key/);
+  assert.equal(providerRequests,1);
+  assert.equal(db.prepare("SELECT validated FROM edge_ai_configs").get().validated,0);
+});

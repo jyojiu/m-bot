@@ -30,3 +30,17 @@ test("provider adapters use fixed endpoints and correct authentication and outpu
   }
   await assert.rejects(()=>providerAnswer({provider:"https://example.com",model:"m"},"key",[],()=>{throw new Error("must not call")}),/Unknown provider/);
 });
+
+test("provider failures expose safe status and reason, never response bodies or request errors",async()=>{
+  const config={provider:"groq",model:"openai/gpt-oss-120b"};
+  for(const [status,expected] of [[401,/HTTP 401.*invalid/],[429,/HTTP 429.*quota/],[404,/HTTP 404.*model/]]){
+    await assert.rejects(()=>providerAnswer(config,"fake-key",[],async(url,init)=>{
+      const body=JSON.parse(init.body);
+      assert.equal(body.reasoning_effort,"low");
+      assert.equal(body.include_reasoning,false);
+      return Response.json({error:{message:"secret detail"}},{status});
+    }),err=>expected.test(err.message)&&!err.message.includes("secret detail"));
+  }
+  await assert.rejects(()=>providerAnswer(config,"fake-key",[],async()=>{throw new Error("secret detail")}),/Could not reach/);
+  await assert.rejects(()=>providerAnswer(config,"fake-key",[],async()=>Response.json({choices:[{finish_reason:"length",message:{content:""}}]})),/exhausted the output token limit/);
+});

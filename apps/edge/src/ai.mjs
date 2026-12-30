@@ -29,6 +29,20 @@ export async function openKey(env, row) {
   return decoder.decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:unhex(iv),additionalData:aad(row)},await master(env),unhex(data)));
 }
 
+class ProviderFailure extends Error {}
+function providerFailure(status) {
+  const reasons = {
+    400:"The provider rejected the model or request parameters.",
+    401:"The API key is invalid or expired.",
+    402:"The provider requires billing or available credits.",
+    403:"The API key or account lacks permission for this model.",
+    404:"The requested model was not found or is unavailable.",
+    422:"The provider could not process this request.",
+    429:"The provider rate limit or quota was reached."
+  };
+  return new ProviderFailure(`HTTP ${status}: ${reasons[status] ?? (status >= 500 ? "Provider service temporarily unavailable." : "Provider rejected the request.")}`);
+}
+const safeProviderFailure = error => error instanceof ProviderFailure ? error.message : "Unexpected provider request failure.";
 export async function providerAnswer(config, key, messages, request = fetch, limit = 512) {
   if (!Object.hasOwn(endpoints, config.provider)) throw new Error("Unknown provider");
   const anthropic = config.provider === "anthropic";
@@ -38,15 +52,32 @@ export async function providerAnswer(config, key, messages, request = fetch, lim
     ? { model:config.model, max_tokens:limit, system, messages }
     : { model:config.model, [config.provider === "gemini" ? "max_tokens" : "max_completion_tokens"]:limit,
         messages:[{role:"system",content:system},...messages] };
-  const response = await request(endpoints[config.provider], {
-    method:"POST", headers, body:JSON.stringify(body), redirect:"error", signal:AbortSignal.timeout(15000)
-  });
-  if (!response.ok) throw new Error("Provider request failed");
-  const data = await response.json();
+  // GPT-OSS uses part of max_completion_tokens for reasoning; keep simple
+  // mentor replies within the small staging token budget.
+  if (config.provider === "groq" && /^openai\/gpt-oss-(20b|120b)$/.test(config.model)) {
+    body.reasoning_effort = "low";
+    body.include_reasoning = false;
+  }
+  let response;
+  try {
+    response = await request(endpoints[config.provider], {
+      method:"POST", headers, body:JSON.stringify(body), redirect:"error", signal:AbortSignal.timeout(15000)
+    });
+  } catch (error) {
+    throw new ProviderFailure(error?.name === "TimeoutError" || error?.name === "AbortError"
+      ? "The provider request timed out." : "Could not reach the provider (network or redirect failure).");
+  }
+  if (!response.ok) throw providerFailure(response.status);
+  let data;
+  try { data = await response.json(); } catch { throw new ProviderFailure("The provider returned invalid JSON."); }
   const content = anthropic && Array.isArray(data.content)
     ? data.content.filter(x=>x.type==="text").map(x=>x.text).join("\n")
     : data?.choices?.[0]?.message?.content;
-  if (typeof content !== "string" || !content.trim()) throw new Error("No model text");
+  if (typeof content !== "string" || !content.trim()) {
+    throw new ProviderFailure(data?.choices?.[0]?.finish_reason === "length" || data?.stop_reason === "max_tokens"
+      ? "The model exhausted the output token limit before returning visible text."
+      : "The provider returned no visible answer.");
+  }
   return content.trim().slice(0,1900);
 }
 
@@ -116,13 +147,17 @@ export async function manageAi(i,env,user,request,now) {
     const row=await configByName(db,user,nameKey(name));
     if (!row) return "Configuration not found.";
     if(action==="test") {
+      let key;
+      try { key=await openKey(env,row); }
+      catch { return "Connection test failed: cannot decrypt saved API key. Check that AI_ENCRYPTION_KEY is unchanged; if it was replaced, remove and recreate the configuration. No provider request was sent."; }
       if(!await reserveAiRequest(db,i.id,user,now)) return "Daily test limit reached, or interaction already processed.";
       try {
-        const key=await openKey(env,row);
-        await providerAnswer(row,key,[{role:"user",content:"Respond with OK."}],request,512);
+        await providerAnswer(row,key,[{role:"user",content:"What is 2 + 2 in JavaScript? Reply with just the number."}],request,512);
+      } catch (error) { return "Connection test failed ("+row.provider+"): "+safeProviderFailure(error); }
+      try {
         const result=await db.prepare("UPDATE edge_ai_configs SET validated=1 WHERE id=? AND user_id=?").bind(row.id,user).run();
         return result.meta.changes?"Connection test passed. Select this configuration to use it.":"Configuration was removed.";
-      } catch { return "Connection test failed. Check the API key, model, provider quota and encryption key."; }
+      } catch { return "Provider connection succeeded, but saving validation status failed. Check the D1 database."; }
     }
     if(action==="select" && !row.validated) return "Connection test required before selection.";
     if(!await once(db,user,i.id)) return "Request already processed.";
@@ -168,7 +203,7 @@ export async function askConfigured(i,env,user,request,now) {
   const history=p.history_enabled?JSON.parse(p.history_json).slice(-6):[];
   const messages=[...history,{role:"user",content:question.trim()}];
   let answer;
-  try { answer=await providerAnswer(config,key,messages,request); } catch {return "AI provider request failed. Check configuration, model and quota.";}
+  try { answer=await providerAnswer(config,key,messages,request); } catch (error) {return "AI provider request failed: "+safeProviderFailure(error);}
   if(p.history_enabled) {
     // CAS prevents in-flight replies restoring cleared history or crossing provider switches.
     const turns=JSON.stringify([...messages,{role:"assistant",content:answer}].slice(-6));
