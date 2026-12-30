@@ -3,7 +3,7 @@ import { dispatchCommunity, finalizeDue } from "./community.mjs";
 import { dispatchPlatform, logSolve, syncCodeforces } from "./platforms.mjs";
 import { progressionView } from "./progression.mjs";
 import { dispatchSheet } from "./sheets.mjs";
-import { upgradeView } from "./discord-v2.mjs";
+import { upgradeView, fallbackView } from "./discord-v2.mjs";
 import { homeView, renderUi, routeButton, routeModal } from "./ui.mjs";
 import { dispatchRevision, revisionCommands } from "./revision.mjs";
 import { manageDaily, dailyTick } from "./daily.mjs";
@@ -125,8 +125,17 @@ export function createWorker(request = fetch, clock = Date.now) {
           console.warn("[TARS Edge] Request failed:",effective.data?.name??"modal",schema?"missing schema":"request error");
           content=renderUi(uiInteraction,schema?"Database schema is out of date. Apply pending D1 migrations and try again.":"The experimental request failed. Check the Worker dashboard and configuration.");
         }
-        try { await editOriginal(interaction, upgradeView(content), request); }
-        catch { console.warn("[TARS Edge] Deferred reply failed."); }
+        const view=upgradeView(content);
+        try { await editOriginal(interaction, view, request); }
+        catch (error) {
+          // Invalid rich components must not leave Discord displaying "thinking".
+          // Only retry a rejected payload, not the domain action or ambiguous sends.
+          console.warn("[TARS Edge] Deferred reply failed:",effective.data?.name??"modal",Number.isInteger(error?.status)?error.status:"network");
+          if(error?.status===400){
+            try { await editOriginal(interaction, fallbackView(view), request); }
+            catch { console.warn("[TARS Edge] Simplified reply failed."); }
+          }
+        }
       })());
       // Button navigation edits its original private message; slash commands and
       // submitted forms get a fresh private reply. No public UI data is exposed.

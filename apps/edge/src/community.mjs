@@ -10,8 +10,14 @@ export const communityCommand={name:"edge-community",description:"Opt-in coding 
   {name:"global",description:"Also appear in the global opt-in leaderboard",type:5},
   {name:"challenge",description:"Challenge ID for standings or results",type:3,max_length:64}
 ]};
-const nav=()=>row(button("Community","community",1),button("Leaderboard","commboard"),button("History","commhistory"),button("Home","home"));
-const notice=(title,body,controls=[])=>v2(container(brand,textDisplay(`## ${title}\n${body}`),...(controls.length?[separator(),row(...controls)]:[])),container(muted,nav()));
+const nav=()=>[button("Community","community",1),button("Leaderboard","commboard"),button("History","commhistory"),button("Home","home")];
+const notice=(title,body,controls=[])=>{
+  // Discord requires component custom IDs to be unique within a message.
+  // The primary "Open community" action already uses tars:community.
+  const used=new Set(controls.map(c=>c.custom_id).filter(Boolean));
+  const remaining=nav().filter(c=>!used.has(c.custom_id));
+  return v2(container(brand,textDisplay(`## ${title}\n${body}`),...(controls.length?[separator(),row(...controls)]:[])),...(remaining.length?[container(muted,row(...remaining))]:[]));
+};
 const membership=(db,guild,user)=>db.prepare("SELECT * FROM edge_community_members WHERE guild_id=? AND user_id=?").bind(guild,user).first();
 const time=ms=>`<t:${Math.floor(ms/1000)}:R>`;
 const heading=c=>c.kind==="daily"?"Daily sprint":"Weekly marathon";
@@ -118,7 +124,7 @@ async function standings(db,c,user,now){
   return v2(container(gold,textDisplay(`## ${heading(c)} · ${status}\n${new Date(c.starts_at).toISOString().slice(0,10)} · Verified XP earned after joining`),separator(),
     textDisplay(results.length?results.map(r=>`${r.trophy?"🏆":r.place?"#"+r.place:"—"} **${clean(r.alias)}**${r.user_id===user?" · You":""} — ${r.points} XP · ${r.solves} solves`).join("\n"):"No eligible participants yet."),
     textDisplay(mine?`**Your result:** ${mine.points} XP · ${mine.solves}/${c.goal} solves${mine.place?" · Place "+mine.place:""}`:"You have not entered this challenge.")),
-    container(muted,nav()));
+    container(muted,row(...nav())));
 }
 async function history(db,guild,user){
   const {results}=await db.prepare(`SELECT c.*,r.points,r.solves,r.place,r.trophy FROM edge_community_challenges c
@@ -126,7 +132,7 @@ async function history(db,guild,user){
   return v2(container(brand,textDisplay("## Competition history\nRecent settled challenges and your results."),
     ...(results.length?[separator(),textDisplay(results.map(c=>`**${heading(c)} · ${new Date(c.starts_at).toISOString().slice(0,10)}**\n-# ${c.points===null?"Not entered":`${c.points} XP · ${c.solves} solves${c.place?" · #"+c.place:""}${c.trophy?" · 🏆 Trophy":""}`}`).join("\n\n")),
     select("commresults","Open final standings",results.map(c=>({label:`${heading(c)} · ${new Date(c.starts_at).toISOString().slice(0,10)}`,value:c.id})) )]:[textDisplay("No settled competitions yet. Results lock after the 24-hour synchronization grace period.")])),
-    container(muted,nav()));
+    container(muted,row(...nav())));
 }
 export async function dispatchCommunity(i,env,user,now){
   const db=env.DB,guild=i.guild_id,action=opt(i,"action")??"dashboard",kind=opt(i,"kind")??"daily",id=opt(i,"challenge");

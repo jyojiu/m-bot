@@ -38,7 +38,12 @@ export async function editOriginal(interaction, content, request = fetch) {
     method: "PATCH", headers: { "Content-Type": "application/json" },
     body: JSON.stringify(typeof content === "string" ? message(content) : content), signal: AbortSignal.timeout(5000)
   });
-  if (!response.ok) throw new Error("Interaction reply failed");
+  if (!response.ok) {
+    // Never log the webhook URL, interaction token, or arbitrary response body.
+    const error=new Error("Interaction reply failed");
+    error.status=response.status;
+    throw error;
+  }
 }
 
 export async function sendReminder(userId, token, request = fetch, content = "TARS Edge: your scheduled learning reminder is due!") {

@@ -22,3 +22,11 @@ export function upgradeView(message){
   });
   return v2(...cards,...(message.components?.length?[container(0x64748B,textDisplay("-# TARS · Navigation"),...message.components)]:[]));
 }
+
+// If Discord rejects a rich payload, retain its result text in a much simpler
+// V2 card. This also works when editing a message already using V2.
+export function fallbackView(view){
+  const collect=components=>(components??[]).flatMap(c=>c.type===10?[c.content]:collect(c.components));
+  const summary=collect(view?.components).filter(s=>typeof s==="string").join("\n\n").slice(0,3500)||"Open TARS again to check the current status.";
+  return v2(container(0x64748B,textDisplay(summary),separator(),textDisplay("-# The interactive layout could not be displayed."),row(button("Home","home",1))));
+}

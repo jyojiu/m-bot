@@ -577,6 +577,29 @@ test("signed community UI permits explicitly invited testers without opening the
     assert.equal(body.flags,32768);
     assert.ok(flatten(body.components).length<=40);
     assert.equal(body.allowed_mentions.parse.length,0);
-    for(const c of flatten(body.components))if(c.custom_id)assert.ok(c.custom_id.length<=100);
+    const ids=flatten(body.components).flatMap(c=>c.custom_id?[c.custom_id]:[]);
+    assert.ok(ids.every(id=>id.length<=100));
+    assert.equal(new Set(ids).size,ids.length,"Discord rejects duplicate component custom IDs");
   }
+});
+
+
+test("community enrollment survives a Discord rich-payload rejection without rerunning enrollment",async t=>{
+  const {db,binding}=createTestDb();t.after(()=>db.close());
+  const env=envFor(binding),payloads=[];
+  const worker=createWorker(async(url,init)=>{
+    assert.equal(init.method,"PATCH");
+    const body=JSON.parse(init.body);payloads.push(body);
+    return payloads.length===1?Response.json({code:50035},{status:400}):Response.json({});
+  },()=>now);
+  const submitted={...interaction("unused",[],470),type:5,data:{custom_id:"tars:m:commenroll",components:[{type:18,component:{type:4,custom_id:"alias",value:"Tester"}},{type:18,component:{type:4,custom_id:"global",value:"NO"}}]}};
+  const result=await invoke(worker,env,await signed(submitted));
+  assert.equal(result.body.type,5);
+  assert.equal(payloads.length,2);
+  const ids=flatten(payloads[0].components).flatMap(c=>c.custom_id?[c.custom_id]:[]);
+  assert.equal(new Set(ids).size,ids.length);
+  assert.match(viewText(payloads[1]),/Community profile ready/);
+  assert.match(viewText(payloads[1]),/interactive layout could not be displayed/);
+  assert.deepEqual(flatten(payloads[1].components).flatMap(c=>c.custom_id?[c.custom_id]:[]),["tars:home"]);
+  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM edge_community_members").get().n,1);
 });
