@@ -186,3 +186,42 @@ node register-commands.mjs
 Open /edge-home for the private TARS workspace: daily focus, due cards, remaining AI allowance, roadmap progress, and navigation buttons. Existing slash commands now return consistent colored native embeds with relevant buttons. Profile editing, asking questions, generating roadmaps and exercises, submitting solutions, creating flashcards, configuring reminders, and AI configuration actions use Discord modals. Roadmap milestone buttons and flashcard reveal/rating controls call the same domain services as slash commands. Button navigation updates the original ephemeral message; form submission creates a private response. DM reminders have a native embed, not interactive buttons, because the allowlist intentionally requires a guild context. Some advanced actions (such as changing profile timezone or years, and archiving cards or removing skills) remain slash-command shortcuts.
 
 No web app or custom Discord theme is required. Discord controls final rendering, theme, responsive layout, and button colors. The UI is designed within those native constraints, not a replica of another application. All signed interactions, including buttons and modals, are checked against the same test user, server, and application; unknown controls fail closed. Automated tests inspect native payloads and confirm button navigation, modal submission, duplicate review protection, denial for another user, and row/ID limits. Actual desktop/mobile rendering and modal behavior still require live Discord testing.
+
+## Phase 5 — Coding sheets and Components V2
+
+The private `/edge-home` dashboard now uses Discord Components V2 containers, distinct
+learning/library/settings sections, visual progress indicators, contextual buttons and native
+dropdowns. Existing command views are upgraded on deferred replies; navigation is still
+restricted to the configured staging guild, application and tester.
+
+`/edge-sheet action:explore` opens the 12-entry catalog. Follow a sheet, select an individual
+problem, open it on its original platform, mark it solved, or continue to the next
+unlogged problem. The home dashboard shows followed sheets and unique solves.
+
+- Ready to track: TARS Foundations (9 links), Interview Handbook 75 (75 links, MIT
+  attribution in `licenses/tech-interview-handbook-MIT.txt`), and AtCoder Educational DP (26 links).
+- Other catalog entries are links to publisher sources, including Striver A2Z, Striver SDE,
+  NeetCode, Blind 75, LeetCode study plans, CSES, Grind 75 and Codeforces. Follow and import
+  direct problem URLs; complete third-party collections and problem descriptions are not copied.
+- Custom sheets and imports accept direct HTTPS LeetCode, Codeforces, CSES and AtCoder
+  problem links, up to 50 per import, 500 per sheet and 20 sheets per staging user.
+  Optional topic/difficulty are user-assigned; unclassified metadata is not inferred.
+- One canonical solve per user/problem across every sheet. These logs are self-reported
+  (not verified by any platform). Platform account sync, points, badges and leaderboards
+  are future phases. Import does not fetch submitted URLs.
+
+From `apps/edge` on the migration branch:
+
+```powershell
+git pull --ff-only origin feature/cloudflare-migration
+npx wrangler@4 d1 migrations apply DB --remote
+npx wrangler@4 deploy
+node register-commands.mjs
+```
+
+The new migration is `0006_sheets.sql`. Apply it before deployment because the home
+dashboard reads sheet stats; missing database schema errors report the migration step
+rather than a generic error. Check `/edge-home`, Explore sheets, Follow sheet, select a
+problem, mark solved, and verify the sheet progress and home counters. Components V2
+message layouts need a live Discord smoke test; local tests use signed requests and
+mock Discord HTTP with real in-memory SQLite.

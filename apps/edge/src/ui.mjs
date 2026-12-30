@@ -1,3 +1,5 @@
+import { v2, container, textDisplay, separator, meter } from "./discord-v2.mjs";
+import { allSheetStats } from "./sheets.mjs";
 // Native Discord UI. Buttons always route through the same signed user/guild
 // authorization and domain commands; display-only payloads have no side effects.
 import {getProfile} from "./profile.mjs";
@@ -24,6 +26,8 @@ const modalField=(id,label,max_length,{required=true,style=1,value,placeholder}=
 const modal=(id,title,...components)=>({type:9,data:{custom_id:"tars:m:"+id,title,components}});
 function form(id,arg){
   switch(id){
+    case "sheetcustom":return modal("sheetcustom","Create a coding sheet",modalField("title","Sheet title",100));
+    case "sheetimport":return isId(arg)?modal("sheetimport:"+arg,"Import problem links",modalField("links","Direct HTTPS problem links (one per line)",4000,{style:2}),modalField("topic","Topic",50,{required:false}),modalField("difficulty","Difficulty",12,{required:false,placeholder:"easy, medium, hard, unclassified"})):null;
     case "profile": return modal("profile","Your developer profile",
       modalField("level","Experience level",15,{required:false,placeholder:"Beginner, Intermediate, Advanced, Expert"}),
       modalField("languages","Programming languages",120,{required:false,placeholder:"Java, C#, TypeScript"}),
@@ -46,6 +50,7 @@ function form(id,arg){
   return null;
 }
 const fixedRoutes={
+  sheets:command("edge-sheet",{action:"explore"}),mysheets:command("edge-sheet",{action:"list"}),
   home:command("edge-home"),profile:command("edge-profile"),skills:command("edge-skill",{action:"list"}),
   roadmap:command("edge-roadmap",{action:"view"}),practice:command("edge-practice",{action:"view"}),
   progress:command("edge-progress"),due:command("edge-revision",{action:"due"}),stats:command("edge-revision",{action:"stats"}),
@@ -58,10 +63,35 @@ const fixedRoutes={
 };
 // Returns a synthetic domain command, or a modal callback. Never evaluate arbitrary IDs.
 export function routeButton(i){
-  if(i.data?.component_type!==undefined&&i.data.component_type!==2)return null;
+  if(i.data?.component_type!==undefined&&![2,3].includes(i.data.component_type))return null;
   const id=i.data?.custom_id;
   if(typeof id!=="string"||!id.startsWith("tars:"))return null;
   const raw=id.slice(5);
+  const sheetRoute=(action,opts={})=>({command:command("edge-sheet",{action,...opts})});
+  if(i.data?.component_type===3){
+    const values=i.data.values;
+    if(!Array.isArray(values)||values.length!==1||typeof values[0]!=="string")return null;
+    const value=values[0];
+    if(raw==="sheetcatalog"&&/^[a-z0-9-]{1,40}$/.test(value))return sheetRoute("details",{catalog:value});
+    if(raw==="sheetopen"&&isId(value))return sheetRoute("view",{id:value});
+    const match=raw.match(/^(sheetproblem|sheettopic|sheetpage):([0-9]{17,20})$/);
+    if(!match)return null;
+    const id=match[2];
+    if(match[1]==="sheetproblem"&&/^\d{1,5}$/.test(value)&&Number(value)>0&&Number(value)<=10000)return sheetRoute("problem",{id,position:Number(value)});
+    if(match[1]==="sheettopic"&&value.length<=50)return sheetRoute("view",{id,...(value==="*"?{}:{topic:value})});
+    if(match[1]==="sheetpage"){try{const [page,topic]=JSON.parse(value);if(Number.isInteger(page)&&page>=1&&page<=100&&typeof topic==="string"&&topic.length<=50)return sheetRoute("view",{id,page,topic});}catch{}}
+    return null;
+  }
+  const details=raw.match(/^sheetdetails:([a-z0-9-]{1,40})$/);
+  if(details)return sheetRoute("details",{catalog:details[1]});
+  const follow=raw.match(/^sheetfollow:([a-z0-9-]{1,40})$/);
+  if(follow)return sheetRoute("follow",{catalog:follow[1]});
+  const sheet=raw.match(/^(sheetview|sheetnext):([0-9]{17,20})$/);
+  if(sheet)return sheetRoute(sheet[1]==="sheetview"?"view":"next",{id:sheet[2]});
+  const page=raw.match(/^sheetpage:([0-9]{17,20}):(\d{1,3})$/);
+  if(page&&Number(page[2])>=1&&Number(page[2])<=100)return sheetRoute("view",{id:page[1],page:Number(page[2])});
+  const solve=raw.match(/^sheetsolve:([0-9]{17,20}):(\d{1,5})$/);
+  if(solve&&Number(solve[2])>=1&&Number(solve[2])<=10000)return sheetRoute("solve",{id:solve[1],position:Number(solve[2])});
   if(Object.hasOwn(fixedRoutes,raw))return {command:fixedRoutes[raw]};
   if(raw==="setupai")return {modal:setupModal()};
   if(raw.startsWith("form:")){
@@ -84,6 +114,7 @@ export function routeModal(i){
   const number=n=>f[n]===undefined||f[n]===""?undefined:/^\d+$/.test(f[n])?Number(f[n]):NaN;
   const withNumber=(options,n)=>number(n)===undefined?options:{...options,[n]:number(n)};
   switch(id.slice(7)){
+    case "sheetcustom":return command("edge-sheet",{action:"custom",...present(["title"])});
     case "profile": {let options=present(["level","languages","interests","goals"]);if(options.level)options.level=options.level.toUpperCase();return command("edge-start",withNumber(options,"minutes"));}
     case "ask":return command("edge-ask",present(["question"]));
     case "roadmap":return command("edge-roadmap",withNumber(withNumber({action:"create",...present(["goal"])},"weeks"),"minutes"));
@@ -96,28 +127,30 @@ export function routeModal(i){
     case "aiselect":return command("edge-ai",{action:"select",...present(["name"])});
     case "airemove":return command("edge-ai",{action:"remove",...present(["name"])});
   }
+  const imported=id.match(/^tars:m:sheetimport:([0-9]{17,20})$/);
+  if(imported)return command("edge-sheet",{action:"import",id:imported[1],...present(["links","topic"]),...(f.difficulty?{difficulty:f.difficulty.toLowerCase()}:{})});
   const submit=id.match(/^tars:m:submit:([0-9]{17,20})$/);
   return submit?command("edge-practice",{action:"submit",exercise:submit[1],...present(["solution"])}):null;
 }
 export async function homeView(env,user,now){
-  const [profile,usage,cards,plan]=await Promise.all([
+  const [profile,usage,cards,plan,sheets]=await Promise.all([
     getProfile(env.DB,user),aiUsage(env.DB,user,now,aiDailyLimit(env)),
     env.DB.prepare("SELECT COUNT(*) AS n FROM edge_revision_cards WHERE user_id=? AND active=1 AND due_at<=?").bind(user,now).first(),
-    env.DB.prepare("SELECT weeks,completed_mask FROM edge_roadmaps WHERE user_id=?").bind(user).first()
+    env.DB.prepare("SELECT weeks,completed_mask FROM edge_roadmaps WHERE user_id=?").bind(user).first(),
+    allSheetStats(env.DB,user)
   ]);
   const done=plan?Array.from({length:plan.weeks},(_,i)=>(plan.completed_mask>>i)&1).reduce((a,b)=>a+b,0):0;
-  return payload(embed("Your TARS workspace",profile?"Ready to learn something new? Pick up where you left off.":"Welcome! Set up your developer profile to personalize your learning.",theme.brand,[
-    field("📚 Daily focus",profile?.daily_minutes?profile.daily_minutes+" min/day":"Set your study time",true),
-    field("🧠 Cards due",String(cards.n),true),
-    field("⚡ AI remaining",`${usage.remaining}/${usage.limit}`,true),
-    field("🗺️ Roadmap",plan?`${bar(done,plan.weeks)}  ${done}/${plan.weeks}`:"Create a roadmap to guide your learning."),
-    field("Today","Ask a question, solve a practice challenge, or review a few flashcards.")
-  ]),[
-    row(button("Ask TARS","form:ask",1,"✨"),button("My profile","profile",2,"👤"),button("Progress","progress",2,"📊")),
-    row(button("Roadmap","roadmap",1,"🗺️"),button("Practice","practice",1,"💻"),button("Review cards","due",1,"🧠")),
-    row(button("Flashcards","cards",2,"📚"),button("Reminders","daily",2,"🔔"),button("AI settings","ai",2,"⚙️")),
-    row(button("Skills","skills",2),button("System status","status",2))
-  ]);
+  return v2(
+    container(theme.brand,textDisplay("## TARS / Your developer workspace\n"+(profile?"Welcome back. What are we learning today?":"Welcome! Start by setting up your developer profile.")),
+      separator(),textDisplay(`**${profile?.daily_minutes??"—"} min** daily focus　 ·　 **${cards.n}** cards due　 ·　 **${usage.remaining}/${usage.limit}** AI requests left\n`+(plan?`Roadmap  ${meter(done,plan.weeks)}  **${done}/${plan.weeks}** weeks`:"No active roadmap yet.")),
+      row(button("Ask TARS","form:ask",1,"✨"),button("My profile","profile",2),button("Progress","progress",2))),
+    container(theme.learning,textDisplay("### Learn & practice\nBuild skills with guided roadmaps and interactive exercises."),
+      row(button("Roadmap","roadmap",1),button("Practice","practice",1),button("Skills","skills"))),
+    container(theme.revision,textDisplay(`### Coding library & revision\n**${sheets.sheets}** sheets followed · **${sheets.solved}** unique problems logged · **${cards.n}** cards due`),
+      row(button("Explore sheets","sheets",1),button("My sheets","mysheets"),button("Review cards","due",3)),
+      row(button("Flashcards","cards"),button("Reminders","daily"))),
+    container(theme.muted,textDisplay("-# Workspace settings"),row(button("AI settings","ai"),button("System status","status")))
+  );
 }
 export function renderUi(i,content){
   const name=i.data?.name??"edge-ai",a=opt(i,"action"),s=String(content);

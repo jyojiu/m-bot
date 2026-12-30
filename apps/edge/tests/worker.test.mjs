@@ -26,7 +26,10 @@ async function signed(payload, ts = now, tamper = false) {
 }
 // Extract the text Discord actually displays so domain assertions also cover
 // native embeds. Dedicated UI tests below inspect the unmodified payload.
+const flatten=components=>(components??[]).flatMap(c=>[c,...flatten(c.components),...(c.accessory?[c.accessory]:[])]);
+const viewText=body=>flatten(body.components).filter(c=>c.type===10).map(c=>c.content.replace(/\*\*([^\n]+)\*\*\n/g,"$1: ")).join("\n");
 function displayed(body){
+  if(body.flags&32768)return {...body,content:viewText(body)};
   if(!body.embeds?.length)return body;
   return {...body,content:body.embeds.map(e=>[e.title,e.description,...(e.fields??[]).map(f=>f.name+": "+f.value)].join("\n")).join("\n")};
 }
@@ -393,12 +396,13 @@ test("interactive home buttons and modals preserve Discord authorization and pri
   const click=(id,n)=>({...interaction("unused",[],n),type:3,data:{component_type:2,custom_id:id}});
   const submit=(id,values,n)=>({...interaction("unused",[],n),type:5,data:{custom_id:id,components:Object.entries(values).map(([custom_id,value])=>({type:18,component:{type:4,custom_id,value}}))}});
   const latest=()=>payloads.at(-1);
-  const ids=()=>latest().components.flatMap(r=>r.components.map(c=>c.custom_id));
+  const ids=()=>flatten(latest().components).map(c=>c.custom_id).filter(Boolean);
   const call=async p=>invoke(worker,env,await signed(p));
   const home=await call(slash("edge-home",{},260));
   assert.equal(home.body.type,5);assert.equal(home.body.data.flags,64);
-  assert.equal(latest().content,"");
-  assert.equal(latest().embeds[0].title,"Your TARS workspace");
+  assert.equal(latest().content,null);
+  assert.equal(latest().flags,32768);
+  assert.match(viewText(latest()),/Your developer workspace/);
   assert.ok(ids().includes("tars:profile"));
   assert.ok(latest().components.length<=5);
   assert.equal((await call(click("tars:profile",261))).body.type,6);
@@ -408,8 +412,8 @@ test("interactive home buttons and modals preserve Discord authorization and pri
   assert.equal(form.body.data.components.length,5);
   const saved=await call(submit(form.body.data.custom_id,{level:"Intermediate",languages:"Java",interests:"DSA",goals:"Interview prep",minutes:"90"},263));
   assert.equal(saved.body.type,5);assert.equal(saved.body.data.flags,64);
-  assert.match(latest().embeds[0].description,/Onboarding complete/);
-  assert.ok(latest().embeds[0].fields.some(f=>f.name==="Daily commitment"&&f.value==="90 minutes"));
+  assert.match(viewText(latest()),/Onboarding complete/);
+  assert.match(viewText(latest()),/Daily commitment: 90 minutes/);
   const denied=await call({...click("tars:dailyoff",264),member:{user:{id:channel}}});
   assert.match(denied.body.data.content,/restricted/);
   assert.equal(db.prepare("SELECT COUNT(*) AS n FROM edge_daily_preferences").get().n,0);
@@ -423,20 +427,70 @@ test("interactive home buttons and modals preserve Discord authorization and pri
   assert.equal(create.body.type,9);
   await call(submit(create.body.data.custom_id,{topic:"Java",question:"What is JVM?",answer:"Java Virtual Machine"},269));
   await call(click("tars:due",270));
-  assert.ok(!JSON.stringify(latest().embeds).includes("Java Virtual Machine"));
+  assert.ok(!JSON.stringify(latest().components).includes("Java Virtual Machine"));
   const reveal=ids().find(x=>x.startsWith("tars:reveal:"));
   assert.ok(reveal);
   await call(click(reveal,271));
-  assert.ok(latest().embeds[0].fields.some(f=>f.name==="Answer"&&f.value==="Java Virtual Machine"));
+  assert.match(viewText(latest()),/Answer: Java Virtual Machine/);
   const good=ids().find(x=>x.endsWith(":good"));
   assert.ok(good);
   await call(click(good,272));
-  assert.match(latest().embeds[0].description,/Review recorded/);
+  assert.match(viewText(latest()),/Review recorded/);
   await call(click(good,273));
   assert.equal(db.prepare("SELECT COUNT(*) AS n FROM edge_revision_reviews").get().n,1);
   for(const body of payloads){
     assert.equal(body.allowed_mentions.parse.length,0);
-    assert.ok(body.components.length<=5);
-    for(const r of body.components){assert.ok(r.components.length<=5);for(const button of r.components)assert.ok(button.custom_id.length<=100);}
+    assert.ok(flatten(body.components).length<=40);
+    for(const r of flatten(body.components).filter(c=>c.type===1)){assert.ok(r.components.length<=5);for(const control of r.components)if(control.custom_id)assert.ok(control.custom_id.length<=100);}
+  }
+});
+
+test("coding library navigates using signed dropdowns, imports via modal and logs unique solves",async t=>{
+  const {db,binding}=createTestDb();t.after(()=>db.close());
+  const env=envFor(binding),payloads=[];
+  const worker=createWorker(async(url,init)=>{payloads.push(JSON.parse(init.body));return Response.json({});},()=>now);
+  const call=async p=>invoke(worker,env,await signed(p));
+  const click=(id,n)=>({...interaction("unused",[],n),type:3,data:{component_type:2,custom_id:id}});
+  const choose=(id,value,n)=>({...interaction("unused",[],n),type:3,data:{component_type:3,custom_id:id,values:[value]}});
+  const submit=(id,values,n)=>({...interaction("unused",[],n),type:5,data:{custom_id:id,components:Object.entries(values).map(([custom_id,value])=>({type:18,component:{type:4,custom_id,value}}))}});
+  const latest=()=>payloads.at(-1);
+  const has=id=>flatten(latest().components).some(c=>c.custom_id===id);
+  assert.equal((await call(click("tars:sheets",300))).body.type,6);
+  assert.ok(has("tars:sheetcatalog"));
+  await call(choose("tars:sheetcatalog","tars-starter",301));
+  assert.ok(has("tars:sheetfollow:tars-starter"));
+  await call(click("tars:sheetfollow:tars-starter",302));
+  const sheet=db.prepare("SELECT id FROM edge_sheets WHERE catalog_id='tars-starter'").get().id;
+  assert.match(viewText(latest()),/0\/9/);
+  await call(choose("tars:sheetproblem:"+sheet,"1",303));
+  assert.ok(has("tars:sheetsolve:"+sheet+":1"));
+  await call(click("tars:sheetsolve:"+sheet+":1",304));
+  assert.match(viewText(latest()),/self-reported/);
+  await call(click("tars:sheetsolve:"+sheet+":1",305));
+  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM edge_problem_solves").get().n,1);
+  const custom=await call(click("tars:form:sheetcustom",306));
+  await call(submit(custom.body.data.custom_id,{title:"My interview prep"},307));
+  const id=db.prepare("SELECT id FROM edge_sheets WHERE catalog_id IS NULL").get().id;
+  const form=await call(click("tars:form:sheetimport:"+id,308));
+  assert.equal(form.body.type,9);
+  await call(submit(form.body.data.custom_id,{links:"https://leetcode.com/problems/two-sum/ https://codeforces.com/contest/4/problem/A",topic:"Arrays",difficulty:"easy"},309));
+  assert.match(viewText(latest()),/Added \*\*2\*\*/);
+  await call(click("tars:sheetview:"+id,310));
+  assert.match(viewText(latest()),/1\/2/);
+  await call(choose("tars:sheettopic:"+id,"Arrays",311));
+  assert.match(viewText(latest()),/Arrays · Page/);
+  await call(click("tars:sheetnext:"+id,312));
+  assert.match(viewText(latest()),/Codeforces 4A/);
+  const denied=await call({...choose("tars:sheetopen",id,313),member:{user:{id:channel}}});
+  assert.match(denied.body.data.content,/restricted/);
+  for(const body of payloads){
+    assert.equal(body.flags,32768);
+    assert.equal(body.content,null);
+    assert.equal(body.embeds,null);
+    assert.ok(flatten(body.components).length<=40);
+    for(const c of flatten(body.components)){
+      if(c.custom_id)assert.ok(c.custom_id.length<=100);
+      if(c.type===3)assert.ok(c.options.length<=25);
+    }
   }
 });

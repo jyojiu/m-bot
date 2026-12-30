@@ -8,6 +8,7 @@ export function createTestDb() {
   db.exec(readFileSync(new URL("../migrations/0003_ai.sql", import.meta.url), "utf8"));
   db.exec(readFileSync(new URL("../migrations/0004_learning.sql", import.meta.url), "utf8"));
   db.exec(readFileSync(new URL("../migrations/0005_revision.sql", import.meta.url), "utf8"));
+  db.exec(readFileSync(new URL("../migrations/0006_sheets.sql", import.meta.url), "utf8"));
   const binding = {
     prepare(sql) {
       const statement = db.prepare(sql);
