@@ -225,3 +225,59 @@ rather than a generic error. Check `/edge-home`, Explore sheets, Follow sheet, s
 problem, mark solved, and verify the sheet progress and home counters. Components V2
 message layouts need a live Discord smoke test; local tests use signed requests and
 mock Discord HTTP with real in-memory SQLite.
+
+## Phase 6 — Platform accounts, verified rewards and progression
+
+Apply `0007_progression.sql` before deploying. It preserves Phase 5 solve history.
+Three new commands (and Home buttons) are available:
+
+- `/edge-rank` — level, XP, verified XP, active/best streak, weekly activity, platform
+  breakdown and eight automatic milestone badges. `view:badges` opens the collection.
+- `/edge-solve url:<direct problem link>` — self-report an accepted solution from
+  LeetCode, Codeforces, CSES or AtCoder without first adding it to a sheet.
+- `/edge-platform action:list` — connect, inspect, verify, sync or disconnect an account.
+  `action:link platform:codeforces handle:<username>` starts a 30-minute ownership
+  challenge. Temporarily copy the displayed random code into the public Codeforces
+  Organization field (or first name), save it, then press Verify ownership. Restore
+  the field afterward. Verification expires after 30 days; renew with Connect / renew.
+  No platform password, session cookie or API key is collected.
+- After verification, `action:sync platform:codeforces` imports accepted individual
+  final-tested public submissions via official `user.status`. Each request scans up to
+  100 recent submissions; `page:2` through `page:100` can scan older history manually.
+  A durable two-minute manual cooldown and global API gate prevent rapid requests.
+  The existing cron checks the verified staging account for automatic recent sync once
+  per 24 hours (including unsuccessful attempts). It never syncs an unverified or
+  disconnected account. Imported solves immediately count in any matching sheets.
+- LeetCode username linking saves a profile reference only, not ownership verification.
+  LeetCode, CSES and AtCoder use self-reported solves; no unofficial endpoints or scraping.
+
+Personal XP: 5 per distinct manual solve, including existing Phase 5 solves.
+A verified Codeforces solve replaces that 5 XP with 10 XP (rating below 1300 or no
+rating), 25 XP (1300–1899), or 50 XP (1900+). Verified XP is also reported separately;
+self-reports will not count toward future verified competitive rankings. One canonical
+problem per user receives one reward, even across sheets or repeat syncs. For unrated
+tasks, 10 XP is the conservative default. Team submissions, Gym tasks, non-final
+testsets, rejected and invalid submissions are skipped. Each 100 personal XP advances
+one level. Badges are computed from lifetime milestones. Personal streaks count unique
+logged UTC calendar days, not multiple submits on the same day. New imported records
+use official submission dates; upgraded manual records retain original log dates.
+Weekly totals begin Monday UTC.
+
+Disconnect disables sync but preserves existing solves and rewards; a previously
+verified Codeforces handle stays reserved to the same account and cannot be changed
+in this staging version. No community leaderboard is exposed in this phase.
+
+Deploy from the migration branch:
+```powershell
+git pull --ff-only origin feature/cloudflare-migration
+npx wrangler@4 d1 migrations apply DB --remote
+npx wrangler@4 deploy
+node register-commands.mjs
+```
+
+Smoke-test Home > My rank, Achievements, Accounts, Log a problem, Codeforces
+ownership proof, Sync recent, and sheet progress. External Codeforces connectivity
+and Discord rendering require a live staging test; local tests use simulated API
+responses and real SQLite. A Worker-side 403/429 or unavailable API is reported safely,
+without awarding verified XP. See https://codeforces.com/apiHelp/methods for API methods
+and https://codeforces.com/apiHelp/ for the public request limit.

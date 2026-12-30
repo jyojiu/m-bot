@@ -494,3 +494,27 @@ test("coding library navigates using signed dropdowns, imports via modal and log
     }
   }
 });
+
+test("signed progression buttons, solve modal, account modal and rank views",async t=>{
+  const {db,binding}=createTestDb();t.after(()=>db.close());
+  const env=envFor(binding),payloads=[];
+  const worker=createWorker(async(url,init)=>{payloads.push(JSON.parse(init.body));return Response.json({});},()=>now);
+  const call=async p=>invoke(worker,env,await signed(p));
+  const click=(id,n)=>({...interaction("unused",[],n),type:3,data:{component_type:2,custom_id:id}});
+  const submit=(id,values,n)=>({...interaction("unused",[],n),type:5,data:{custom_id:id,components:Object.entries(values).map(([custom_id,value])=>({type:18,component:{type:4,custom_id,value}}))}});
+  const latest=()=>payloads.at(-1);
+  const has=id=>flatten(latest().components).some(c=>c.custom_id===id);
+  await call(interaction("edge-home",[],400));assert.ok(has("tars:rank"));
+  await call(click("tars:rank",401));assert.match(viewText(latest()),/Level 1 · Explorer/);
+  const modal=await call(click("tars:form:logsolve",402));assert.equal(modal.body.type,9);
+  await call(submit(modal.body.data.custom_id,{url:"https://leetcode.com/problems/two-sum/"},403));
+  assert.match(viewText(latest()),/\+5 personal XP/);
+  await call(click("tars:rank",404));assert.match(viewText(latest()),/5 XP/);
+  await call(click("tars:badges",405));assert.match(viewText(latest()),/First Steps/);assert.match(viewText(latest()),/1\/8/);
+  await call(click("tars:platforms",406));
+  const link=await call(click("tars:form:linklc",407));assert.equal(link.body.type,9);
+  await call(submit(link.body.data.custom_id,{handle:"test-user"},408));
+  assert.match(viewText(latest()),/not ownership verified/);
+  const denied=await call({...click("tars:cfverify",409),member:{user:{id:channel}}});assert.match(denied.body.data.content,/restricted/);
+  for(const body of payloads){assert.equal(body.flags,32768);assert.ok(flatten(body.components).length<=40);assert.equal(body.allowed_mentions.parse.length,0);}
+});

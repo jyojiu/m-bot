@@ -1,3 +1,5 @@
+import { dispatchPlatform, logSolve, syncCodeforces } from "./platforms.mjs";
+import { progressionView } from "./progression.mjs";
 import { dispatchSheet } from "./sheets.mjs";
 import { upgradeView } from "./discord-v2.mjs";
 import { homeView, renderUi, routeButton, routeModal } from "./ui.mjs";
@@ -104,13 +106,13 @@ export function createWorker(request = fetch, clock = Date.now) {
       }
       if (effective.type === 2 && effective.data?.name === "edge-ai" && option(effective,"action")==="setup") return json(setupModal());
       if (effective.type === 2 && effective.data?.name === "edge-ping") return json({type:4,data:{...renderUi(effective,"Pong! TARS Edge responded over HTTPS, without a persistent Discord Gateway."),flags:64}});
-      if (effective.type === 5 ? effective.data?.custom_id !== "edge-ai-setup-v1" : !profileNames.has(effective.data?.name) && !learningNames.has(effective.data?.name) && !revisionNames.has(effective.data?.name) && !["edge-home","edge-sheet","edge-daily","edge-status","edge-ask","edge-reminder","edge-ai"].includes(effective.data?.name)) return reply("Unknown experimental command.");
+      if (effective.type === 5 ? effective.data?.custom_id !== "edge-ai-setup-v1" : !profileNames.has(effective.data?.name) && !learningNames.has(effective.data?.name) && !revisionNames.has(effective.data?.name) && !["edge-home","edge-sheet","edge-platform","edge-solve","edge-rank","edge-daily","edge-status","edge-ask","edge-reminder","edge-ai"].includes(effective.data?.name)) return reply("Unknown experimental command.");
       if (typeof interaction.token !== "string" || !interaction.token || !env.DB) return reply("Experiment configuration is incomplete.");
       ctx.waitUntil((async () => {
         let content;
         const uiInteraction=effective.type===5?{...effective,data:{name:"edge-ai"}}:effective;
         try {
-          content=effective.data?.name==="edge-home"?await homeView(env,user,now):effective.data?.name==="edge-sheet"?await dispatchSheet(effective,env,user,now):renderUi(uiInteraction,await dispatch(effective,env,user,request,now));
+          content=effective.data?.name==="edge-home"?await homeView(env,user,now):effective.data?.name==="edge-sheet"?await dispatchSheet(effective,env,user,now):effective.data?.name==="edge-platform"?await dispatchPlatform(effective,env,user,request,now):effective.data?.name==="edge-solve"?await logSolve(effective,env,user,now):effective.data?.name==="edge-rank"?await progressionView(effective,env,user,now):renderUi(uiInteraction,await dispatch(effective,env,user,request,now));
         } catch (error) {
           const schema=/no such (table|column)/i.test(String(error?.message));
           console.warn("[TARS Edge] Request failed:",effective.data?.name??"modal",schema?"missing schema":"request error");
@@ -129,6 +131,8 @@ export function createWorker(request = fetch, clock = Date.now) {
       const time=clock();
       await schedulerTick(env.DB, env.TEST_USER_ID, user => sendReminder(user, env.DISCORD_BOT_TOKEN, request), time);
       await dailyTick(env.DB, env.TEST_USER_ID, (user,content)=>sendReminder(user,env.DISCORD_BOT_TOKEN,request,content),time);
+      // A durable attempt timestamp limits automatic sync to once per 24 hours.
+      await syncCodeforces(env.DB,env.TEST_USER_ID,request,time,{automatic:true});
     }
   };
 }

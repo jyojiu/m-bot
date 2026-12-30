@@ -1,3 +1,4 @@
+import { progressionStats } from "./progression.mjs";
 import { v2, container, textDisplay, separator, meter } from "./discord-v2.mjs";
 import { allSheetStats } from "./sheets.mjs";
 // Native Discord UI. Buttons always route through the same signed user/guild
@@ -26,6 +27,9 @@ const modalField=(id,label,max_length,{required=true,style=1,value,placeholder}=
 const modal=(id,title,...components)=>({type:9,data:{custom_id:"tars:m:"+id,title,components}});
 function form(id,arg){
   switch(id){
+    case "linkcf":return modal("linkcf","Connect Codeforces",modalField("handle","Codeforces username",40));
+    case "linklc":return modal("linklc","Save LeetCode username",modalField("handle","LeetCode username",40));
+    case "logsolve":return modal("logsolve","Log a solved problem",modalField("url","Direct HTTPS problem URL",500));
     case "sheetcustom":return modal("sheetcustom","Create a coding sheet",modalField("title","Sheet title",100));
     case "sheetimport":return isId(arg)?modal("sheetimport:"+arg,"Import problem links",modalField("links","Direct HTTPS problem links (one per line)",4000,{style:2}),modalField("topic","Topic",50,{required:false}),modalField("difficulty","Difficulty",12,{required:false,placeholder:"easy, medium, hard, unclassified"})):null;
     case "profile": return modal("profile","Your developer profile",
@@ -50,6 +54,9 @@ function form(id,arg){
   return null;
 }
 const fixedRoutes={
+  rank:command("edge-rank"),badges:command("edge-rank",{view:"badges"}),platforms:command("edge-platform",{action:"list"}),
+  cfverify:command("edge-platform",{action:"verify",platform:"codeforces"}),cfsync:command("edge-platform",{action:"sync",platform:"codeforces"}),
+  cfunlink:command("edge-platform",{action:"unlink",platform:"codeforces"}),lcunlink:command("edge-platform",{action:"unlink",platform:"leetcode"}),
   sheets:command("edge-sheet",{action:"explore"}),mysheets:command("edge-sheet",{action:"list"}),
   home:command("edge-home"),profile:command("edge-profile"),skills:command("edge-skill",{action:"list"}),
   roadmap:command("edge-roadmap",{action:"view"}),practice:command("edge-practice",{action:"view"}),
@@ -114,6 +121,8 @@ export function routeModal(i){
   const number=n=>f[n]===undefined||f[n]===""?undefined:/^\d+$/.test(f[n])?Number(f[n]):NaN;
   const withNumber=(options,n)=>number(n)===undefined?options:{...options,[n]:number(n)};
   switch(id.slice(7)){
+    case "linkcf":case "linklc":return command("edge-platform",{action:"link",platform:id.endsWith("linkcf")?"codeforces":"leetcode",...present(["handle"])});
+    case "logsolve":return command("edge-solve",present(["url"]));
     case "sheetcustom":return command("edge-sheet",{action:"custom",...present(["title"])});
     case "profile": {let options=present(["level","languages","interests","goals"]);if(options.level)options.level=options.level.toUpperCase();return command("edge-start",withNumber(options,"minutes"));}
     case "ask":return command("edge-ask",present(["question"]));
@@ -133,11 +142,11 @@ export function routeModal(i){
   return submit?command("edge-practice",{action:"submit",exercise:submit[1],...present(["solution"])}):null;
 }
 export async function homeView(env,user,now){
-  const [profile,usage,cards,plan,sheets]=await Promise.all([
+  const [profile,usage,cards,plan,sheets,rank]=await Promise.all([
     getProfile(env.DB,user),aiUsage(env.DB,user,now,aiDailyLimit(env)),
     env.DB.prepare("SELECT COUNT(*) AS n FROM edge_revision_cards WHERE user_id=? AND active=1 AND due_at<=?").bind(user,now).first(),
     env.DB.prepare("SELECT weeks,completed_mask FROM edge_roadmaps WHERE user_id=?").bind(user).first(),
-    allSheetStats(env.DB,user)
+    allSheetStats(env.DB,user),progressionStats(env.DB,user,now)
   ]);
   const done=plan?Array.from({length:plan.weeks},(_,i)=>(plan.completed_mask>>i)&1).reduce((a,b)=>a+b,0):0;
   return v2(
@@ -149,6 +158,7 @@ export async function homeView(env,user,now){
     container(theme.revision,textDisplay(`### Coding library & revision\n**${sheets.sheets}** sheets followed · **${sheets.solved}** unique problems logged · **${cards.n}** cards due`),
       row(button("Explore sheets","sheets",1),button("My sheets","mysheets"),button("Review cards","due",3)),
       row(button("Flashcards","cards"),button("Reminders","daily"))),
+    container(0xEAB308,textDisplay(`### ⚡ Level ${rank.level} · ${rank.rank}\n**${rank.xp} XP** · **${rank.verified}** verified solves · **${rank.current} day** streak\n${meter(rank.within,100)} ${rank.within}/100 XP`),row(button("My rank","rank",1),button("Achievements","badges"),button("Accounts","platforms"))),
     container(theme.muted,textDisplay("-# Workspace settings"),row(button("AI settings","ai"),button("System status","status")))
   );
 }

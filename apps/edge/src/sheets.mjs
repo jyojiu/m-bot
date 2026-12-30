@@ -98,14 +98,14 @@ const topicFilter=(topic)=>typeof topic==="string"&&topic.length&&topic.length<=
 async function view(db,user,sh,requestedPage,topic){
  const stats=await summary(db,user,sh.id,topic);
  const pages=Math.max(1,Math.ceil(stats.total/5)),page=Math.max(1,Math.min(pages,Number.isInteger(requestedPage)?requestedPage:1));
- const {results}=await db.prepare(`SELECT p.*,s.problem_key IS NOT NULL AS solved FROM edge_sheet_problems p
+ const {results}=await db.prepare(`SELECT p.*,s.problem_key IS NOT NULL AS solved,COALESCE(s.verified,0) AS verified FROM edge_sheet_problems p
  LEFT JOIN edge_problem_solves s ON s.user_id=? AND s.problem_key=p.problem_key
  WHERE p.sheet_id=? AND (? IS NULL OR p.topic=?) ORDER BY p.position LIMIT 5 OFFSET ?`).bind(user,sh.id,topic,topic,(page-1)*5).all();
  const {results:topics}=await db.prepare("SELECT topic,COUNT(*) AS count FROM edge_sheet_problems WHERE sheet_id=? GROUP BY topic ORDER BY topic LIMIT 24").bind(sh.id).all();
  const body=[textDisplay(`## ${clean(sh.title)}\n-# Sheet ID: ${sh.id}\n${meter(stats.done,stats.total)} **${stats.done}/${stats.total}** tracked problems logged · ${stats.total?Math.round(stats.done/stats.total*100):0}%\n-# ${topic?clean(topic):"All topics"} · Page ${page}/${pages}`),separator()];
  if(results.length){
-   body.push(...results.map(p=>section(`${p.solved?"✅":"○"} **${p.position}. ${clean(p.title)}**\n-# ${clean(p.topic)} · ${p.difficulty}`,linkButton("Open problem",p.url))),
-     select("sheetproblem:"+sh.id,"Open a problem",results.map(p=>({label:`${p.position}. ${p.title}`.slice(0,100),value:String(p.position),description:p.solved?"Logged":"Not logged"}))));
+   body.push(...results.map(p=>section(`${p.verified?"🛡️":p.solved?"✅":"○"} **${p.position}. ${clean(p.title)}**\n-# ${clean(p.topic)} · ${p.difficulty}`,linkButton("Open problem",p.url))),
+     select("sheetproblem:"+sh.id,"Open a problem",results.map(p=>({label:`${p.position}. ${p.title}`.slice(0,100),value:String(p.position),description:p.verified?"Verified":p.solved?"Self-reported":"Not logged"}))));
  }else body.push(textDisplay("No tracked problems here yet. Import direct problem links from the source."));
  if(topics.length)body.push(select("sheettopic:"+sh.id,"Filter by topic",[{label:"All topics",value:"*"},...topics.map(t=>({label:t.topic.slice(0,100),value:t.topic,description:t.count+" problems"}))]));
  // Topic-specific pagination carries the topic via a select value rather than unsafe custom IDs.
@@ -116,8 +116,8 @@ async function view(db,user,sh,requestedPage,topic){
 }
 async function problemCard(db,user,sh,p){
  if(!p)return notice("No problem found","All tracked problems may already be logged, or this sheet is empty.");
- const logged=await db.prepare("SELECT verified FROM edge_problem_solves WHERE user_id=? AND problem_key=?").bind(user,p.problem_key).first();
- return v2(container(logged?green:color,textDisplay(`## ${clean(p.title)}\n-# ${clean(sh.title)} · Problem ${p.position}\n${clean(p.topic)} · ${p.difficulty}\n\n${logged?"✅ Logged as solved"+(logged.verified?" (verified)":" (self-reported)"):"○ Not logged yet. Solve on the original platform, then mark it complete."}`),
+ const logged=await db.prepare("SELECT verified,verified_xp FROM edge_problem_solves WHERE user_id=? AND problem_key=?").bind(user,p.problem_key).first();
+ return v2(container(logged?green:color,textDisplay(`## ${clean(p.title)}\n-# ${clean(sh.title)} · Problem ${p.position}\n${clean(p.topic)} · ${p.difficulty}\n\n${logged?"✅ Logged as solved"+(logged.verified?` (verified · ${logged.verified_xp} XP)`:" (self-reported · 5 personal XP)"):"○ Not logged yet. Solve on the original platform, then mark it complete."}`),
  separator(),row(linkButton("Open problem",p.url),button("Mark solved","sheetsolve:"+sh.id+":"+p.position,3,!!logged),button("Next unsolved","sheetnext:"+sh.id,1))),
  container(muted,row(button("Back to sheet","sheetview:"+sh.id),button("My sheets","mysheets"),button("Home","home"))));
 }
