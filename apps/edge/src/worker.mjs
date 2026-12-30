@@ -1,6 +1,7 @@
+import { aiStatus, askConfigured, manageAi, setupModal, saveAiModal } from "./ai.mjs";
 import { dispatchProfile, profileCommands } from "./profile.mjs";
 import { verifyDiscordRequest, snowflake, json, reply, defer, editOriginal, sendReminder } from "./discord.mjs";
-import { reserveAiRequest, setReminder, getReminder, cancelReminder, schedulerTick } from "./store.mjs";
+import { setReminder, getReminder, cancelReminder, schedulerTick } from "./store.mjs";
 
 const option = (interaction, name) => interaction.data?.options?.find(o => o.name === name)?.value;
 const discordTime = ms => `<t:${Math.floor(ms / 1000)}:R>`;
@@ -28,39 +29,16 @@ async function readBody(request) {
   return bytes;
 }
 
-export async function askGroq(env, question, request = fetch) {
-  const response = await request("https://api.groq.com/openai/v1/chat/completions", {
-    method: "POST", headers: { Authorization: `Bearer ${env.GROQ_API_KEY}`, "Content-Type": "application/json" },
-    body: JSON.stringify({
-      model: env.GROQ_MODEL, max_completion_tokens: 512,
-      messages: [
-        { role: "system", content: "You are TARS, a concise software engineering learning assistant. Answer coding questions only. Never ask for tokens, passwords or private data." },
-        { role: "user", content: question }
-      ]
-    }),
-    signal: AbortSignal.timeout(15000)
-  });
-  if (!response.ok) throw new Error("AI provider failed");
-  const content = (await response.json())?.choices?.[0]?.message?.content;
-  if (typeof content !== "string" || !content.trim()) throw new Error("AI provider returned no answer");
-  return content;
-}
-
 async function dispatch(interaction, env, user, request, now) {
   if (profileNames.has(interaction.data.name)) return dispatchProfile(interaction, env, user, now);
+  if (interaction.type === 5) return saveAiModal(interaction, env, user);
   switch (interaction.data.name) {
+    case "edge-ai": return manageAi(interaction, env, user, request, now);
     case "edge-status": {
       const row = await env.DB.prepare("SELECT last_tick FROM edge_scheduler WHERE id = 1").first();
-      return `D1: reachable. Last scheduled tick: ${row ? discordTime(row.last_tick) : "not observed yet"}. AI: ${env.GROQ_API_KEY && env.GROQ_MODEL ? "configured" : "not configured"}. This staging Worker does not access production TARS data.`;
+      return `D1: reachable. Last scheduled tick: ${row ? discordTime(row.last_tick) : "not observed yet"}. AI: ${await aiStatus(env,user)}. This staging Worker does not access production TARS data.`;
     }
-    case "edge-ask": {
-      const question = option(interaction, "question");
-      if (typeof question !== "string" || !question.trim() || question.length > 500) return "Enter a coding question of 1–500 characters.";
-      if (!env.GROQ_API_KEY || !env.GROQ_MODEL) return "The optional Groq test key/model is not configured.";
-      if (!await reserveAiRequest(env.DB, interaction.id, user, now)) return "Daily test limit reached, or this interaction was already processed.";
-      // Only the explicitly submitted question is sent to Groq. No profiles or chat history.
-      return await askGroq(env, question.trim(), request);
-    }
+    case "edge-ask": return askConfigured(interaction, env, user, request, now);
     case "edge-reminder": {
       const action = option(interaction, "action");
       if (action === "status") {
@@ -94,14 +72,15 @@ export function createWorker(request = fetch, clock = Date.now) {
       try { interaction = JSON.parse(new TextDecoder().decode(body)); } catch { return json({ error: "Invalid JSON" }, 400); }
       // Discord's endpoint verification PING does not require a guild/user.
       if (interaction?.type === 1) return json({ type: 1 });
-      if (interaction?.type !== 2 || !snowflake(interaction.id) || !snowflake(interaction.application_id)) return json({ error: "Unsupported interaction" }, 400);
+      if (![2,5].includes(interaction?.type) || !snowflake(interaction.id) || !snowflake(interaction.application_id)) return json({ error: "Unsupported interaction" }, 400);
       const user = interaction.member?.user?.id;
       if (!snowflake(env.TEST_USER_ID) || !snowflake(env.TEST_GUILD_ID) || !snowflake(env.DISCORD_APPLICATION_ID) ||
           user !== env.TEST_USER_ID || interaction.guild_id !== env.TEST_GUILD_ID || interaction.application_id !== env.DISCORD_APPLICATION_ID) {
         return reply("This staging Worker is restricted to its configured test account and server.");
       }
-      if (interaction.data?.name === "edge-ping") return reply("Pong! TARS Edge responded over HTTPS, without a persistent Discord Gateway.");
-      if (!profileNames.has(interaction.data?.name) && !["edge-status", "edge-ask", "edge-reminder"].includes(interaction.data?.name)) return reply("Unknown experimental command.");
+      if (interaction.type === 2 && interaction.data?.name === "edge-ai" && option(interaction,"action")==="setup") return json(setupModal());
+      if (interaction.type === 2 && interaction.data?.name === "edge-ping") return reply("Pong! TARS Edge responded over HTTPS, without a persistent Discord Gateway.");
+      if (interaction.type === 5 ? interaction.data?.custom_id !== "edge-ai-setup-v1" : !profileNames.has(interaction.data?.name) && !["edge-status", "edge-ask", "edge-reminder", "edge-ai"].includes(interaction.data?.name)) return reply("Unknown experimental command.");
       if (typeof interaction.token !== "string" || !interaction.token || !env.DB) return reply("Experiment configuration is incomplete.");
       // Acknowledge immediately; network / database work is done after the response.
       ctx.waitUntil((async () => {

@@ -1,0 +1,32 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { sealKey, openKey, providerAnswer } from "../src/ai.mjs";
+const env={AI_ENCRYPTION_KEY:"ac".repeat(32)};
+const row={id:"config1",user_id:"user1",name:"personal",provider:"groq",model:"test"};
+test("AES-GCM ciphertext is randomized and bound to owner/config/model",async()=>{
+  const key="private-test-key";
+  const a=await sealKey(env,row,key), b=await sealKey(env,row,key);
+  assert.notEqual(a,b);assert.ok(!a.includes(key));
+  assert.equal(await openKey(env,{...row,sealed_key:a}),key);
+  await assert.rejects(()=>openKey(env,{...row,user_id:"other",sealed_key:a}));
+  await assert.rejects(()=>openKey(env,{...row,model:"other",sealed_key:a}));
+  await assert.rejects(()=>openKey({AI_ENCRYPTION_KEY:"bd".repeat(32)},{...row,sealed_key:a}));
+  await assert.rejects(()=>sealKey({},row,key));
+});
+test("provider adapters use fixed endpoints and correct authentication and output fields",async()=>{
+  for(const [provider,host] of Object.entries({groq:"api.groq.com",openai:"api.openai.com",anthropic:"api.anthropic.com",gemini:"generativelanguage.googleapis.com"})){
+    const answer=await providerAnswer({provider,model:"model"},"test-key",[{role:"user",content:"Question"}],async(url,init)=>{
+      assert.equal(new URL(url).hostname,host);
+      assert.equal(init.redirect,"error");
+      const body=JSON.parse(init.body);
+      if(provider==="anthropic"){
+        assert.equal(init.headers["x-api-key"],"test-key");assert.equal(body.max_tokens,512);
+        return Response.json({content:[{type:"text",text:"Answer"}]});
+      }
+      assert.equal(init.headers.Authorization,"Bearer test-key");
+      assert.equal(body[provider==="gemini"?"max_tokens":"max_completion_tokens"],512);
+      return Response.json({choices:[{message:{content:"Answer"}}]});
+    });assert.equal(answer,"Answer");
+  }
+  await assert.rejects(()=>providerAnswer({provider:"https://example.com",model:"m"},"key",[],()=>{throw new Error("must not call")}),/Unknown provider/);
+});

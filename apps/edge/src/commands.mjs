@@ -1,7 +1,9 @@
+import { aiCommand } from "./ai.mjs";
 import { profileCommands } from "./profile.mjs";
 // Guild-scoped commands for the dedicated test application only.
 export const commands = [
   ...profileCommands,
+  aiCommand,
   { name: "edge-ping", description: "Verify the TARS serverless endpoint" },
   { name: "edge-status", description: "Check experimental storage and scheduler status" },
   { name: "edge-ask", description: "Ask the experimental software mentor (five requests per day)", options: [

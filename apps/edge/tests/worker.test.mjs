@@ -196,3 +196,48 @@ test("skill tracking supports case-insensitive edits, replay protection, limits 
   assert.doesNotMatch(list, /Overflow/);
   assert.equal(db.prepare("SELECT COUNT(*) AS n FROM developer_skills WHERE user_id != ?").get(user).n,0);
 });
+
+test("AI setup modal is signed, encrypted at rest, validated before selection, and history is opt-in", async t => {
+  const {db,binding}=createTestDb(); t.after(()=>db.close());
+  const {calls,network}=mockNetwork();
+  const env={...envFor(binding),AI_ENCRYPTION_KEY:"ab".repeat(32)};
+  const worker=createWorker(network,()=>now);
+  const command=async (name,options,n)=>{
+    const result=await invoke(worker,env,await signed(interaction(name,Object.entries(options).map(([name,value])=>({name,value})),n)));
+    return result.body.type===9?result.body:calls.at(-1).body.content;
+  };
+  const ai=(action,name,n)=>command("edge-ai",{action,...(name?{name}:{})},n);
+  const modal=await ai("setup",null,100);
+  assert.equal(modal.type,9);
+  assert.equal(modal.data.components.length,4);
+  const key="fake-disposable-provider-key";
+  const submit={...interaction("unused",[],101),type:5,data:{custom_id:modal.data.custom_id,components:
+    Object.entries({name:"My Groq",provider:"groq",model:"fake-model",key}).map(([custom_id,value])=>({type:18,component:{type:4,custom_id,value}}))}};
+  await invoke(worker,env,await signed(submit));
+  const saved=db.prepare("SELECT * FROM edge_ai_configs").get();
+  assert.ok(saved.sealed_key.startsWith("v1."));
+  assert.ok(!JSON.stringify(saved).includes(key));
+  assert.doesNotMatch(calls.at(-1).body.content,/fake-disposable-provider-key/);
+  assert.match(await ai("select","my groq",102),/test required/i);
+  assert.match(await ai("test","my groq",103),/passed/);
+  assert.match(await ai("select","my groq",104),/Selected/);
+  assert.match(await ai("list",null,105),/my groq.*validated.*selected/);
+  await command("edge-ask",{question:"First question"},106);
+  assert.equal(db.prepare("SELECT history_json FROM edge_ai_preferences").get().history_json,"[]");
+  assert.match(await ai("history-on",null,107),/History enabled/);
+  await command("edge-ask",{question:"Second question"},108);
+  await command("edge-ask",{question:"Third question"},109);
+  const answerCalls=calls.filter(c=>c.url.includes("api.groq.com"));
+  assert.equal(answerCalls.at(-1).body.messages[1].content,"Second question");
+  assert.equal(answerCalls.at(-1).body.messages.at(-1).content,"Third question");
+  assert.match(await ai("history-clear",null,110),/updated/);
+  assert.equal(db.prepare("SELECT history_json FROM edge_ai_preferences").get().history_json,"[]");
+  assert.match(await ai("disable",null,111),/updated/);
+  assert.match(await command("edge-ask",{question:"Blocked"},112),/disabled/);
+  await ai("enable",null,113);
+  await ai("remove","my groq",114);
+  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM edge_ai_configs").get().n,0);
+  assert.match(await command("edge-ask",{question:"No silent fallback"},115),/disabled/);
+  const denied=await invoke(worker,env,await signed({...submit,id:idFor(116),member:{user:{id:channel}}}));
+  assert.match(denied.body.data.content,/restricted/);
+});

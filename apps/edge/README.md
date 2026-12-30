@@ -17,7 +17,7 @@ This app runs independently from the Discord.js/PostgreSQL implementation in the
 
 Onboarding is complete when level, languages, interests, goals and daily learning minutes are filled. Years of experience is optional; timezone defaults to UTC and accepts IANA names such as Asia/Kolkata. The original profile fields are preserved conceptually, using SQLite columns rather than PostgreSQL arrays. A profile is required before tracking skills. Up to 20 active skills and 100 distinct skill keys are retained; deletion keeps a small tombstone to reject older replayed mutations. Skill levels are self-reported, not measured by assessments yet.
 
-Each write is scoped by the signed Discord user ID. Newer profile writes win over older deliveries; clients should submit changes sequentially. The current allowlist is deliberately limited to one user, one guild and one dedicated test app. There is no production data import, no user-specific API key storage, and no public registration.
+Each write is scoped by the signed Discord user ID. Newer profile writes win over older deliveries; clients should submit changes sequentially. The current allowlist is deliberately limited to one user, one guild and one dedicated test app. There is no production data import, no public registration (Phase 2 adds encrypted user-specific API keys).
 
 ## Deploy the staging Worker
 
@@ -62,7 +62,7 @@ For registration, copy .dev.vars.example to .dev.vars and set the test app ID, t
 node register-commands.mjs
 ```
 
-The script validates the token's application ID and upserts the eight guild commands individually. It does not globally register or bulk-delete other commands.
+The script validates the token's application ID and upserts the registered guild commands individually. It does not globally register or bulk-delete other commands.
 
 ## Live acceptance checks
 
@@ -83,3 +83,37 @@ Run node --test tests/*.test.mjs. Tests use local Node WebCrypto, real SQLite vi
 Migration next: multi-provider encrypted AI configuration, then learning and assessments, reminders and revision, coding sheets/platforms, rewards and community, interviews. Review each original command and data model before porting. Existing PostgreSQL users and their data remain untouched.
 
 References: [Discord interactions](https://discord.com/developers/docs/interactions/receiving-and-responding), [Workers limits](https://developers.cloudflare.com/workers/platform/limits/), [D1 migrations](https://developers.cloudflare.com/d1/reference/migrations/), [Workers secrets](https://developers.cloudflare.com/workers/configuration/secrets/).
+
+## Phase 2 — AI configurations and optional conversation history
+
+Upgrade the **existing migration Worker and D1 database**; do not create another database or replace your local wrangler.jsonc.
+
+```powershell
+git pull --ff-only origin feature/cloudflare-migration
+npx wrangler@4 d1 migrations apply DB --remote
+npx wrangler@4 deploy
+node register-commands.mjs
+```
+
+Before saving a user configuration, create a 256-bit master key as a Cloudflare secret named AI_ENCRYPTION_KEY. Generate 32 random bytes once (64 hex digits); keep the value in a secure password manager if recovery is needed. Enter it privately at the prompt. Never commit or share it. Changing or losing this secret makes existing encrypted configurations unreadable; this stage does not yet implement key rotation. The existing Groq fallback works without this master key.
+
+```powershell
+npx wrangler@4 secret put AI_ENCRYPTION_KEY
+```
+
+Use /edge-ai action:setup to open the Discord modal. Enter a short unique name, provider (groq, openai, anthropic or gemini), the provider's exact chat-capable model ID and a dedicated limited API key. The modal is not a chat message, but Discord, the client and Worker handle the input in transit and the text field is not password-masked. Do not use high-privilege or long-lived keys. Keys are encrypted with AES-256-GCM and a unique random IV, with owner, config identity, provider and model bound as authenticated data. Secrets are never echoed or logged by this code. Fixed HTTPS endpoints and disabled redirects prevent custom endpoint credential forwarding.
+
+Then test and select:
+
+- /edge-ai action:test name:your-name (a real provider request, may consume its quota)
+- /edge-ai action:select name:your-name
+- /edge-ai action:list
+- /edge-ask question:Explain the difference between a stack and a queue.
+- /edge-ai action:disable or enable (controls AI usage)
+- /edge-ai action:fallback (explicitly return to the existing Worker Groq secrets)
+- /edge-ai action:remove name:your-name (delete the saved key; selected configurations are disabled on removal; revoke the provider key separately if desired)
+- /edge-ai action:history-on, history-off, history-clear
+
+History is off by default. When enabled, D1 keeps up to three question/answer exchanges in plaintext and sends those exchanges to the currently chosen provider on the next request. Do not enter confidential or personal information. Changing provider, disabling AI, removing a selected configuration, or clearing history removes the active history. A concurrent request may still finish with context it already loaded; the revision check prevents a stale response from restoring cleared history. Clearing active D1 rows does not erase Discord messages, provider logs or database backups. Configurations are limited to five per tester; the five-per-UTC-day request budget is shared by connection tests and questions. Save different model/key settings under a new configuration or remove and recreate the old one; in-place editing and key rotation are deferred. Providers and models may have separate billing/quotas, so choose explicitly and use a free or capped key.
+
+Phase 2 tests simulate providers and signed Discord modals; only the existing Groq fallback has previously been live-tested. Other provider APIs, actual model availability, the modal UI, Worker CPU usage and live migration still require verification. The allowlist remains single-user/single-guild. Production data and broader onboarding are unchanged.
