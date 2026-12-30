@@ -20,8 +20,14 @@ class ImportError extends Error {
 async function readManifest(request,url,api=false){
   let r;
   try{
-    r=await request(url,{method:"GET",headers:{Accept:api?"application/vnd.github.raw+json":"*/*","User-Agent":"TARS-Edge"},redirect:"error",signal:AbortSignal.timeout(8000)});
-  }catch{throw new ImportError("GitHub could not be reached (network, timeout or redirect).",true);}
+    r=await request(url,{method:"GET",headers:{Accept:api?"application/vnd.github.raw+json":"*/*","User-Agent":"TARS-Edge"},redirect:"manual",signal:AbortSignal.timeout(8000)});
+  }catch(error){
+    const timedOut=error?.name==="TimeoutError"||error?.name==="AbortError";
+    throw new ImportError(timedOut?"GitHub request timed out.":"GitHub request failed before an HTTP response (network or Worker request error).",true);
+  }
+  // Older Workers reject redirect:"error" before sending the request.
+  // Manual mode never follows a Location header; reject 3xx ourselves.
+  if(r.status>=300&&r.status<400)throw new ImportError(`GitHub returned redirect HTTP ${r.status}; redirects are blocked.`,true);
   if(!r.ok)throw new ImportError(`GitHub returned HTTP ${r.status}.`,true);
   if(r.redirected||!r.body||/text\/html|application\/xhtml/i.test(r.headers.get("content-type")??""))throw new ImportError("GitHub did not return a raw file.",true);
   if(Number(r.headers.get("content-length"))>MAX_BYTES)throw new ImportError("The file exceeds 256 KB.");

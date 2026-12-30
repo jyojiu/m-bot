@@ -27,8 +27,9 @@ async function gate(db,now){
 async function cf(request,method,params){
   if(!["user.info","user.status"].includes(method))throw new Error("Bad method");
   const url="https://codeforces.com/api/"+method+"?"+new URLSearchParams(params);
-  const response=await request(url,{method:"GET",headers:{Accept:"application/json"},redirect:"error",signal:AbortSignal.timeout(8000)});
-  if(!response.ok)throw new Error("Upstream unavailable");
+  const response=await request(url,{method:"GET",headers:{Accept:"application/json"},redirect:"manual",signal:AbortSignal.timeout(8000)});
+  // Older Workers compatibility dates reject redirect:"error". Never follow redirects.
+  if(response.redirected||response.status>=300&&response.status<400||!response.ok)throw new Error("Upstream unavailable");
   const reader=response.body?.getReader();
   if(!reader)throw new Error("Empty API response");
   const decoder=new TextDecoder();let text="",size=0;

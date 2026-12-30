@@ -27,7 +27,7 @@ test("CSV, JSON, text and Markdown extract canonical problem links without copyi
 });
 test("fetch is bounded, anonymous, rejects redirects and non-file responses",async()=>{
   const loaded=await loadManifest(source,async(url,init)=>{
-    assert.equal(url,raw);assert.equal(init.redirect,"error");assert.equal(init.method,"GET");assert.equal(init.headers.Authorization,undefined);
+    assert.equal(url,raw);assert.equal(init.redirect,"manual");assert.equal(init.method,"GET");assert.equal(init.headers.Authorization,undefined);
     return new Response(csv,{headers:{"Content-Type":"text/plain"}});
   },problemIdentity);
   assert.equal(loaded.records.length,2);
@@ -64,7 +64,7 @@ test("GitHub raw download failure falls back to the official public contents API
   const calls=[];
   const result=await loadManifest(source,async(url,init)=>{
     calls.push(url);
-    assert.equal(init.redirect,"error");
+    assert.equal(init.redirect,"manual");
     assert.equal(init.headers.Authorization,undefined);
     if(calls.length===1)return new Response("not found",{status:404});
     assert.equal(url,"https://api.github.com/repos/example-owner/example-repo/contents/problems.csv?ref=main");
@@ -87,4 +87,21 @@ test("link-only TUF and GFG support includes quoted comma slugs and canonical du
   assert.equal(result.records[2].url,"https://www.geeksforgeeks.org/problems/sample-task/1");
   assert.throws(()=>problemIdentity("https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet"));
   assert.throws(()=>problemIdentity("https://geeksforgeeks.org.evil.test/problems/sample-task/1"));
+});
+
+test("old Worker runtime accepts manual mode; redirect responses never reach their destination",async()=>{
+  const originCalls=[];
+  const result=await loadManifest(source,async(url,init)=>{
+    if(init.redirect!=="manual")throw new TypeError("Invalid redirect value");
+    originCalls.push(url);
+    return new Response(csv);
+  },problemIdentity);
+  assert.equal(result.records.length,2);
+  assert.deepEqual(originCalls,[raw]);
+  const calls=[];
+  await assert.rejects(loadManifest(source,async(url,init)=>{
+    assert.equal(init.redirect,"manual");calls.push(url);
+    return new Response(null,{status:302,headers:{Location:"http://127.0.0.1/internal"}});
+  },problemIdentity),/redirect HTTP 302; redirects are blocked/);
+  assert.deepEqual(calls,[raw,"https://api.github.com/repos/example-owner/example-repo/contents/problems.csv?ref=main"]);
 });

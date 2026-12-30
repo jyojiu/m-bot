@@ -11,7 +11,7 @@ const submit=(at,{index="A",contest=4,rating=800,handle="demo",verdict="OK",test
 test("Codeforces verification requires the exact live proof, fixed API and account ownership",async t=>{
   const {db,binding}=createTestDb();t.after(()=>db.close());const env={DB:binding};
   let calls=0,organization="wrong";
-  const request=async(url,init)=>{calls++;assert.equal(new URL(url).origin,"https://codeforces.com");assert.equal(new URL(url).pathname,"/api/user.info");assert.equal(new URL(url).searchParams.get("checkHistoricHandles"),"false");assert.equal(init.redirect,"error");assert.equal(init.method,"GET");return Response.json({status:"OK",result:[{handle:"DEMO",organization}]});};
+  const request=async(url,init)=>{calls++;assert.equal(new URL(url).origin,"https://codeforces.com");assert.equal(new URL(url).pathname,"/api/user.info");assert.equal(new URL(url).searchParams.get("checkHistoricHandles"),"false");assert.equal(init.redirect,"manual");assert.equal(init.method,"GET");return Response.json({status:"OK",result:[{handle:"DEMO",organization}]});};
   const dispatch=(options,time=now,owner=user)=>dispatchPlatform(cmd(options),env,owner,request,time);
   assert.match(view(await dispatch({action:"link",platform:"codeforces",handle:"demo"})),/Ownership check/);
   assert.equal(calls,0);
@@ -46,7 +46,7 @@ test("verified rewards upgrade manual solves exactly once and use UTC streaks",a
   db.prepare("INSERT INTO edge_platform_accounts(user_id,platform,handle,handle_key,active,verified_at) VALUES(?,'codeforces','demo','demo',1,?)").run(user,now-DAY);
   const submissions=[submit(now-DAY),submit(now,{index:"B",rating:1500}),submit(now-2*DAY,{index:"C",rating:2100}),submit(now,{index:"B",rating:1500}),submit(now,{index:"D",verdict:"WRONG_ANSWER"}),submit(now,{index:"E",testset:"PRETESTS"}),submit(now,{index:"F",handle:"someone"}),submit(now,{index:"G",members:[{handle:"demo"},{handle:"friend"}]})];
   let calls=0;
-  const request=async(url,init)=>{calls++;assert.equal(new URL(url).pathname,"/api/user.status");assert.equal(new URL(url).searchParams.get("count"),"100");assert.equal(init.redirect,"error");return Response.json({status:"OK",result:submissions});};
+  const request=async(url,init)=>{calls++;assert.equal(new URL(url).pathname,"/api/user.status");assert.equal(new URL(url).searchParams.get("count"),"100");assert.equal(init.redirect,"manual");return Response.json({status:"OK",result:submissions});};
   const first=await syncCodeforces(binding,user,request,now);assert.deepEqual(first,{status:"ok",accepted:3,changed:3,scanned:8,page:1});
   s=await progressionStats(binding,user,now);assert.equal(s.xp,95);assert.equal(s.verified_xp,85);assert.equal(s.total,5);assert.equal(s.verified,3);assert.equal(s.current,3);
   assert.equal((await syncCodeforces(binding,user,request,now+1000)).status,"cooldown");
@@ -72,4 +72,19 @@ test("failed, expired and concurrent disconnected sync never grants rewards",asy
   db.prepare("UPDATE edge_platform_accounts SET active=1 WHERE user_id=?").run(user);
   assert.equal((await syncCodeforces(binding,user,async()=>{throw Error("No request expected");},now+31*DAY)).status,"unverified");
   assert.equal(acceptedRecords([submit(now+DAY),submit(now,{index:"A",contest:100001})],"demo",now).length,0);
+});
+
+test("Codeforces uses old Worker compatible redirect mode and cannot follow redirects",async t=>{
+  const {db,binding}=createTestDb();t.after(()=>db.close());
+  db.prepare("INSERT INTO edge_platform_accounts(user_id,platform,handle,handle_key,active,verified_at) VALUES(?,'codeforces','demo','demo',1,?)").run(user,now);
+  const calls=[];
+  const result=await syncCodeforces(binding,user,async(url,init)=>{
+    if(init.redirect!=="manual")throw new TypeError("Invalid redirect value");
+    calls.push(url);
+    return new Response(null,{status:302,headers:{Location:"https://evil.test/redirect"}});
+  },now);
+  assert.equal(result.status,"failed");
+  assert.equal(calls.length,1);
+  assert.equal(new URL(calls[0]).hostname,"codeforces.com");
+  assert.equal((await progressionStats(binding,user,now)).total,0);
 });

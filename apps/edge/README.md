@@ -324,3 +324,11 @@ Direct GeeksforGeeks problem paths and TakeUforward /practice/dsa/ problem paths
 are now supported as link-only records from user-authorized manifests and manual
 logging. They are not scraped, and completion remains self-reported (5 personal
 XP, not verified XP). Tracking URLs are deduplicated by canonical problem key.
+
+#### Worker compatibility fix
+The existing `2025-12-01` compatibility date does not enable fetch's
+`redirect: "error"` mode. Both GitHub and Codeforces requests now use
+`redirect: "manual"` and explicitly reject all redirect statuses without
+following the Location header. This preserves the fixed-host policy without
+changing the Worker compatibility date or requiring a new flag. No migration
+or slash-command registration is needed for this fix; redeploy the Worker.

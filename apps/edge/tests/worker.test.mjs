@@ -523,7 +523,7 @@ test("signed authorized sheet URL modal builds a sheet without fetching publishe
   const {db,binding}=createTestDb();t.after(()=>db.close());
   const env=envFor(binding),payloads=[];let downloads=0;
   const worker=createWorker(async(url,init)=>{
-    if(url.startsWith("https://raw.githubusercontent.com/")){downloads++;assert.equal(init.redirect,"error");return new Response("url,topic,difficulty\nhttps://leetcode.com/problems/two-sum/,Arrays,easy");}
+    if(url.startsWith("https://raw.githubusercontent.com/")){downloads++;assert.equal(init.redirect,"manual");return new Response("url,topic,difficulty\nhttps://leetcode.com/problems/two-sum/,Arrays,easy");}
     payloads.push(JSON.parse(init.body));return Response.json({});
   },()=>now);
   const call=async p=>invoke(worker,env,await signed(p));
