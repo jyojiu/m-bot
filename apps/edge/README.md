@@ -146,3 +146,30 @@ The five-request-per-UTC-day staging quota includes generation, review, AI quest
 ### Configurable staging AI budget
 
 The default is five live provider attempts per UTC day. To raise or lower the application limit, set AI_DAILY_LIMIT as a Worker secret (integer 1–50, invalid values fall back to five). Example: `npx wrangler@4 secret put AI_DAILY_LIMIT` and enter 20. Existing usage is retained, so five used requests leave 15 remaining at a limit of 20. /edge-status displays usage and reset time. The cap is shared by AI questions, connection tests and generation/review. It counts reserved attempts even when the provider fails, to avoid repeated calls. Provider-side quotas/billing are independent; raising this limit does not increase a provider's free allocation, and may increase billed usage on paid accounts. No schema changes required.
+
+## Phase 4 — Daily reminders, flashcards and revision analytics
+
+Deploy into the same migration Worker and D1 database:
+
+```powershell
+git pull --ff-only origin feature/cloudflare-migration
+npx wrangler@4 d1 migrations apply DB --remote
+npx wrangler@4 deploy
+node register-commands.mjs
+```
+
+The existing test DM command /edge-reminder is unchanged. The daily scheduler uses the same existing minute Cron Trigger; it does not consume AI quota or require Redis.
+
+- /edge-daily action:set hour:19 minute:0 timezone:Asia/Kolkata mode:both opts in to one combined daily learning/revision DM. If omitted, defaults to the prior settings or profile timezone, 19:00, both.
+- /edge-daily action:status shows schedule and latest claimed/sent/failed delivery; action:disable stops future daily notifications (an already in-flight send may finish).
+- /edge-flashcards action:generate topic:Java count:3 generates 1–5 original cards per AI request.
+- /edge-flashcards action:create topic:Java question:What is JVM? answer:Java Virtual Machine creates a card without AI.
+- /edge-flashcards action:list shows the latest five cards; optional topic filters them. action:remove card:<id> archives a card, preserving review analytics.
+- /edge-revision action:due displays the oldest due question and its card ID/version, without revealing the answer.
+- /edge-revision action:reveal card:<id> reveals answer and latest version.
+- /edge-revision action:rate card:<id> version:<shown version> rating:good rates self-reported recall. Valid ratings again/hard/good/easy. Again revisits after 10 min; hard after 1 day and steps backward; good advances one stage; easy advances two. Advancing stages uses bounded intervals 1, 3, 7, 14 and 30 days. A SQLite trigger atomically records each review with the rescheduled card; stale versions and repeated review IDs do not create extra reviews.
+- /edge-revision action:stats displays active/due/next-day cards, advanced stages, total/last-seven-day reviews, rating distribution and up to five topic-level due counts.
+
+Daily reminder delivery is best effort: one claim per user/local calendar day, within the first 60 minutes after the configured time on that local day. Revision-only mode sends nothing if no card is due; both mode sends learning guidance plus a due-card count if applicable. Missed windows (including DST skipped hours), disabled DMs and ambiguous/failed sends may result in no notification; they are not retried that day. A daylight-saving repeated hour does not create a second claim for the same local date. Only the single configured tester receives these DMs. Enabling a schedule near the current local time is a useful live test. Monitor actual Worker CPU/time and D1 usage; the minute trigger checks one user's preferences even when inactive.
+
+Manual card creation and review do not consume AI quota. Only AI generation consumes one shared request; card data is stored as plaintext in D1, and the topic is sent to the chosen provider. No confidential content. Staging storage is capped at 200 total card records including archived cards; archive preserves statistics, not storage reclamation. Self-reported recall/stage is not a verified knowledge or mastery measurement. The interval algorithm is a simple heuristic, not FSRS. Automated tests run real SQLite and mocked Discord/Groq; live Cron/DM and D1 trigger behavior must be validated on Cloudflare.

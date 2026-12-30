@@ -41,7 +41,7 @@ export async function editOriginal(interaction, content, request = fetch) {
   if (!response.ok) throw new Error("Interaction reply failed");
 }
 
-export async function sendReminder(userId, token, request = fetch) {
+export async function sendReminder(userId, token, request = fetch, content = "TARS Edge: your scheduled learning reminder is due!") {
   if (!snowflake(userId) || !token) throw new Error("Reminder configuration unavailable");
   const headers = { Authorization: `Bot ${token}`, "Content-Type": "application/json" };
   const channel = await request(`${api}/users/@me/channels`, {
@@ -51,7 +51,7 @@ export async function sendReminder(userId, token, request = fetch) {
   const data = await channel.json();
   if (!snowflake(data.id)) throw new Error("Invalid Discord channel");
   const result = await request(`${api}/channels/${data.id}/messages`, {
-    method: "POST", headers, body: JSON.stringify(message("TARS Edge: your scheduled learning reminder is due!")),
+    method: "POST", headers, body: JSON.stringify(message(content)),
     signal: AbortSignal.timeout(5000)
   });
   if (!result.ok) throw new Error("Reminder send failed");

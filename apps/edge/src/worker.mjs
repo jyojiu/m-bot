@@ -1,3 +1,5 @@
+import { dispatchRevision, revisionCommands } from "./revision.mjs";
+import { manageDaily, dailyTick } from "./daily.mjs";
 import { dispatchLearning, learningCommands } from "./learning.mjs";
 import { aiStatus, askConfigured, manageAi, setupModal, saveAiModal } from "./ai.mjs";
 import { dispatchProfile, profileCommands } from "./profile.mjs";
@@ -8,6 +10,7 @@ const option = (interaction, name) => interaction.data?.options?.find(o => o.nam
 const discordTime = ms => `<t:${Math.floor(ms / 1000)}:R>`;
 const profileNames = new Set(profileCommands.map(command => command.name));
 const learningNames=new Set(learningCommands.map(c=>c.name));
+const revisionNames=new Set(revisionCommands.map(c=>c.name));
 const MAX_BODY = 32 * 1024;
 
 // Cap the signed request body before buffering it.
@@ -35,7 +38,9 @@ async function dispatch(interaction, env, user, request, now) {
   if (profileNames.has(interaction.data.name)) return dispatchProfile(interaction, env, user, now);
   if (interaction.type === 5) return saveAiModal(interaction, env, user);
   if (learningNames.has(interaction.data.name)) return dispatchLearning(interaction,env,user,request,now);
+  if(revisionNames.has(interaction.data.name)) return dispatchRevision(interaction,env,user,request,now);
   switch (interaction.data.name) {
+    case "edge-daily": return manageDaily(interaction,env,user);
     case "edge-ai": return manageAi(interaction, env, user, request, now);
     case "edge-status": {
       const row = await env.DB.prepare("SELECT last_tick FROM edge_scheduler WHERE id = 1").first();
@@ -84,7 +89,7 @@ export function createWorker(request = fetch, clock = Date.now) {
       }
       if (interaction.type === 2 && interaction.data?.name === "edge-ai" && option(interaction,"action")==="setup") return json(setupModal());
       if (interaction.type === 2 && interaction.data?.name === "edge-ping") return reply("Pong! TARS Edge responded over HTTPS, without a persistent Discord Gateway.");
-      if (interaction.type === 5 ? interaction.data?.custom_id !== "edge-ai-setup-v1" : !profileNames.has(interaction.data?.name) && !learningNames.has(interaction.data?.name) && !["edge-status", "edge-ask", "edge-reminder", "edge-ai"].includes(interaction.data?.name)) return reply("Unknown experimental command.");
+      if (interaction.type === 5 ? interaction.data?.custom_id !== "edge-ai-setup-v1" : !profileNames.has(interaction.data?.name) && !learningNames.has(interaction.data?.name) && !revisionNames.has(interaction.data?.name) && !["edge-daily","edge-status", "edge-ask", "edge-reminder", "edge-ai"].includes(interaction.data?.name)) return reply("Unknown experimental command.");
       if (typeof interaction.token !== "string" || !interaction.token || !env.DB) return reply("Experiment configuration is incomplete.");
       // Acknowledge immediately; network / database work is done after the response.
       ctx.waitUntil((async () => {
@@ -99,7 +104,9 @@ export function createWorker(request = fetch, clock = Date.now) {
     async scheduled(_controller, env) {
       if (!env.DB || !snowflake(env.TEST_USER_ID)) return;
       // The only recipient allowed is the configured tester. Cron never sends to guild members.
-      await schedulerTick(env.DB, env.TEST_USER_ID, user => sendReminder(user, env.DISCORD_BOT_TOKEN, request), clock());
+      const time=clock();
+      await schedulerTick(env.DB, env.TEST_USER_ID, user => sendReminder(user, env.DISCORD_BOT_TOKEN, request), time);
+      await dailyTick(env.DB, env.TEST_USER_ID, (user,content)=>sendReminder(user,env.DISCORD_BOT_TOKEN,request,content),time);
     }
   };
 }

@@ -1,3 +1,5 @@
+import { revisionCommands } from "./revision.mjs";
+import { dailyCommand } from "./daily.mjs";
 import { learningCommands } from "./learning.mjs";
 import { aiCommand } from "./ai.mjs";
 import { profileCommands } from "./profile.mjs";
@@ -6,6 +8,8 @@ export const commands = [
   ...profileCommands,
   aiCommand,
   ...learningCommands,
+  ...revisionCommands,
+  dailyCommand,
   { name: "edge-ping", description: "Verify the TARS serverless endpoint" },
   { name: "edge-status", description: "Check experimental storage and scheduler status" },
   { name: "edge-ask", description: "Ask the software mentor (shared configurable daily AI quota)", options: [

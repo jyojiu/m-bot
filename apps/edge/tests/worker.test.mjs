@@ -332,3 +332,48 @@ test("practice generates, hints without AI, records only review metadata and ada
   const denied=await invoke(worker,env,await signed({...interaction("edge-progress",[],226),member:{user:{id:channel}}}));
   assert.match(denied.body.data.content,/restricted/);
 });
+
+test("flashcards generate atomically; reveal, review and analytics persist without extra AI calls",async t=>{
+  const {db,binding}=createTestDb();t.after(()=>db.close());
+  const env=envFor(binding),calls=[];
+  let time=now,aiCalls=0,invalid=false;
+  const network=async(url,init)=>{
+    if(url.includes("api.groq.com")){
+      aiCalls++;
+      return Response.json({choices:[{message:{content:invalid?"bad JSON":JSON.stringify({cards:[
+        {question:"What is a stack?",answer:"LIFO"},
+        {question:"What is a queue?",answer:"FIFO"}
+      ]})}}]});
+    }
+    calls.push(JSON.parse(init.body));return Response.json({});
+  };
+  const worker=createWorker(network,()=>time);
+  const cmd=async(name,options,n)=>{
+    await invoke(worker,env,await signed(interaction(name,Object.entries(options).map(([name,value])=>({name,value})),n),time));
+    return calls.at(-1).content;
+  };
+  assert.match(await cmd("edge-flashcards",{action:"generate",topic:"DSA",count:2},240),/Saved 2/);
+  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM edge_revision_cards").get().n,2);
+  const card=db.prepare("SELECT id FROM edge_revision_cards ORDER BY id LIMIT 1").get().id;
+  assert.match(await cmd("edge-revision",{action:"due"},241),/What is a stack/);
+  assert.doesNotMatch(calls.at(-1).content,/LIFO/);
+  assert.match(await cmd("edge-revision",{action:"reveal",card},242),/LIFO/);
+  assert.match(await cmd("edge-revision",{action:"rate",card,version:0,rating:"good"},243),/Review recorded/);
+  assert.match(await cmd("edge-revision",{action:"rate",card,version:0,rating:"good"},243),/not due/);
+  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM edge_revision_reviews").get().n,1);
+  assert.equal(db.prepare("SELECT due_at FROM edge_revision_cards WHERE id=?").get(card).due_at,now+86400000);
+  assert.match(await cmd("edge-revision",{action:"stats"},244),/due now: 1; due in next 24h: 1/);
+  assert.match(await cmd("edge-flashcards",{action:"create",topic:"Java",question:"What is JVM?",answer:"Java Virtual Machine"},245),/Saved 1/);
+  await cmd("edge-flashcards",{action:"create",topic:"Java",question:"What is JVM?",answer:"Java Virtual Machine"},245);
+  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM edge_revision_cards").get().n,3);
+  invalid=true;
+  assert.match(await cmd("edge-flashcards",{action:"generate",topic:"DSA",count:2},246),/invalid flashcards/);
+  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM edge_revision_cards").get().n,3);
+  time+=86400000;
+  assert.match(await cmd("edge-revision",{action:"rate",card,version:1,rating:"again"},247),/Review recorded/);
+  assert.equal(db.prepare("SELECT due_at FROM edge_revision_cards WHERE id=?").get(card).due_at,time+600000);
+  assert.equal(aiCalls,2);
+  await cmd("edge-flashcards",{action:"remove",card},248);
+  assert.equal(db.prepare("SELECT active FROM edge_revision_cards WHERE id=?").get(card).active,0);
+  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM edge_revision_reviews").get().n,2);
+});
