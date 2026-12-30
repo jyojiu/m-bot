@@ -61,12 +61,15 @@ export async function providerAnswer(config, key, messages, request = fetch, lim
   let response;
   try {
     response = await request(endpoints[config.provider], {
-      method:"POST", headers, body:JSON.stringify(body), redirect:"error", signal:AbortSignal.timeout(15000)
+      // Older Workers compatibility dates do not support redirect:"error".
+      // Manual mode prevents forwarding credentials and lets us reject 3xx.
+      method:"POST", headers, body:JSON.stringify(body), redirect:"manual", signal:AbortSignal.timeout(15000)
     });
   } catch (error) {
     throw new ProviderFailure(error?.name === "TimeoutError" || error?.name === "AbortError"
       ? "The provider request timed out." : "Could not reach the provider (network or redirect failure).");
   }
+  if (response.status >= 300 && response.status < 400) throw new ProviderFailure("The provider returned an unexpected redirect; blocked to protect your API key.");
   if (!response.ok) throw providerFailure(response.status);
   let data;
   try { data = await response.json(); } catch { throw new ProviderFailure("The provider returned invalid JSON."); }

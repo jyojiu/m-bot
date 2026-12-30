@@ -17,7 +17,7 @@ test("provider adapters use fixed endpoints and correct authentication and outpu
   for(const [provider,host] of Object.entries({groq:"api.groq.com",openai:"api.openai.com",anthropic:"api.anthropic.com",gemini:"generativelanguage.googleapis.com"})){
     const answer=await providerAnswer({provider,model:"model"},"test-key",[{role:"user",content:"Question"}],async(url,init)=>{
       assert.equal(new URL(url).hostname,host);
-      assert.equal(init.redirect,"error");
+      assert.equal(init.redirect,"manual");
       const body=JSON.parse(init.body);
       if(provider==="anthropic"){
         assert.equal(init.headers["x-api-key"],"test-key");assert.equal(body.max_tokens,512);
@@ -43,4 +43,16 @@ test("provider failures expose safe status and reason, never response bodies or 
   }
   await assert.rejects(()=>providerAnswer(config,"fake-key",[],async()=>{throw new Error("secret detail")}),/Could not reach/);
   await assert.rejects(()=>providerAnswer(config,"fake-key",[],async()=>Response.json({choices:[{finish_reason:"length",message:{content:""}}]})),/exhausted the output token limit/);
+});
+
+test("older Worker-compatible manual mode blocks credential-bearing redirects",async()=>{
+  let calls=0;
+  await assert.rejects(()=>providerAnswer({provider:"groq",model:"openai/gpt-oss-120b"},"test-key",[],async(url,init)=>{
+    calls++;
+    assert.equal(url,"https://api.groq.com/openai/v1/chat/completions");
+    // Simulates the old compatibility behavior: redirect:error is unavailable.
+    if(init.redirect!=="manual") throw new TypeError("Unsupported redirect mode");
+    return new Response(null,{status:302,headers:{Location:"https://untrusted.example/collect"}});
+  }),/unexpected redirect; blocked/);
+  assert.equal(calls,1);
 });
