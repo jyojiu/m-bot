@@ -1,3 +1,4 @@
+import {leetcodeApiBase,syncLeetCode} from "./leetcode.mjs";
 import { dispatchCommunity, finalizeDue } from "./community.mjs";
 import { dispatchPlatform, logSolve, syncCodeforces } from "./platforms.mjs";
 import { progressionView } from "./progression.mjs";
@@ -139,8 +140,13 @@ export function createWorker(request = fetch, clock = Date.now) {
       await dailyTick(env.DB, env.TEST_USER_ID, (user,content)=>sendReminder(user,env.DISCORD_BOT_TOKEN,request,content),time);
       // At most one real public API sync per tick. The durable per-account
       // cooldown rotates through explicitly invited testers over successive ticks.
+      let cfCalled=false;
       for(const tester of new Set([env.TEST_USER_ID,...extraTesters(env)])){
         const result=await syncCodeforces(env.DB,tester,request,time,{automatic:true});
+        if(result.status==="ok"||result.status==="failed"){cfCalled=true;break;}
+      }
+      if(!cfCalled&&leetcodeApiBase(env))for(const tester of new Set([env.TEST_USER_ID,...extraTesters(env)])){
+        const result=await syncLeetCode(env.DB,tester,env,request,time,{automatic:true});
         if(result.status==="ok"||result.status==="failed")break;
       }
       if(snowflake(env.TEST_GUILD_ID))await finalizeDue(env.DB,env.TEST_GUILD_ID,time);

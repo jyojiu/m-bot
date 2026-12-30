@@ -248,10 +248,11 @@ Three new commands (and Home buttons) are available:
   The existing cron checks the verified staging account for automatic recent sync once
   per 24 hours (including unsuccessful attempts). It never syncs an unverified or
   disconnected account. Imported solves immediately count in any matching sheets.
-- LeetCode username linking saves a profile reference only, not ownership verification.
-  LeetCode, CSES and AtCoder use self-reported solves; no unofficial endpoints or scraping.
+- By default, LeetCode username linking saves a profile reference only. With an
+  authorized service configured, the optional LeetCode adapter described below
+  adds personal sync. CSES and AtCoder remain self-reported.
 
-Personal XP: 5 per distinct manual solve, including existing Phase 5 solves.
+Personal XP: 5 per distinct personal-only solve, including synced LeetCode and existing Phase 5 solves.
 A verified Codeforces solve replaces that 5 XP with 10 XP (rating below 1300 or no
 rating), 25 XP (1300–1899), or 50 XP (1900+). Verified XP is also reported separately;
 self-reports will not count toward future verified competitive rankings. One canonical
@@ -389,3 +390,37 @@ verifying Codeforces, solve and sync, then open Standings, leaderboards and
 History. Test with at least two explicitly invited verified accounts for trophies.
 The local tests exercise simulated multi-user/guild scenarios and real SQLite;
 the live Discord and Cloudflare integration still needs a staging smoke test.
+
+### Optional LeetCode sync adapter
+
+Phase 7+ adds an adapter compatible with the response format of
+[alfa-leetcode-api](https://github.com/alfaarghya/alfa-leetcode-api), not a
+dependency on its hosted demo. Its MIT license covers the wrapper code, not
+access to LeetCode data. LeetCode's [Terms of Service](https://leetcode.com/terms/)
+restrict scraping and unattended access. No direct GraphQL requests or public
+demo endpoint are configured by TARS.
+
+- Apply `0009_leetcode_sync.sql` before deploying. With no
+  `LEETCODE_APPROVED_API_BASE_URL`, LeetCode continues to support manual logging only.
+- Only configure that Worker environment variable when the operator has an
+  authorized HTTPS service and permission for the intended automated access.
+  The service must expose GET `/:username` returning `{username,about}` and
+  GET `/:username/acSubmission?limit=20` returning
+  `{count,submission:[{titleSlug,timestamp,statusDisplay}]}`.
+  The timestamp is Unix seconds and status must be Accepted. Do not supply user
+  credentials or browser session cookies. The Worker rejects redirects, oversized
+  responses and provider errors.
+- In Discord, open Accounts > LeetCode > Connect / renew, enter the username,
+  temporarily put the displayed proof in public About Me, then Verify; restore
+  the original field afterward. The proof expires in 30 minutes; renew ownership
+  every 30 days. Cached profiles may need five minutes to update.
+- Sync recent fetches up to 20 accepted submissions; it is not a full historical
+  import. The Worker uses canonical problem keys to update every followed sheet,
+  preserving prior solve dates and granting the same 5 personal XP as manual logs
+  for new problems. It never awards verified XP or competition points from this
+  provider; Codeforces remains the verified competition source.
+- Manual sync has a five-minute account cooldown; scheduled sync attempts once
+  per day for explicitly permitted testers. A durable 35-second provider gate
+  limits aggregate requests. Disconnect stops future sync without deleting history.
+- Tests use mocked provider responses; the deployment does not assume permission
+  to access the public wrapper or that a live provider is reachable.

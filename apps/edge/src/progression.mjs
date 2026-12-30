@@ -55,7 +55,7 @@ export async function progressionView(i,env,user,now){
   }
   const activity=stats.activity.map(d=>`${new Date(d.day*DAY).toISOString().slice(5)}  ${d.n?"🟩":"⬛"}  ${d.n}`).join("\n");
   return v2(container(gold,textDisplay(`# ⚡ Level ${stats.level} · ${stats.rank}\n**${stats.xp} XP** total · **${stats.verified_xp} XP** platform verified\n${meter(stats.within,100)}  ${stats.within}/100 XP to next level`),
-    separator(),textDisplay(`**${stats.total}** unique solves　·　**${stats.verified}** verified　·　**${stats.total-stats.verified}** self-reported\n-# Personal XP includes manual logs; verified XP is a separate score.`)),
+    separator(),textDisplay(`**${stats.total}** unique solves　·　**${stats.verified}** verified　·　**${stats.total-stats.verified}** personal-only\n-# Personal XP includes manual logs; verified XP is a separate score.`)),
     container(green,textDisplay(`### 🔥 Consistency\n**${stats.current} day** current streak · **${stats.best} day** best streak\n${stats.today} logged today · ${stats.week} this week`),
     separator(),textDisplay(`**Last 7 days (UTC)**\n${activity}`)),
     container(blue,textDisplay("### Platform breakdown\n"+(stats.platforms.length?stats.platforms.map(p=>`**${p.platform}** · ${p.total} logged, ${p.verified} verified`).join("\n"):"No problems logged yet.")),

@@ -11,6 +11,7 @@ export function createTestDb() {
   db.exec(readFileSync(new URL("../migrations/0006_sheets.sql", import.meta.url), "utf8"));
   db.exec(readFileSync(new URL("../migrations/0007_progression.sql", import.meta.url), "utf8"));
   db.exec(readFileSync(new URL("../migrations/0008_community.sql", import.meta.url), "utf8"));
+  db.exec(readFileSync(new URL("../migrations/0009_leetcode_sync.sql", import.meta.url), "utf8"));
   const binding = {
     async batch(statements) {
       db.exec("BEGIN");

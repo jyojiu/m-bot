@@ -130,8 +130,8 @@ async function view(db,user,sh,requestedPage,topic){
 }
 async function problemCard(db,user,sh,p){
  if(!p)return notice("No problem found","All tracked problems may already be logged, or this sheet is empty.");
- const logged=await db.prepare("SELECT verified,verified_xp FROM edge_problem_solves WHERE user_id=? AND problem_key=?").bind(user,p.problem_key).first();
- return v2(container(logged?green:color,textDisplay(`## ${clean(p.title)}\n-# ${clean(sh.title)} · Problem ${p.position}\n${clean(p.topic)} · ${p.difficulty}\n\n${logged?"✅ Logged as solved"+(logged.verified?` (verified · ${logged.verified_xp} XP)`:" (self-reported · 5 personal XP)"):"○ Not logged yet. Solve on the original platform, then mark it complete."}`),
+ const logged=await db.prepare("SELECT verified,verified_xp,synced_from FROM edge_problem_solves WHERE user_id=? AND problem_key=?").bind(user,p.problem_key).first();
+ return v2(container(logged?green:color,textDisplay(`## ${clean(p.title)}\n-# ${clean(sh.title)} · Problem ${p.position}\n${clean(p.topic)} · ${p.difficulty}\n\n${logged?"✅ Logged as solved"+(logged.verified?` (verified · ${logged.verified_xp} XP)`:logged.synced_from==="leetcode"?" (LeetCode synced · 5 personal XP)":" (self-reported · 5 personal XP)"):"○ Not logged yet. Solve on the original platform, then mark it complete."}`),
  separator(),row(linkButton("Open problem",p.url),button("Mark solved","sheetsolve:"+sh.id+":"+p.position,3,!!logged),button("Next unsolved","sheetnext:"+sh.id,1))),
  container(muted,row(button("Back to sheet","sheetview:"+sh.id),button("My sheets","mysheets"),button("Home","home"))));
 }

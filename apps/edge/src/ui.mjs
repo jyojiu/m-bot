@@ -29,7 +29,7 @@ function form(id,arg){
   switch(id){
     case "commenroll":return modal("commenroll","Join TARS community",modalField("alias","Community display name",24),modalField("global","Global leaderboard? YES or NO",3,{value:"NO"}));
     case "linkcf":return modal("linkcf","Connect Codeforces",modalField("handle","Codeforces username",40));
-    case "linklc":return modal("linklc","Save LeetCode username",modalField("handle","LeetCode username",40));
+    case "linklc":return modal("linklc","Connect LeetCode",modalField("handle","LeetCode username",40));
     case "logsolve":return modal("logsolve","Log a solved problem",modalField("url","Direct HTTPS problem URL",500));
     case "sheeturl":return (!arg||isId(arg))?modal("sheeturl"+(arg?":"+arg:""),"Import authorized file URL",...(arg?[]:[modalField("title","Sheet title",100)]),modalField("source","Public GitHub file URL",500),modalField("permission","Type YES if authorized to import",3,{placeholder:"YES"})):null;
     case "sheetcustom":return modal("sheetcustom","Create a coding sheet",modalField("title","Sheet title",100));
@@ -59,6 +59,7 @@ const fixedRoutes={
   community:command("edge-community",{action:"dashboard"}),commboard:command("edge-community",{action:"leaderboard",scope:"server"}),commglobal:command("edge-community",{action:"leaderboard",scope:"global"}),commhistory:command("edge-community",{action:"history"}),commleave:command("edge-community",{action:"leave"}),
   rank:command("edge-rank"),badges:command("edge-rank",{view:"badges"}),platforms:command("edge-platform",{action:"list"}),
   cfverify:command("edge-platform",{action:"verify",platform:"codeforces"}),cfsync:command("edge-platform",{action:"sync",platform:"codeforces"}),
+  lcverify:command("edge-platform",{action:"verify",platform:"leetcode"}),lcsync:command("edge-platform",{action:"sync",platform:"leetcode"}),
   cfunlink:command("edge-platform",{action:"unlink",platform:"codeforces"}),lcunlink:command("edge-platform",{action:"unlink",platform:"leetcode"}),
   sheets:command("edge-sheet",{action:"explore"}),mysheets:command("edge-sheet",{action:"list"}),
   home:command("edge-home"),profile:command("edge-profile"),skills:command("edge-skill",{action:"list"}),
