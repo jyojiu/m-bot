@@ -1,10 +1,28 @@
-export async function reserveAiRequest(db, id, user, now) {
-  // A single atomic write deduplicates retries and enforces the daily quota.
-  const day = new Date(now).toISOString().slice(0, 10);
-  const result = await db.prepare(`INSERT OR IGNORE INTO edge_ai_requests (id, user_id, day)
-    SELECT ?, ?, ? WHERE (SELECT COUNT(*) FROM edge_ai_requests WHERE user_id = ? AND day = ?) < 5`)
-    .bind(id, user, day, user, day).run();
-  return result.meta.changes === 1;
+// The application-level budget is separate from provider quotas. Keep a safe
+// default and a bounded administrator-configurable limit for staging.
+export function aiDailyLimit(env) {
+  const raw=env.AI_DAILY_LIMIT;
+  if(typeof raw!=="string" || !/^\d{1,2}$/.test(raw)) return 5;
+  const limit=Number(raw);
+  return limit>=1 && limit<=50 ? limit : 5;
+}
+const dayFor=now=>new Date(now).toISOString().slice(0,10);
+export async function aiUsage(db,user,now,limit) {
+  const row=await db.prepare("SELECT COUNT(*) AS used FROM edge_ai_requests WHERE user_id=? AND day=?").bind(user,dayFor(now)).first();
+  const reset=Date.parse(dayFor(now)+"T00:00:00Z")+86_400_000;
+  return {used:row.used,limit,remaining:Math.max(0,limit-row.used),reset};
+}
+export async function reserveAiRequest(db,id,user,now,limit=5) {
+  // One atomic statement both deduplicates and checks the configured limit.
+  const day=dayFor(now);
+  const result=await db.prepare(`INSERT OR IGNORE INTO edge_ai_requests(id,user_id,day)
+    SELECT ?,?,? WHERE (SELECT COUNT(*) FROM edge_ai_requests WHERE user_id=? AND day=?) < ?`)
+    .bind(id,user,day,user,day,limit).run();
+  if(result.meta.changes===1)return {ok:true};
+  const duplicate=await db.prepare("SELECT id FROM edge_ai_requests WHERE id=? AND user_id=?").bind(id,user).first();
+  if(duplicate)return {ok:false,error:"This interaction was already processed. Run the command again if needed."};
+  const usage=await aiUsage(db,user,now,limit);
+  return {ok:false,error:`Daily AI limit reached (${usage.used}/${usage.limit}). Resets <t:${Math.floor(usage.reset/1000)}:R>. Check /edge-status.`};
 }
 
 export async function setReminder(db, id, user, minutes, now) {

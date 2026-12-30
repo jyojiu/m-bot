@@ -2,7 +2,7 @@ import { dispatchLearning, learningCommands } from "./learning.mjs";
 import { aiStatus, askConfigured, manageAi, setupModal, saveAiModal } from "./ai.mjs";
 import { dispatchProfile, profileCommands } from "./profile.mjs";
 import { verifyDiscordRequest, snowflake, json, reply, defer, editOriginal, sendReminder } from "./discord.mjs";
-import { setReminder, getReminder, cancelReminder, schedulerTick } from "./store.mjs";
+import { aiDailyLimit, aiUsage, setReminder, getReminder, cancelReminder, schedulerTick } from "./store.mjs";
 
 const option = (interaction, name) => interaction.data?.options?.find(o => o.name === name)?.value;
 const discordTime = ms => `<t:${Math.floor(ms / 1000)}:R>`;
@@ -39,7 +39,8 @@ async function dispatch(interaction, env, user, request, now) {
     case "edge-ai": return manageAi(interaction, env, user, request, now);
     case "edge-status": {
       const row = await env.DB.prepare("SELECT last_tick FROM edge_scheduler WHERE id = 1").first();
-      return `D1: reachable. Last scheduled tick: ${row ? discordTime(row.last_tick) : "not observed yet"}. AI: ${await aiStatus(env,user)}. This staging Worker does not access production TARS data.`;
+      const usage=await aiUsage(env.DB,user,now,aiDailyLimit(env));
+      return `D1: reachable. Last scheduled tick: ${row ? discordTime(row.last_tick) : "not observed yet"}. AI: ${await aiStatus(env,user)}. Daily AI usage: ${usage.used}/${usage.limit}; ${usage.remaining} remaining; resets ${discordTime(usage.reset)}. This staging Worker does not access production TARS data.`;
     }
     case "edge-ask": return askConfigured(interaction, env, user, request, now);
     case "edge-reminder": {

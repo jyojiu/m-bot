@@ -1,5 +1,5 @@
 // Fixed HTTPS endpoints only: API keys must never be forwarded to arbitrary URLs.
-import { reserveAiRequest } from "./store.mjs";
+import { reserveAiRequest, aiDailyLimit } from "./store.mjs";
 const endpoints = Object.freeze({
   groq: "https://api.groq.com/openai/v1/chat/completions",
   openai: "https://api.openai.com/v1/chat/completions",
@@ -153,7 +153,8 @@ export async function manageAi(i,env,user,request,now) {
       let key;
       try { key=await openKey(env,row); }
       catch { return "Connection test failed: cannot decrypt saved API key. Check that AI_ENCRYPTION_KEY is unchanged; if it was replaced, remove and recreate the configuration. No provider request was sent."; }
-      if(!await reserveAiRequest(db,i.id,user,now)) return "Daily test limit reached, or interaction already processed.";
+      const reservation=await reserveAiRequest(db,i.id,user,now,aiDailyLimit(env));
+      if(!reservation.ok) return reservation.error;
       try {
         await providerAnswer(row,key,[{role:"user",content:"What is 2 + 2 in JavaScript? Reply with just the number."}],request,512);
       } catch (error) { return "Connection test failed ("+row.provider+"): "+safeProviderFailure(error); }
@@ -202,7 +203,8 @@ export async function askConfigured(i,env,user,request,now) {
     key=env.GROQ_API_KEY;
     if(!key||!config.model) return "The optional Groq test key/model is not configured.";
   }
-  if(!await reserveAiRequest(env.DB,i.id,user,now)) return "Daily test limit reached, or this interaction was already processed.";
+  const reservation=await reserveAiRequest(env.DB,i.id,user,now,aiDailyLimit(env));
+  if(!reservation.ok) return reservation.error;
   const history=p.history_enabled?JSON.parse(p.history_json).slice(-6):[];
   const messages=[...history,{role:"user",content:question.trim()}];
   let answer;
@@ -230,7 +232,8 @@ export async function learningAi(env,user,id,now,prompt,request) {
     config={provider:"groq",model:env.GROQ_MODEL};key=env.GROQ_API_KEY;
     if(!key||!config.model) return {error:"Configure an AI provider first."};
   }
-  if(!await reserveAiRequest(env.DB,id,user,now)) return {error:"Daily AI limit reached, or interaction already processed."};
+  const reservation=await reserveAiRequest(env.DB,id,user,now,aiDailyLimit(env));
+  if(!reservation.ok) return {error:reservation.error};
   try {return {text:await providerAnswer(config,key,[{role:"user",content:prompt}],request,1600,6000)};}
   catch(error){return {error:"Learning AI request failed: "+safeProviderFailure(error)};}
 }

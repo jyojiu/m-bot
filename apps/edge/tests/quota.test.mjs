@@ -1,0 +1,20 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {aiDailyLimit,aiUsage,reserveAiRequest} from "../src/store.mjs";
+import {createTestDb} from "./sqlite-d1.mjs";
+test("daily quota configurable with safe defaults, duplicate protection and next UTC day reset",async t=>{
+  const {db,binding}=createTestDb();t.after(()=>db.close());
+  assert.equal(aiDailyLimit({}),5);
+  assert.equal(aiDailyLimit({AI_DAILY_LIMIT:"20"}),20);
+  for(const input of ["0","51","-1","NaN","1000","2.5",""])assert.equal(aiDailyLimit({AI_DAILY_LIMIT:input}),5);
+  const now=Date.UTC(2026,11,30,18,0);
+  for(let i=0;i<5;i++)assert.equal((await reserveAiRequest(binding,"id"+i,"u",now,5)).ok,true);
+  assert.match((await reserveAiRequest(binding,"id0","u",now,5)).error,/already processed/);
+  assert.match((await reserveAiRequest(binding,"id5","u",now,5)).error,/limit reached \(5\/5\)/);
+  assert.equal((await reserveAiRequest(binding,"id5","u",now,20)).ok,true);
+  assert.deepEqual(await aiUsage(binding,"u",now,20),{used:6,limit:20,remaining:14,reset:Date.UTC(2026,11,31)});
+  assert.equal((await reserveAiRequest(binding,"other","v",now,5)).ok,true);
+  const next=Date.UTC(2026,11,31);
+  assert.equal((await reserveAiRequest(binding,"id6","u",next,5)).ok,true);
+  assert.equal((await aiUsage(binding,"u",next,5)).remaining,4);
+});

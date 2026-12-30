@@ -8,7 +8,7 @@ export const commands = [
   ...learningCommands,
   { name: "edge-ping", description: "Verify the TARS serverless endpoint" },
   { name: "edge-status", description: "Check experimental storage and scheduler status" },
-  { name: "edge-ask", description: "Ask the experimental software mentor (five requests per day)", options: [
+  { name: "edge-ask", description: "Ask the software mentor (shared configurable daily AI quota)", options: [
     { name: "question", description: "A coding or software engineering question", type: 3, required: true, min_length: 1, max_length: 500 }
   ] },
   { name: "edge-reminder", description: "Test a one-time scheduled Discord reminder", options: [
