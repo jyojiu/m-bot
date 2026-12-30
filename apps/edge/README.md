@@ -332,3 +332,60 @@ The existing `2025-12-01` compatibility date does not enable fetch's
 following the Location header. This preserves the fixed-host policy without
 changing the Worker compatibility date or requiring a new flag. No migration
 or slash-command registration is needed for this fix; redeploy the Worker.
+
+## Phase 7 — Community arena and daily/weekly competitions
+
+New migration `0008_community.sql` preserves existing profiles and solves. It
+adds opt-in community membership, challenge participation and immutable result
+snapshots plus the first-verification timestamp for future Codeforces solves.
+
+- `/edge-community action:dashboard` (or Home > Community): join with a
+  chosen alias. Server visibility is opt-in, and global visibility is separately
+  optional. No AI settings, private messages, keys or profile details are shared.
+- Daily sprint: 1 verified solve goal, midnight-to-midnight UTC. Weekly marathon:
+  5 verified solve goal, Monday-to-Monday UTC. Join a challenge before solving.
+  Challenges are created lazily and use the configured server's identity.
+- Entrants need a currently verified Codeforces account. Scores count each
+  canonical accepted problem once, using its official submission timestamp
+  after joining and before the end; only first-time verified imports before the
+  24-hour sync grace deadline qualify. Previously verified solves and manual
+  solves do not count for competitions. Current standings are provisional.
+- Ranking: verified XP descending, then distinct solves descending; equal scores
+  and solve counts share a place. First place earns a separate competition trophy
+  only if at least two participants score positive points; solo completion does
+  not mint a trophy. Trophies do not inflate personal or verified XP. Daily and
+  weekly competitions can overlap. Cron settles at most four due contests per
+  tick atomically and history displays the saved results.
+- `action:leaderboard scope:server` and `scope:global` rank lifetime verified XP,
+  showing up to 20 consenting members. Global currently spans only this staging
+  database, which is restricted to one configured guild. No public announcements
+  are posted automatically; all Discord views remain private.
+- `action:history` opens recent settled challenges and personal results; final
+  standings use anonymized aliases ("Former member") when a participant opts out.
+  Leaving hides the profile and withdraws unfinalized entries; a withdrawn entry
+  cannot be rejoined within the same period. Final results and trophies persist.
+
+### Invite additional staging testers (optional)
+
+The original `TEST_USER_ID`, `TEST_GUILD_ID` and application ID restrictions
+remain mandatory. To let friends test, set a new Worker environment variable
+`TEST_ADDITIONAL_USER_IDS` to a comma-separated list of up to ten Discord user
+IDs. The bot is **not** opened to every server member. Invited accounts can use
+the bot's private commands, including per-user AI quotas, and can opt in to
+the arena. Cron rotates Codeforces sync through the primary and explicitly
+invited testers, at most one API call per tick, once per 24 hours per account.
+Reminder commands for additional testers report that delivery is limited to the original tester. If additional testers need
+full daily/one-off reminder delivery, that is a later multi-user production task.
+
+Deploy:
+```powershell
+git pull --ff-only origin feature/cloudflare-migration
+npx wrangler@4 d1 migrations apply DB --remote
+npx wrangler@4 deploy
+node register-commands.mjs
+```
+Use Home > Community, choose a unique alias, join a daily/weekly challenge after
+verifying Codeforces, solve and sync, then open Standings, leaderboards and
+History. Test with at least two explicitly invited verified accounts for trophies.
+The local tests exercise simulated multi-user/guild scenarios and real SQLite;
+the live Discord and Cloudflare integration still needs a staging smoke test.

@@ -1,3 +1,4 @@
+import { dispatchCommunity, finalizeDue } from "./community.mjs";
 import { dispatchPlatform, logSolve, syncCodeforces } from "./platforms.mjs";
 import { progressionView } from "./progression.mjs";
 import { dispatchSheet } from "./sheets.mjs";
@@ -17,6 +18,10 @@ const profileNames = new Set(profileCommands.map(command => command.name));
 const learningNames=new Set(learningCommands.map(c=>c.name));
 const revisionNames=new Set(revisionCommands.map(c=>c.name));
 const MAX_BODY = 32 * 1024;
+// Explicitly invited staging testers only; the primary tester remains required.
+// The allowlist is capped and never inferred from guild membership or input.
+const extraTesters=env=>typeof env.TEST_ADDITIONAL_USER_IDS==="string"
+  ? env.TEST_ADDITIONAL_USER_IDS.split(",").map(x=>x.trim()).filter(snowflake).slice(0,10) : [];
 
 // Cap the signed request body before buffering it.
 async function readBody(request) {
@@ -45,7 +50,7 @@ async function dispatch(interaction, env, user, request, now) {
   if (learningNames.has(interaction.data.name)) return dispatchLearning(interaction,env,user,request,now);
   if(revisionNames.has(interaction.data.name)) return dispatchRevision(interaction,env,user,request,now);
   switch (interaction.data.name) {
-    case "edge-daily": return manageDaily(interaction,env,user);
+    case "edge-daily": return user===env.TEST_USER_ID?manageDaily(interaction,env,user):"Daily reminder delivery is limited to the primary staging tester.";
     case "edge-ai": return manageAi(interaction, env, user, request, now);
     case "edge-status": {
       const row = await env.DB.prepare("SELECT last_tick FROM edge_scheduler WHERE id = 1").first();
@@ -54,6 +59,7 @@ async function dispatch(interaction, env, user, request, now) {
     }
     case "edge-ask": return askConfigured(interaction, env, user, request, now);
     case "edge-reminder": {
+      if(user!==env.TEST_USER_ID)return "Test reminder delivery is limited to the primary staging tester.";
       const action = option(interaction, "action");
       if (action === "status") {
         const row = await getReminder(env.DB, user);
@@ -89,7 +95,7 @@ export function createWorker(request = fetch, clock = Date.now) {
       if (![2,3,5].includes(interaction?.type) || !snowflake(interaction.id) || !snowflake(interaction.application_id)) return json({ error: "Unsupported interaction" }, 400);
       const user = interaction.member?.user?.id;
       if (!snowflake(env.TEST_USER_ID) || !snowflake(env.TEST_GUILD_ID) || !snowflake(env.DISCORD_APPLICATION_ID) ||
-          user !== env.TEST_USER_ID || interaction.guild_id !== env.TEST_GUILD_ID || interaction.application_id !== env.DISCORD_APPLICATION_ID) {
+          (user !== env.TEST_USER_ID && !extraTesters(env).includes(user)) || interaction.guild_id !== env.TEST_GUILD_ID || interaction.application_id !== env.DISCORD_APPLICATION_ID) {
         return reply("This staging Worker is restricted to its configured test account and server.");
       }
       let effective=interaction;
@@ -106,13 +112,13 @@ export function createWorker(request = fetch, clock = Date.now) {
       }
       if (effective.type === 2 && effective.data?.name === "edge-ai" && option(effective,"action")==="setup") return json(setupModal());
       if (effective.type === 2 && effective.data?.name === "edge-ping") return json({type:4,data:{...renderUi(effective,"Pong! TARS Edge responded over HTTPS, without a persistent Discord Gateway."),flags:64}});
-      if (effective.type === 5 ? effective.data?.custom_id !== "edge-ai-setup-v1" : !profileNames.has(effective.data?.name) && !learningNames.has(effective.data?.name) && !revisionNames.has(effective.data?.name) && !["edge-home","edge-sheet","edge-platform","edge-solve","edge-rank","edge-daily","edge-status","edge-ask","edge-reminder","edge-ai"].includes(effective.data?.name)) return reply("Unknown experimental command.");
+      if (effective.type === 5 ? effective.data?.custom_id !== "edge-ai-setup-v1" : !profileNames.has(effective.data?.name) && !learningNames.has(effective.data?.name) && !revisionNames.has(effective.data?.name) && !["edge-home","edge-community","edge-sheet","edge-platform","edge-solve","edge-rank","edge-daily","edge-status","edge-ask","edge-reminder","edge-ai"].includes(effective.data?.name)) return reply("Unknown experimental command.");
       if (typeof interaction.token !== "string" || !interaction.token || !env.DB) return reply("Experiment configuration is incomplete.");
       ctx.waitUntil((async () => {
         let content;
         const uiInteraction=effective.type===5?{...effective,data:{name:"edge-ai"}}:effective;
         try {
-          content=effective.data?.name==="edge-home"?await homeView(env,user,now):effective.data?.name==="edge-sheet"?await dispatchSheet(effective,env,user,now,request):effective.data?.name==="edge-platform"?await dispatchPlatform(effective,env,user,request,now):effective.data?.name==="edge-solve"?await logSolve(effective,env,user,now):effective.data?.name==="edge-rank"?await progressionView(effective,env,user,now):renderUi(uiInteraction,await dispatch(effective,env,user,request,now));
+          content=effective.data?.name==="edge-home"?await homeView(env,user,now):effective.data?.name==="edge-community"?await dispatchCommunity(effective,env,user,now):effective.data?.name==="edge-sheet"?await dispatchSheet(effective,env,user,now,request):effective.data?.name==="edge-platform"?await dispatchPlatform(effective,env,user,request,now):effective.data?.name==="edge-solve"?await logSolve(effective,env,user,now):effective.data?.name==="edge-rank"?await progressionView(effective,env,user,now):renderUi(uiInteraction,await dispatch(effective,env,user,request,now));
         } catch (error) {
           const schema=/no such (table|column)/i.test(String(error?.message));
           console.warn("[TARS Edge] Request failed:",effective.data?.name??"modal",schema?"missing schema":"request error");
@@ -131,8 +137,13 @@ export function createWorker(request = fetch, clock = Date.now) {
       const time=clock();
       await schedulerTick(env.DB, env.TEST_USER_ID, user => sendReminder(user, env.DISCORD_BOT_TOKEN, request), time);
       await dailyTick(env.DB, env.TEST_USER_ID, (user,content)=>sendReminder(user,env.DISCORD_BOT_TOKEN,request,content),time);
-      // A durable attempt timestamp limits automatic sync to once per 24 hours.
-      await syncCodeforces(env.DB,env.TEST_USER_ID,request,time,{automatic:true});
+      // At most one real public API sync per tick. The durable per-account
+      // cooldown rotates through explicitly invited testers over successive ticks.
+      for(const tester of new Set([env.TEST_USER_ID,...extraTesters(env)])){
+        const result=await syncCodeforces(env.DB,tester,request,time,{automatic:true});
+        if(result.status==="ok"||result.status==="failed")break;
+      }
+      if(snowflake(env.TEST_GUILD_ID))await finalizeDue(env.DB,env.TEST_GUILD_ID,time);
     }
   };
 }

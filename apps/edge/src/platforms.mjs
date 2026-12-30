@@ -108,11 +108,11 @@ export async function syncCodeforces(db,user,request,now,{page=1,automatic=false
   const records=acceptedRecords(submissions,a.handle_key,now);
   // One set-based atomic upsert. A concurrent disconnect/renewal blocks writes.
   // Existing self-reported rows upgrade exactly once; their original log dates stay.
-  const r=await db.prepare(`INSERT INTO edge_problem_solves(user_id,problem_key,platform,url,solved_at,verified,verified_xp,verified_solved_at)
-    SELECT ?,json_extract(j.value,'$.key'),'codeforces',json_extract(j.value,'$.url'),json_extract(j.value,'$.at'),1,json_extract(j.value,'$.xp'),json_extract(j.value,'$.at')
+  const r=await db.prepare(`INSERT INTO edge_problem_solves(user_id,problem_key,platform,url,solved_at,verified,verified_xp,verified_solved_at,verified_recorded_at)
+    SELECT ?,json_extract(j.value,'$.key'),'codeforces',json_extract(j.value,'$.url'),json_extract(j.value,'$.at'),1,json_extract(j.value,'$.xp'),json_extract(j.value,'$.at'),?
     FROM json_each(?) j WHERE EXISTS(SELECT 1 FROM edge_platform_accounts WHERE user_id=? AND platform='codeforces' AND active=1 AND verified_at=? AND handle_key=? AND last_sync_attempt=?)
-    ON CONFLICT(user_id,problem_key) DO UPDATE SET verified=1,verified_xp=excluded.verified_xp,verified_solved_at=excluded.verified_solved_at
-    WHERE edge_problem_solves.verified=0`).bind(user,JSON.stringify(records),user,a.verified_at,a.handle_key,now).run();
+    ON CONFLICT(user_id,problem_key) DO UPDATE SET verified=1,verified_xp=excluded.verified_xp,verified_solved_at=excluded.verified_solved_at,verified_recorded_at=excluded.verified_recorded_at
+    WHERE edge_problem_solves.verified=0`).bind(user,now,JSON.stringify(records),user,a.verified_at,a.handle_key,now).run();
   const saved=await db.prepare("UPDATE edge_platform_accounts SET last_sync=? WHERE user_id=? AND platform='codeforces' AND active=1 AND verified_at=? AND handle_key=? AND last_sync_attempt=?").bind(now,user,a.verified_at,a.handle_key,now).run();
   if(!saved.meta.changes)return {status:"unverified"};
   return {status:"ok",accepted:records.length,changed:r.meta.changes,scanned:Math.min(submissions.length,100),page};

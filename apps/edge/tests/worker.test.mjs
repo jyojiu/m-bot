@@ -543,3 +543,40 @@ test("signed authorized sheet URL modal builds a sheet without fetching publishe
   assert.ok(flatten(payloads.at(-1).components).some(c=>c.custom_id==="tars:form:sheeturl:"+id));
   for(const body of payloads)assert.ok(flatten(body.components).length<=40);
 });
+
+test("signed community UI permits explicitly invited testers without opening the server",async t=>{
+  const {db,binding}=createTestDb();t.after(()=>db.close());
+  const env={...envFor(binding),TEST_ADDITIONAL_USER_IDS:channel},payloads=[];
+  const worker=createWorker(async(url,init)=>{payloads.push(JSON.parse(init.body));return Response.json({});},()=>now);
+  const call=async p=>invoke(worker,env,await signed(p));
+  const click=(id,n,who=user)=>({...interaction("unused",[],n),member:{user:{id:who}},type:3,data:{component_type:2,custom_id:id}});
+  const submit=(id,values,n,who=user)=>({...interaction("unused",[],n),member:{user:{id:who}},type:5,data:{custom_id:id,components:Object.entries(values).map(([custom_id,value])=>({type:18,component:{type:4,custom_id,value}}))}});
+  const latest=()=>payloads.at(-1);
+  const has=id=>flatten(latest().components).some(c=>c.custom_id===id);
+  await call(interaction("edge-home",[],450));assert.ok(has("tars:community"));
+  await call(click("tars:community",451));assert.match(viewText(latest()),/coding arena/);
+  const form=await call(click("tars:form:commenroll",452));assert.equal(form.body.type,9);
+  await call(submit(form.body.data.custom_id,{alias:"Tester One",global:"NO"},453));
+  assert.match(viewText(latest()),/Community profile ready/);
+  const extra=await call(click("tars:form:commenroll",454,channel));assert.equal(extra.body.type,9);
+  await call(submit(extra.body.data.custom_id,{alias:"Tester Two",global:"YES"},455,channel));
+  await call(click("tars:commboard",456));assert.match(viewText(latest()),/Tester Two/);
+  const denied=await call(click("tars:community",457,"123456789012345699"));
+  assert.match(denied.body.data.content,/restricted/);
+  const cross=await call({...click("tars:community",458,channel),guild_id:"123456789012345699"});
+  assert.match(cross.body.data.content,/restricted/);
+  db.prepare("INSERT INTO edge_platform_accounts(user_id,platform,handle,handle_key,active,verified_at) VALUES(?,'codeforces','demo','demo',1,?)").run(user,now-1000);
+  await call(click("tars:community",459));
+  const join=flatten(latest().components).find(c=>c.custom_id?.startsWith("tars:commjoin:"));
+  assert.ok(join);
+  await call(click(join.custom_id,460));assert.match(viewText(latest()),/Challenge joined/);
+  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM edge_community_entries").get().n,1);
+  await call(click("tars:commleave",461));
+  assert.equal(db.prepare("SELECT active FROM edge_community_members WHERE user_id=?").get(user).active,0);
+  for(const body of payloads){
+    assert.equal(body.flags,32768);
+    assert.ok(flatten(body.components).length<=40);
+    assert.equal(body.allowed_mentions.parse.length,0);
+    for(const c of flatten(body.components))if(c.custom_id)assert.ok(c.custom_id.length<=100);
+  }
+});

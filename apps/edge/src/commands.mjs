@@ -1,3 +1,4 @@
+import { communityCommand } from "./community.mjs";
 import { platformCommand, solveCommand } from "./platforms.mjs";
 import { progressionCommand } from "./progression.mjs";
 import { sheetCommand } from "./sheets.mjs";
@@ -18,6 +19,7 @@ export const commands = [
   platformCommand,
   solveCommand,
   progressionCommand,
+  communityCommand,
   { name: "edge-ping", description: "Verify the TARS serverless endpoint" },
   { name: "edge-status", description: "Check experimental storage and scheduler status" },
   { name: "edge-ask", description: "Ask the software mentor (shared configurable daily AI quota)", options: [

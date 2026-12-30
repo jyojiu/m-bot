@@ -27,6 +27,7 @@ const modalField=(id,label,max_length,{required=true,style=1,value,placeholder}=
 const modal=(id,title,...components)=>({type:9,data:{custom_id:"tars:m:"+id,title,components}});
 function form(id,arg){
   switch(id){
+    case "commenroll":return modal("commenroll","Join TARS community",modalField("alias","Community display name",24),modalField("global","Global leaderboard? YES or NO",3,{value:"NO"}));
     case "linkcf":return modal("linkcf","Connect Codeforces",modalField("handle","Codeforces username",40));
     case "linklc":return modal("linklc","Save LeetCode username",modalField("handle","LeetCode username",40));
     case "logsolve":return modal("logsolve","Log a solved problem",modalField("url","Direct HTTPS problem URL",500));
@@ -55,6 +56,7 @@ function form(id,arg){
   return null;
 }
 const fixedRoutes={
+  community:command("edge-community",{action:"dashboard"}),commboard:command("edge-community",{action:"leaderboard",scope:"server"}),commglobal:command("edge-community",{action:"leaderboard",scope:"global"}),commhistory:command("edge-community",{action:"history"}),commleave:command("edge-community",{action:"leave"}),
   rank:command("edge-rank"),badges:command("edge-rank",{view:"badges"}),platforms:command("edge-platform",{action:"list"}),
   cfverify:command("edge-platform",{action:"verify",platform:"codeforces"}),cfsync:command("edge-platform",{action:"sync",platform:"codeforces"}),
   cfunlink:command("edge-platform",{action:"unlink",platform:"codeforces"}),lcunlink:command("edge-platform",{action:"unlink",platform:"leetcode"}),
@@ -80,6 +82,7 @@ export function routeButton(i){
     const values=i.data.values;
     if(!Array.isArray(values)||values.length!==1||typeof values[0]!=="string")return null;
     const value=values[0];
+    if(raw==="commresults"&&/^\d{17,20}:(daily|weekly):\d{1,13}$/.test(value))return {command:command("edge-community",{action:"results",challenge:value})};
     if(raw==="sheetcatalog"&&/^[a-z0-9-]{1,40}$/.test(value))return sheetRoute("details",{catalog:value});
     if(raw==="sheetopen"&&isId(value))return sheetRoute("view",{id:value});
     const match=raw.match(/^(sheetproblem|sheettopic|sheetpage):([0-9]{17,20})$/);
@@ -90,6 +93,8 @@ export function routeButton(i){
     if(match[1]==="sheetpage"){try{const [page,topic]=JSON.parse(value);if(Number.isInteger(page)&&page>=1&&page<=100&&typeof topic==="string"&&topic.length<=50)return sheetRoute("view",{id,page,topic});}catch{}}
     return null;
   }
+  const community=raw.match(/^(commjoin|commstand|commwithdraw):([0-9]{17,20}:(?:daily|weekly):[0-9]{1,13})$/);
+  if(community)return {command:command("edge-community",{action:{commjoin:"join",commstand:"standings",commwithdraw:"withdraw"}[community[1]],challenge:community[2]})};
   const details=raw.match(/^sheetdetails:([a-z0-9-]{1,40})$/);
   if(details)return sheetRoute("details",{catalog:details[1]});
   const follow=raw.match(/^sheetfollow:([a-z0-9-]{1,40})$/);
@@ -122,6 +127,7 @@ export function routeModal(i){
   const number=n=>f[n]===undefined||f[n]===""?undefined:/^\d+$/.test(f[n])?Number(f[n]):NaN;
   const withNumber=(options,n)=>number(n)===undefined?options:{...options,[n]:number(n)};
   switch(id.slice(7)){
+    case "commenroll":return command("edge-community",{action:"enroll",...present(["alias"]),global:f.global?.toUpperCase()==="YES"});
     case "linkcf":case "linklc":return command("edge-platform",{action:"link",platform:id.endsWith("linkcf")?"codeforces":"leetcode",...present(["handle"])});
     case "logsolve":return command("edge-solve",present(["url"]));
     case "sheetcustom":return command("edge-sheet",{action:"custom",...present(["title"])});
@@ -161,7 +167,7 @@ export async function homeView(env,user,now){
     container(theme.revision,textDisplay(`### Coding library & revision\n**${sheets.sheets}** sheets followed · **${sheets.solved}** unique problems logged · **${cards.n}** cards due`),
       row(button("Explore sheets","sheets",1),button("My sheets","mysheets"),button("Review cards","due",3)),
       row(button("Flashcards","cards"),button("Reminders","daily"))),
-    container(0xEAB308,textDisplay(`### ⚡ Level ${rank.level} · ${rank.rank}\n**${rank.xp} XP** · **${rank.verified}** verified solves · **${rank.current} day** streak\n${meter(rank.within,100)} ${rank.within}/100 XP`),row(button("My rank","rank",1),button("Achievements","badges"),button("Accounts","platforms"))),
+    container(0xEAB308,textDisplay(`### ⚡ Level ${rank.level} · ${rank.rank}\n**${rank.xp} XP** · **${rank.verified}** verified solves · **${rank.current} day** streak\n${meter(rank.within,100)} ${rank.within}/100 XP`),row(button("My rank","rank",1),button("Achievements","badges"),button("Accounts","platforms"),button("Community","community",1))),
     container(theme.muted,textDisplay("-# Workspace settings"),row(button("AI settings","ai"),button("System status","status")))
   );
 }

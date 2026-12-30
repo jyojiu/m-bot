@@ -48,6 +48,7 @@ test("verified rewards upgrade manual solves exactly once and use UTC streaks",a
   let calls=0;
   const request=async(url,init)=>{calls++;assert.equal(new URL(url).pathname,"/api/user.status");assert.equal(new URL(url).searchParams.get("count"),"100");assert.equal(init.redirect,"manual");return Response.json({status:"OK",result:submissions});};
   const first=await syncCodeforces(binding,user,request,now);assert.deepEqual(first,{status:"ok",accepted:3,changed:3,scanned:8,page:1});
+  assert.equal(db.prepare("SELECT verified_recorded_at FROM edge_problem_solves WHERE problem_key=? AND user_id=?").get("codeforces:4:A",user).verified_recorded_at,now);
   s=await progressionStats(binding,user,now);assert.equal(s.xp,95);assert.equal(s.verified_xp,85);assert.equal(s.total,5);assert.equal(s.verified,3);assert.equal(s.current,3);
   assert.equal((await syncCodeforces(binding,user,request,now+1000)).status,"cooldown");
   const second=await syncCodeforces(binding,user,request,now+120000);assert.equal(second.changed,0);
