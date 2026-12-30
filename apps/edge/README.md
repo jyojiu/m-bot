@@ -310,3 +310,17 @@ automatically copied. A public file URL alone does not establish permission.
 
 No database migration is needed for this feature. Deploy the Worker and re-register
 commands. Test imports using an authorized file from a public GitHub repository.
+
+#### Compatibility update
+The public GitHub importer now tries the official repository contents API with
+the raw-media Accept header when the raw download fails. The fallback supports
+normal single-segment refs such as main (or a commit SHA). Both endpoints are
+fixed GitHub HTTPS hosts, unauthenticated and redirect-free. Download errors
+identify upstream HTTP status or a network/timeout failure rather than displaying
+an upstream response body; parse errors identify unsupported formats or malformed
+CSV/JSON. No database migration is needed.
+
+Direct GeeksforGeeks problem paths and TakeUforward /practice/dsa/ problem paths
+are now supported as link-only records from user-authorized manifests and manual
+logging. They are not scraped, and completion remains self-reported (5 personal
+XP, not verified XP). Tracking URLs are deduplicated by canonical problem key.

@@ -117,7 +117,7 @@ export async function syncCodeforces(db,user,request,now,{page=1,automatic=false
   return {status:"ok",accepted:records.length,changed:r.meta.changes,scanned:Math.min(submissions.length,100),page};
 }
 export async function logSolve(i,env,user,now){
-  let p;try{p=problemIdentity(opt(i,"url"));}catch{return notice("Unsupported problem URL","Use a direct HTTPS problem link from LeetCode, Codeforces, CSES or AtCoder.",warning);}
+  let p;try{p=problemIdentity(opt(i,"url"));}catch{return notice("Unsupported problem URL","Use a direct HTTPS problem link from LeetCode, Codeforces, CSES, AtCoder, GeeksforGeeks or TakeUforward.",warning);}
   const result=await env.DB.prepare("INSERT OR IGNORE INTO edge_problem_solves(user_id,problem_key,platform,url,solved_at) VALUES(?,?,?,?,?)").bind(user,p.key,p.platform,p.url,now).run();
   return notice(result.meta.changes?"Problem logged":"Already logged",`**${clean(p.title)}**\n${result.meta.changes?"**+5 personal XP** · Self-reported":"No duplicate XP awarded."}\n-# Verified rewards replace manual XP when supported.`,green,[linkButton("Open problem",p.url),button("Log another","form:logsolve",1)]);
 }

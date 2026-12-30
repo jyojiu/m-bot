@@ -1,4 +1,4 @@
-import {loadManifest,manifestUrl} from "./sheet-import.mjs";
+import {loadManifest,manifestUrl,importFailureMessage} from "./sheet-import.mjs";
 import {catalog,seedCatalog} from "./sheet-catalog.mjs";
 import {button,linkButton,row,select,container,textDisplay,section,separator,v2,meter,clean} from "./discord-v2.mjs";
 const color=0x5667E8,green=0x14B8A6,muted=0x64748B;
@@ -42,6 +42,15 @@ export function problemIdentity(value){
   }
   if(host==="atcoder.jp"&&(m=path.match(/^\/contests\/([a-z0-9_-]+)\/tasks\/([a-z0-9_-]+)$/i))){
     return {key:"atcoder:"+m[1]+":"+m[2],platform:"atcoder",url:`https://atcoder.jp/contests/${m[1]}/tasks/${m[2]}`,title:"AtCoder "+m[2]};
+  }
+  // Link-only imports: no content is fetched from publisher websites.
+  if(host==="geeksforgeeks.org"&&(m=path.match(/^\/problems\/([a-z0-9_-]+)(?:\/1)?$/i))){
+    const slug=m[1].toLowerCase();return {key:"geeksforgeeks:"+slug,platform:"geeksforgeeks",url:`https://www.geeksforgeeks.org/problems/${slug}/1`,title:titleCase(slug)};
+  }
+  if(host==="takeuforward.org"&&(m=path.match(/^\/practice\/dsa\/([a-z0-9_,.'-]+)$/i))){
+    const slug=m[1].toLowerCase(),query=new URLSearchParams();
+    for(const key of ["category","source"]){const v=u.searchParams.get(key);if(v&&/^[a-z0-9_-]{1,80}$/i.test(v))query.set(key,v);}
+    return {key:"takeuforward:"+slug,platform:"takeuforward",url:`https://takeuforward.org/practice/dsa/${slug}`+(query.size?"?"+query.toString():""),title:titleCase(slug)};
   }
   throw new Error("Unsupported direct problem link");
 }
@@ -139,8 +148,8 @@ export async function dispatchSheet(i,env,user,now,request=fetch){
    else if(typeof title!=="string"||!title.trim()||title.length>100||/[\x00-\x1f\x7f]/.test(title))return notice("Name your sheet","Enter a title for the imported sheet.");
    try{manifestUrl(source);}catch{return notice("Unsupported file URL","Use a public GitHub CSV, JSON, TXT or Markdown file you are authorized to import. Publisher webpages, private URLs and other hosts are not fetched.");}
    let data;
-   try{data=await loadManifest(source,request,problemIdentity);}catch{return notice("Import failed","The file could not be read or parsed. Check public access, supported format, size (256 KB) and the 500-problem limit. No problems were added.");}
-   if(!data.records.length)return notice("No supported problems","The file had no direct LeetCode, Codeforces, CSES or AtCoder links. No sheet was created.");
+   try{data=await loadManifest(source,request,problemIdentity);}catch(error){return notice("Import failed",importFailureMessage(error)+" No problems were added. Check that the file is public, UTF-8, and within 256 KB and 500 unique problems.");}
+   if(!data.records.length)return notice("No supported problems","The file had no direct LeetCode, Codeforces, CSES, AtCoder, GeeksforGeeks or TakeUforward links. No sheet was created.");
    const target=id??i.id;
    let n;
    if(existing){n=await addProblems(db,user,target,data.records);}
@@ -177,7 +186,7 @@ export async function dispatchSheet(i,env,user,now,request=fetch){
   if(typeof input!=="string"||input.length>4000||typeof topic!=="string"||!topic.trim()||topic.length>50||!/[\p{L}\p{N}]/u.test(topic)||/[\x00-\x1f\x7f*]/.test(topic)||!difficulties.includes(difficulty))return notice("Invalid import","Use 1–50 direct HTTPS problem links and an optional topic/difficulty.");
   const links=input.trim().split(/\s+/);if(!links.length||links.length>50)return notice("Invalid import","Use 1–50 direct problem links at a time.");
   let records;
-  try{records=links.map(url=>({...problemIdentity(url),topic:topic.trim(),difficulty}));}catch{return notice("Unsupported URL","Only direct LeetCode, Codeforces, CSES and AtCoder problem links are supported. No links were imported.");}
+  try{records=links.map(url=>({...problemIdentity(url),topic:topic.trim(),difficulty}));}catch{return notice("Unsupported URL","Only direct LeetCode, Codeforces, CSES, AtCoder, GeeksforGeeks and TakeUforward problem links are supported. No links were imported.");}
   const n=await addProblems(db,user,id,records);
   return v2(container(color,textDisplay(`## Import complete\nAdded **${n}** new problems. Existing duplicates are skipped; each sheet is limited to 500 problems.`),row(button("Open sheet","sheetview:"+id,1),button("Import more","form:sheetimport:"+id))),container(muted,nav()));
  }

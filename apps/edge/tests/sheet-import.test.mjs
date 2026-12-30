@@ -59,3 +59,32 @@ test("new file import is atomic, permission-gated, isolated and replay safe",asy
   assert.match(text(result),/\*\*0\*\* new problems/);
   assert.equal(db.prepare("SELECT COUNT(*) AS n FROM edge_sheet_problems").get().n,500);
 });
+
+test("GitHub raw download failure falls back to the official public contents API",async()=>{
+  const calls=[];
+  const result=await loadManifest(source,async(url,init)=>{
+    calls.push(url);
+    assert.equal(init.redirect,"error");
+    assert.equal(init.headers.Authorization,undefined);
+    if(calls.length===1)return new Response("not found",{status:404});
+    assert.equal(url,"https://api.github.com/repos/example-owner/example-repo/contents/problems.csv?ref=main");
+    assert.equal(init.headers.Accept,"application/vnd.github.raw+json");
+    return new Response(csv);
+  },problemIdentity);
+  assert.equal(result.records.length,2);
+  assert.equal(calls.length,2);
+  await assert.rejects(loadManifest(source,async(url)=>new Response("private details",{status:url.includes("api.github.com")?403:404}),problemIdentity),/Raw download: GitHub returned HTTP 404\. GitHub API fallback: GitHub returned HTTP 403\./);
+});
+test("link-only TUF and GFG support includes quoted comma slugs and canonical duplicate detection",()=>{
+  const input='url,topic,difficulty\nhttps://takeuforward.org/practice/dsa/pattern-1?category=patterns&source=example,Arrays,\n"https://takeuforward.org/practice/dsa/example,-traversal",Trees,\nhttps://www.geeksforgeeks.org/problems/sample-task/1,Math,easy\nhttps://geeksforgeeks.org/problems/sample-task?x=1,Math,hard\n';
+  const result=parseManifest(input,"csv",problemIdentity);
+  assert.equal(result.records.length,3);
+  assert.equal(result.duplicates,1);
+  assert.equal(result.skipped,0);
+  assert.equal(result.records[0].platform,"takeuforward");
+  assert.equal(result.records[0].url,"https://takeuforward.org/practice/dsa/pattern-1?category=patterns&source=example");
+  assert.equal(result.records[2].platform,"geeksforgeeks");
+  assert.equal(result.records[2].url,"https://www.geeksforgeeks.org/problems/sample-task/1");
+  assert.throws(()=>problemIdentity("https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet"));
+  assert.throws(()=>problemIdentity("https://geeksforgeeks.org.evil.test/problems/sample-task/1"));
+});

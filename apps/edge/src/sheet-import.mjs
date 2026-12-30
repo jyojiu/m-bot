@@ -13,12 +13,39 @@ export function manifestUrl(input){
   if(!format)throw new Error("Unsupported source");
   return {url:"https://raw.githubusercontent.com/"+parts.join("/"),format};
 }
-async function readManifest(request,url){
-  const r=await request(url,{method:"GET",headers:{Accept:"text/plain, application/json, text/csv, text/markdown"},redirect:"error",signal:AbortSignal.timeout(8000)});
-  if(!r.ok||r.redirected||!r.body||/text\/html|application\/xhtml/i.test(r.headers.get("content-type")??""))throw new Error("File unreachable");
-  if(Number(r.headers.get("content-length"))>MAX_BYTES)throw new Error("File too large");
+// Never expose upstream response bodies or arbitrary exception text to Discord.
+class ImportError extends Error {
+  constructor(message,retryable=false){super(message);this.retryable=retryable;}
+}
+async function readManifest(request,url,api=false){
+  let r;
+  try{
+    r=await request(url,{method:"GET",headers:{Accept:api?"application/vnd.github.raw+json":"*/*","User-Agent":"TARS-Edge"},redirect:"error",signal:AbortSignal.timeout(8000)});
+  }catch{throw new ImportError("GitHub could not be reached (network, timeout or redirect).",true);}
+  if(!r.ok)throw new ImportError(`GitHub returned HTTP ${r.status}.`,true);
+  if(r.redirected||!r.body||/text\/html|application\/xhtml/i.test(r.headers.get("content-type")??""))throw new ImportError("GitHub did not return a raw file.",true);
+  if(Number(r.headers.get("content-length"))>MAX_BYTES)throw new ImportError("The file exceeds 256 KB.");
   const reader=r.body.getReader(),decoder=new TextDecoder("utf-8",{fatal:true});let n=0,out="";
-  try{for(;;){const {done,value}=await reader.read();if(done)break;n+=value.byteLength;if(n>MAX_BYTES){await reader.cancel();throw new Error("File too large");}out+=decoder.decode(value,{stream:true});}return out+decoder.decode();}finally{reader.releaseLock();}
+  try{
+    for(;;){const {done,value}=await reader.read();if(done)break;n+=value.byteLength;if(n>MAX_BYTES){await reader.cancel();throw new ImportError("The file exceeds 256 KB.");}out+=decoder.decode(value,{stream:true});}
+    return out+decoder.decode();
+  }catch(e){if(e instanceof ImportError)throw e;if(e instanceof TypeError)throw new ImportError("The file could not be decoded as UTF-8.");throw new ImportError("The GitHub response could not be read.",true);}
+  finally{reader.releaseLock();}
+}
+// The raw URL was already validated: build the API URL from its repo/ref/path,
+// never from a remote redirect or from arbitrary user-supplied hosts.
+function apiFallback(raw){
+  const [owner,repo,ref,...path]=new URL(raw).pathname.slice(1).split("/");
+  if(!path.length)return null;
+  const url=new URL("https://api.github.com/repos/"+encodeURIComponent(owner)+"/"+encodeURIComponent(repo)+"/contents/"+path.map(encodeURIComponent).join("/"));
+  url.searchParams.set("ref",ref);
+  return url.href;
+}
+export function importFailureMessage(error){
+  if(error instanceof ImportError)return error.message;
+  const known={"Malformed CSV":"The CSV has malformed quoting.","CSV needs a url column":"CSV needs a url or link column.","JSON needs a problem array":"JSON must contain an array of problem links or a problems array.","Too many problems":"The file has more than 500 distinct supported problems.","Unsupported format":"Use CSV, JSON, TXT or Markdown.","Unsupported source":"Use a public GitHub file URL."};
+  if(error instanceof SyntaxError)return "The JSON file is not valid JSON.";
+  return Object.hasOwn(known,error?.message)?known[error.message]:"The file could not be read or parsed.";
 }
 // Quoted CSV, including escaped quotes and CRLF line endings.
 function csvRows(s){
@@ -70,6 +97,14 @@ export function parseManifest(text,format,identify){
 }
 export async function loadManifest(input,request,identify){
   const source=manifestUrl(input);
-  const text=await readManifest(request,source.url);
+  let text;
+  try{text=await readManifest(request,source.url);}
+  catch(error){
+    if(!error.retryable)throw error;
+    const fallback=apiFallback(source.url);
+    if(!fallback)throw error;
+    try{text=await readManifest(request,fallback,true);}
+    catch(second){throw new ImportError("Raw download: "+importFailureMessage(error)+" GitHub API fallback: "+importFailureMessage(second));}
+  }
   return {...source,...parseManifest(text,source.format,identify)};
 }
