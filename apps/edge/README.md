@@ -173,3 +173,16 @@ The existing test DM command /edge-reminder is unchanged. The daily scheduler us
 Daily reminder delivery is best effort: one claim per user/local calendar day, within the first 60 minutes after the configured time on that local day. Revision-only mode sends nothing if no card is due; both mode sends learning guidance plus a due-card count if applicable. Missed windows (including DST skipped hours), disabled DMs and ambiguous/failed sends may result in no notification; they are not retried that day. A daylight-saving repeated hour does not create a second claim for the same local date. Only the single configured tester receives these DMs. Enabling a schedule near the current local time is a useful live test. Monitor actual Worker CPU/time and D1 usage; the minute trigger checks one user's preferences even when inactive.
 
 Manual card creation and review do not consume AI quota. Only AI generation consumes one shared request; card data is stored as plaintext in D1, and the topic is sent to the chosen provider. No confidential content. Staging storage is capped at 200 total card records including archived cards; archive preserves statistics, not storage reclamation. Self-reported recall/stage is not a verified knowledge or mastery measurement. The interval algorithm is a simple heuristic, not FSRS. Automated tests run real SQLite and mocked Discord/Groq; live Cron/DM and D1 trigger behavior must be validated on Cloudflare.
+
+## Native Discord UI refresh
+
+Pull, deploy and register commands as usual (no migrations or new secrets):
+```powershell
+git pull --ff-only origin feature/cloudflare-migration
+npx wrangler@4 deploy
+node register-commands.mjs
+```
+
+Open /edge-home for the private TARS workspace: daily focus, due cards, remaining AI allowance, roadmap progress, and navigation buttons. Existing slash commands now return consistent colored native embeds with relevant buttons. Profile editing, asking questions, generating roadmaps and exercises, submitting solutions, creating flashcards, configuring reminders, and AI configuration actions use Discord modals. Roadmap milestone buttons and flashcard reveal/rating controls call the same domain services as slash commands. Button navigation updates the original ephemeral message; form submission creates a private response. DM reminders have a native embed, not interactive buttons, because the allowlist intentionally requires a guild context. Some advanced actions (such as changing profile timezone or years, and archiving cards or removing skills) remain slash-command shortcuts.
+
+No web app or custom Discord theme is required. Discord controls final rendering, theme, responsive layout, and button colors. The UI is designed within those native constraints, not a replica of another application. All signed interactions, including buttons and modals, are checked against the same test user, server, and application; unknown controls fail closed. Automated tests inspect native payloads and confirm button navigation, modal submission, duplicate review protection, denial for another user, and row/ID limits. Actual desktop/mobile rendering and modal behavior still require live Discord testing.

@@ -24,10 +24,16 @@ async function signed(payload, ts = now, tamper = false) {
     "X-Signature-Ed25519": signature, "X-Signature-Timestamp": timestamp, "Content-Type": "application/json"
   }, body: tamper ? body + " " : body });
 }
+// Extract the text Discord actually displays so domain assertions also cover
+// native embeds. Dedicated UI tests below inspect the unmodified payload.
+function displayed(body){
+  if(!body.embeds?.length)return body;
+  return {...body,content:body.embeds.map(e=>[e.title,e.description,...(e.fields??[]).map(f=>f.name+": "+f.value)].join("\n")).join("\n")};
+}
 function mockNetwork() {
   const calls = [];
   const network = async (url, init) => {
-    calls.push({ url, method: init.method, body: JSON.parse(init.body) });
+    calls.push({ url, method: init.method, body: displayed(JSON.parse(init.body)) });
     if (url.includes("api.groq.com")) return Response.json({ choices: [{ message: { content: "Use a hash map." } }] });
     if (url.endsWith("/users/@me/channels")) return Response.json({ id: channel });
     return Response.json({ ok: true });
@@ -62,13 +68,14 @@ test("only the dedicated guild, application and tester may execute commands", as
   assert.equal(valid.body.type, 4);
   assert.equal(valid.body.data.flags, 64);
   assert.deepEqual(valid.body.data.allowed_mentions.parse, []);
+  assert.match(valid.body.data.embeds[0].description,/Pong/);
   for (const config of [
     { TEST_USER_ID: channel }, { TEST_GUILD_ID: channel }, { DISCORD_APPLICATION_ID: channel }, { TEST_USER_ID: "" }
   ]) {
     const denied = await invoke(worker, { ...env, ...config }, await signed(interaction("edge-ping")));
     assert.match(denied.body.data.content, /restricted/);
   }
-  assert.equal((await invoke(worker, env, await signed({ ...interaction("edge-ping"), type: 3 }))).status, 400);
+  assert.match((await invoke(worker, env, await signed({ ...interaction("edge-ping"), type: 3 }))).body.data.content,/control is no longer available/);
 });
 
 test("D1 status, deferred AI reply, duplicate protection and five-request UTC limit", async t => {
@@ -249,7 +256,7 @@ test("AI connection test distinguishes decryption failures and upstream quota wi
   let providerRequests=0;
   const network=async(url,init)=>{
     if(url.includes("api.groq.com")){providerRequests++;return Response.json({error:{message:"secret provider detail"}},{status:429});}
-    calls.push(JSON.parse(init.body));return Response.json({});
+    calls.push(displayed(JSON.parse(init.body)));return Response.json({});
   };
   const worker=createWorker(network,()=>now);
   const payload={...interaction("unused",[],180),type:5,data:{custom_id:"edge-ai-setup-v1",components:
@@ -278,7 +285,7 @@ test("roadmap creation uses profile context, validates output and keeps mileston
       assert.match(body.messages.at(-1).content,/Java/);
       return Response.json({choices:[{message:{content:invalid?"not JSON":JSON.stringify({milestones:[{title:"Arrays",description:"Practice iteration."},{title:"Maps",description:"Build frequency maps."}]})}}]});
     }
-    calls.push(body);return Response.json({});
+    calls.push(displayed(body));return Response.json({});
   };
   const cmd=async(name,options,n)=>{
     await invoke(createWorker(network,()=>now),env,await signed(interaction(name,Object.entries(options).map(([name,value])=>({name,value})),n)));
@@ -308,7 +315,7 @@ test("practice generates, hints without AI, records only review metadata and ada
         {title:"Count frequencies",prompt:"Count occurrences of integers.",example:"[1,1,2]",hints:["Use a map","Iterate once","Update counts"]};
       return Response.json({choices:[{message:{content:JSON.stringify(result)}}]});
     }
-    calls.push(body);return Response.json({});
+    calls.push(displayed(body));return Response.json({});
   };
   const worker=createWorker(network,()=>now);
   const cmd=async(name,options,n)=>{
@@ -345,7 +352,7 @@ test("flashcards generate atomically; reveal, review and analytics persist witho
         {question:"What is a queue?",answer:"FIFO"}
       ]})}}]});
     }
-    calls.push(JSON.parse(init.body));return Response.json({});
+    calls.push(displayed(JSON.parse(init.body)));return Response.json({});
   };
   const worker=createWorker(network,()=>time);
   const cmd=async(name,options,n)=>{
@@ -376,4 +383,60 @@ test("flashcards generate atomically; reveal, review and analytics persist witho
   await cmd("edge-flashcards",{action:"remove",card},248);
   assert.equal(db.prepare("SELECT active FROM edge_revision_cards WHERE id=?").get(card).active,0);
   assert.equal(db.prepare("SELECT COUNT(*) AS n FROM edge_revision_reviews").get().n,2);
+});
+
+test("interactive home buttons and modals preserve Discord authorization and private navigation",async t=>{
+  const {db,binding}=createTestDb();t.after(()=>db.close());
+  const env=envFor(binding),payloads=[];
+  const worker=createWorker(async(url,init)=>{payloads.push(JSON.parse(init.body));return Response.json({});},()=>now);
+  const slash=(name,options,n)=>interaction(name,Object.entries(options).map(([name,value])=>({name,value})),n);
+  const click=(id,n)=>({...interaction("unused",[],n),type:3,data:{component_type:2,custom_id:id}});
+  const submit=(id,values,n)=>({...interaction("unused",[],n),type:5,data:{custom_id:id,components:Object.entries(values).map(([custom_id,value])=>({type:18,component:{type:4,custom_id,value}}))}});
+  const latest=()=>payloads.at(-1);
+  const ids=()=>latest().components.flatMap(r=>r.components.map(c=>c.custom_id));
+  const call=async p=>invoke(worker,env,await signed(p));
+  const home=await call(slash("edge-home",{},260));
+  assert.equal(home.body.type,5);assert.equal(home.body.data.flags,64);
+  assert.equal(latest().content,"");
+  assert.equal(latest().embeds[0].title,"Your TARS workspace");
+  assert.ok(ids().includes("tars:profile"));
+  assert.ok(latest().components.length<=5);
+  assert.equal((await call(click("tars:profile",261))).body.type,6);
+  assert.ok(ids().includes("tars:form:profile"));
+  const form=await call(click("tars:form:profile",262));
+  assert.equal(form.body.type,9);
+  assert.equal(form.body.data.components.length,5);
+  const saved=await call(submit(form.body.data.custom_id,{level:"Intermediate",languages:"Java",interests:"DSA",goals:"Interview prep",minutes:"90"},263));
+  assert.equal(saved.body.type,5);assert.equal(saved.body.data.flags,64);
+  assert.match(latest().embeds[0].description,/Onboarding complete/);
+  assert.ok(latest().embeds[0].fields.some(f=>f.name==="Daily commitment"&&f.value==="90 minutes"));
+  const denied=await call({...click("tars:dailyoff",264),member:{user:{id:channel}}});
+  assert.match(denied.body.data.content,/restricted/);
+  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM edge_daily_preferences").get().n,0);
+  assert.match((await call(click("tars:unknown",265))).body.data.content,/no longer available/);
+  const invalid=await call(submit("tars:m:unknown",{},266));
+  assert.match(invalid.body.data.content,/no longer available/);
+
+  // Navigate to flashcards, create via modal, then reveal and rate by buttons.
+  await call(click("tars:cards",267));
+  const create=await call(click("tars:form:manual",268));
+  assert.equal(create.body.type,9);
+  await call(submit(create.body.data.custom_id,{topic:"Java",question:"What is JVM?",answer:"Java Virtual Machine"},269));
+  await call(click("tars:due",270));
+  assert.ok(!JSON.stringify(latest().embeds).includes("Java Virtual Machine"));
+  const reveal=ids().find(x=>x.startsWith("tars:reveal:"));
+  assert.ok(reveal);
+  await call(click(reveal,271));
+  assert.ok(latest().embeds[0].fields.some(f=>f.name==="Answer"&&f.value==="Java Virtual Machine"));
+  const good=ids().find(x=>x.endsWith(":good"));
+  assert.ok(good);
+  await call(click(good,272));
+  assert.match(latest().embeds[0].description,/Review recorded/);
+  await call(click(good,273));
+  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM edge_revision_reviews").get().n,1);
+  for(const body of payloads){
+    assert.equal(body.allowed_mentions.parse.length,0);
+    assert.ok(body.components.length<=5);
+    for(const r of body.components){assert.ok(r.components.length<=5);for(const button of r.components)assert.ok(button.custom_id.length<=100);}
+  }
 });

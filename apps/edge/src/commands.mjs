@@ -5,6 +5,7 @@ import { aiCommand } from "./ai.mjs";
 import { profileCommands } from "./profile.mjs";
 // Guild-scoped commands for the dedicated test application only.
 export const commands = [
+  {name:"edge-home",description:"Open your private TARS interactive dashboard"},
   ...profileCommands,
   aiCommand,
   ...learningCommands,

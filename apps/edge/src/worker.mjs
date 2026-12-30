@@ -1,3 +1,4 @@
+import { homeView, renderUi, routeButton, routeModal } from "./ui.mjs";
 import { dispatchRevision, revisionCommands } from "./revision.mjs";
 import { manageDaily, dailyTick } from "./daily.mjs";
 import { dispatchLearning, learningCommands } from "./learning.mjs";
@@ -81,25 +82,40 @@ export function createWorker(request = fetch, clock = Date.now) {
       try { interaction = JSON.parse(new TextDecoder().decode(body)); } catch { return json({ error: "Invalid JSON" }, 400); }
       // Discord's endpoint verification PING does not require a guild/user.
       if (interaction?.type === 1) return json({ type: 1 });
-      if (![2,5].includes(interaction?.type) || !snowflake(interaction.id) || !snowflake(interaction.application_id)) return json({ error: "Unsupported interaction" }, 400);
+      if (![2,3,5].includes(interaction?.type) || !snowflake(interaction.id) || !snowflake(interaction.application_id)) return json({ error: "Unsupported interaction" }, 400);
       const user = interaction.member?.user?.id;
       if (!snowflake(env.TEST_USER_ID) || !snowflake(env.TEST_GUILD_ID) || !snowflake(env.DISCORD_APPLICATION_ID) ||
           user !== env.TEST_USER_ID || interaction.guild_id !== env.TEST_GUILD_ID || interaction.application_id !== env.DISCORD_APPLICATION_ID) {
         return reply("This staging Worker is restricted to its configured test account and server.");
       }
-      if (interaction.type === 2 && interaction.data?.name === "edge-ai" && option(interaction,"action")==="setup") return json(setupModal());
-      if (interaction.type === 2 && interaction.data?.name === "edge-ping") return reply("Pong! TARS Edge responded over HTTPS, without a persistent Discord Gateway.");
-      if (interaction.type === 5 ? interaction.data?.custom_id !== "edge-ai-setup-v1" : !profileNames.has(interaction.data?.name) && !learningNames.has(interaction.data?.name) && !revisionNames.has(interaction.data?.name) && !["edge-daily","edge-status", "edge-ask", "edge-reminder", "edge-ai"].includes(interaction.data?.name)) return reply("Unknown experimental command.");
+      let effective=interaction;
+      let navigation=false;
+      if(interaction.type===3){
+        const route=routeButton(interaction);
+        if(!route)return reply("This control is no longer available. Open /edge-home.");
+        if(route.modal)return json(route.modal);
+        effective={...interaction,type:2,data:route.command};navigation=true;
+      }else if(interaction.type===5&&interaction.data?.custom_id!=="edge-ai-setup-v1"){
+        const command=routeModal(interaction);
+        if(!command)return reply("This form is no longer available. Open /edge-home.");
+        effective={...interaction,type:2,data:command};
+      }
+      if (effective.type === 2 && effective.data?.name === "edge-ai" && option(effective,"action")==="setup") return json(setupModal());
+      if (effective.type === 2 && effective.data?.name === "edge-ping") return json({type:4,data:{...renderUi(effective,"Pong! TARS Edge responded over HTTPS, without a persistent Discord Gateway."),flags:64}});
+      if (effective.type === 5 ? effective.data?.custom_id !== "edge-ai-setup-v1" : !profileNames.has(effective.data?.name) && !learningNames.has(effective.data?.name) && !revisionNames.has(effective.data?.name) && !["edge-home","edge-daily","edge-status","edge-ask","edge-reminder","edge-ai"].includes(effective.data?.name)) return reply("Unknown experimental command.");
       if (typeof interaction.token !== "string" || !interaction.token || !env.DB) return reply("Experiment configuration is incomplete.");
-      // Acknowledge immediately; network / database work is done after the response.
       ctx.waitUntil((async () => {
         let content;
-        try { content = await dispatch(interaction, env, user, request, now); }
-        catch { content = "The experimental request failed. Check the Worker dashboard and configuration."; }
+        const uiInteraction=effective.type===5?{...effective,data:{name:"edge-ai"}}:effective;
+        try {
+          content=effective.data?.name==="edge-home"?await homeView(env,user,now):renderUi(uiInteraction,await dispatch(effective,env,user,request,now));
+        } catch { content=renderUi(uiInteraction,"The experimental request failed. Check the Worker dashboard and configuration."); }
         try { await editOriginal(interaction, content, request); }
         catch { console.warn("[TARS Edge] Deferred reply failed."); }
       })());
-      return defer();
+      // Button navigation edits its original private message; slash commands and
+      // submitted forms get a fresh private reply. No public UI data is exposed.
+      return navigation?json({type:6}):defer();
     },
     async scheduled(_controller, env) {
       if (!env.DB || !snowflake(env.TEST_USER_ID)) return;

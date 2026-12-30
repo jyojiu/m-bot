@@ -36,7 +36,7 @@ const api = "https://discord.com/api/v10";
 export async function editOriginal(interaction, content, request = fetch) {
   const response = await request(`${api}/webhooks/${interaction.application_id}/${encodeURIComponent(interaction.token)}/messages/@original`, {
     method: "PATCH", headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(message(content)), signal: AbortSignal.timeout(5000)
+    body: JSON.stringify(typeof content === "string" ? message(content) : content), signal: AbortSignal.timeout(5000)
   });
   if (!response.ok) throw new Error("Interaction reply failed");
 }
@@ -51,7 +51,7 @@ export async function sendReminder(userId, token, request = fetch, content = "TA
   const data = await channel.json();
   if (!snowflake(data.id)) throw new Error("Invalid Discord channel");
   const result = await request(`${api}/channels/${data.id}/messages`, {
-    method: "POST", headers, body: JSON.stringify(message(content)),
+    method: "POST", headers, body: JSON.stringify({content:"",embeds:[{title:"🔔 TARS · Learning reminder",description:String(content).slice(0,1900),color:0x14B8A6,footer:{text:"Open your test server to continue learning."}}],allowed_mentions:{parse:[]}}),
     signal: AbortSignal.timeout(5000)
   });
   if (!result.ok) throw new Error("Reminder send failed");
