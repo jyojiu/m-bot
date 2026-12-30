@@ -43,7 +43,7 @@ function providerFailure(status) {
   return new ProviderFailure(`HTTP ${status}: ${reasons[status] ?? (status >= 500 ? "Provider service temporarily unavailable." : "Provider rejected the request.")}`);
 }
 const safeProviderFailure = error => error instanceof ProviderFailure ? error.message : "Unexpected provider request failure.";
-export async function providerAnswer(config, key, messages, request = fetch, limit = 512) {
+export async function providerAnswer(config, key, messages, request = fetch, limit = 512, maxChars = 1900) {
   if (!Object.hasOwn(endpoints, config.provider)) throw new Error("Unknown provider");
   const anthropic = config.provider === "anthropic";
   const headers = { "Content-Type": "application/json", ...(anthropic
@@ -81,7 +81,7 @@ export async function providerAnswer(config, key, messages, request = fetch, lim
       ? "The model exhausted the output token limit before returning visible text."
       : "The provider returned no visible answer.");
   }
-  return content.trim().slice(0,1900);
+  return content.trim().slice(0,maxChars);
 }
 
 const actions = ["setup","list","test","select","remove","enable","disable","fallback","history-on","history-off","history-clear"];
@@ -214,4 +214,23 @@ export async function askConfigured(i,env,user,request,now) {
       .bind(turns,user,p.revision).run();
   }
   return answer;
+}
+
+// Structured learning requests use the same provider, credentials and daily
+// reservation budget as /edge-ask, but never read or modify conversation memory.
+export async function learningAi(env,user,id,now,prompt,request) {
+  const p=await pref(env.DB,user)??defaultPref;
+  if(p.mode==="off") return {error:"AI is disabled. Use /edge-ai action:enable."};
+  let config,key;
+  if(p.mode==="selected"){
+    config=await env.DB.prepare("SELECT * FROM edge_ai_configs WHERE id=? AND user_id=? AND validated=1").bind(p.default_id,user).first();
+    if(!config) return {error:"Select a validated AI configuration first."};
+    try {key=await openKey(env,config);} catch {return {error:"Cannot decrypt selected provider key."};}
+  }else{
+    config={provider:"groq",model:env.GROQ_MODEL};key=env.GROQ_API_KEY;
+    if(!key||!config.model) return {error:"Configure an AI provider first."};
+  }
+  if(!await reserveAiRequest(env.DB,id,user,now)) return {error:"Daily AI limit reached, or interaction already processed."};
+  try {return {text:await providerAnswer(config,key,[{role:"user",content:prompt}],request,1600,6000)};}
+  catch(error){return {error:"Learning AI request failed: "+safeProviderFailure(error)};}
 }

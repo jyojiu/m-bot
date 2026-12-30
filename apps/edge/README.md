@@ -117,3 +117,28 @@ Then test and select:
 History is off by default. When enabled, D1 keeps up to three question/answer exchanges in plaintext and sends those exchanges to the currently chosen provider on the next request. Do not enter confidential or personal information. Changing provider, disabling AI, removing a selected configuration, or clearing history removes the active history. A concurrent request may still finish with context it already loaded; the revision check prevents a stale response from restoring cleared history. Clearing active D1 rows does not erase Discord messages, provider logs or database backups. Configurations are limited to five per tester; the five-per-UTC-day request budget is shared by connection tests and questions. Save different model/key settings under a new configuration or remove and recreate the old one; in-place editing and key rotation are deferred. Providers and models may have separate billing/quotas, so choose explicitly and use a free or capped key.
 
 Phase 2 tests simulate providers and signed Discord modals; only the existing Groq fallback has previously been live-tested. Other provider APIs, actual model availability, the modal UI, Worker CPU usage and live migration still require verification. The allowlist remains single-user/single-guild. Production data and broader onboarding are unchanged.
+
+## Phase 3 — Adaptive learning and practice
+
+Upgrade the same migration Worker and database:
+
+```powershell
+git pull --ff-only origin feature/cloudflare-migration
+npx wrangler@4 d1 migrations apply DB --remote
+npx wrangler@4 deploy
+node register-commands.mjs
+```
+
+No new secrets, Discord app, or Cloudflare resources are needed.
+
+- /edge-roadmap action:create goal:DSA fundamentals weeks:4 minutes:90: generate a personalized, weekly roadmap. Goal and daily time default to the profile when present. Creating a new plan replaces the current plan only after successful validation.
+- /edge-roadmap action:view: view the current plan and its ID.
+- /edge-roadmap action:complete plan:<shown ID> week:1: idempotently mark the milestone complete.
+- /edge-practice action:start topic:Arrays difficulty:auto: generate an original exercise. The latest score on that topic takes precedence over the starting profile level. Scores >=80 increase difficulty, scores <50 decrease it, other scores keep the prior level. Explicit difficulty overrides this behavior.
+- /edge-practice action:view and /edge-practice action:hint hint:1: view the current exercise and its pre-generated hints without another AI request.
+- /edge-practice action:submit exercise:<shown ID> solution:<your non-confidential code or explanation>: static AI feedback and estimated score. Code is not executed; these scores are not verified test results. Only review metadata and score are retained in D1, not the submitted solution or feedback.
+- /edge-progress: current roadmap milestones, current exercise and practice review summary.
+
+Generation uses the configured provider (or explicitly enabled Groq fallback), shared daily quota and profile context (experience, languages, interests). No conversation history is read or written. Source code and profile context are transmitted to the selected AI provider for the requested task; do not submit secrets or employer/client code. Generated structures are validated before storage; malformed AI replies leave existing data unchanged. Current roadmap and current exercise are single slots per user; creating another replaces the previous one. Historical review metadata is retained; historical roadmaps/exercise prompts, executable judging and richer assessments are future work. AI practice scores are advisory only and adaptation is a heuristic.
+
+The five-request-per-UTC-day staging quota includes generation, review, AI questions and provider connection tests. View, hints, completion and progress do not consume AI quota. Automated tests use mock providers and SQLite. Live model generation, D1 migrations and Discord responses still need verification.

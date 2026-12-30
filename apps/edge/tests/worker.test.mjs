@@ -266,3 +266,69 @@ test("AI connection test distinguishes decryption failures and upstream quota wi
   assert.equal(providerRequests,1);
   assert.equal(db.prepare("SELECT validated FROM edge_ai_configs").get().validated,0);
 });
+
+test("roadmap creation uses profile context, validates output and keeps milestone completion idempotent",async t=>{
+  const {db,binding}=createTestDb();t.after(()=>db.close());
+  const env=envFor(binding),calls=[];
+  let aiCalls=0,invalid=false;
+  const network=async(url,init)=>{
+    const body=JSON.parse(init.body);
+    if(url.includes("api.groq.com")){
+      aiCalls++;
+      assert.match(body.messages.at(-1).content,/Java/);
+      return Response.json({choices:[{message:{content:invalid?"not JSON":JSON.stringify({milestones:[{title:"Arrays",description:"Practice iteration."},{title:"Maps",description:"Build frequency maps."}]})}}]});
+    }
+    calls.push(body);return Response.json({});
+  };
+  const cmd=async(name,options,n)=>{
+    await invoke(createWorker(network,()=>now),env,await signed(interaction(name,Object.entries(options).map(([name,value])=>({name,value})),n)));
+    return calls.at(-1).content;
+  };
+  await cmd("edge-start",{level:"INTERMEDIATE",languages:"Java",minutes:90,goals:"DSA"},200);
+  assert.match(await cmd("edge-roadmap",{action:"create",weeks:2},201),/90 min\/day/);
+  const id=db.prepare("SELECT id FROM edge_roadmaps").get().id;
+  assert.match(await cmd("edge-roadmap",{action:"complete",week:1,plan:id},202),/1\/2 milestones/);
+  assert.match(await cmd("edge-roadmap",{action:"complete",week:1,plan:id},203),/already completed/);
+  assert.match(await cmd("edge-roadmap",{action:"complete",week:2,plan:"bad"},204),/valid week/);
+  assert.match(await cmd("edge-progress",{},205),/1\/2 milestones/);
+  invalid=true;
+  assert.match(await cmd("edge-roadmap",{action:"create",weeks:2},206),/invalid roadmap/);
+  assert.equal(db.prepare("SELECT completed_mask FROM edge_roadmaps").get().completed_mask,1);
+  assert.equal(aiCalls,2);
+});
+
+test("practice generates, hints without AI, records only review metadata and adapts difficulty",async t=>{
+  const {db,binding}=createTestDb();t.after(()=>db.close());
+  const env=envFor(binding),calls=[],prompts=[];
+  const network=async(url,init)=>{
+    const body=JSON.parse(init.body);
+    if(url.includes("api.groq.com")){
+      const prompt=body.messages.at(-1).content;prompts.push(prompt);
+      const result=prompt.startsWith("Perform static")?{score:90,feedback:"Good handling of duplicates."}:
+        {title:"Count frequencies",prompt:"Count occurrences of integers.",example:"[1,1,2]",hints:["Use a map","Iterate once","Update counts"]};
+      return Response.json({choices:[{message:{content:JSON.stringify(result)}}]});
+    }
+    calls.push(body);return Response.json({});
+  };
+  const worker=createWorker(network,()=>now);
+  const cmd=async(name,options,n)=>{
+    await invoke(worker,env,await signed(interaction(name,Object.entries(options).map(([name,value])=>({name,value})),n)));
+    return calls.at(-1).content;
+  };
+  await cmd("edge-start",{level:"BEGINNER"},220);
+  assert.match(await cmd("edge-practice",{action:"start",topic:"Arrays"},221),/easy/);
+  const exercise=db.prepare("SELECT id FROM edge_exercises").get().id;
+  assert.match(await cmd("edge-practice",{action:"hint",hint:2},222),/Iterate once/);
+  assert.equal(prompts.length,1);
+  assert.match(await cmd("edge-practice",{action:"submit",exercise,solution:"unique-private-code"},223),/90\/100.*static feedback/);
+  assert.match(await cmd("edge-practice",{action:"submit",exercise,solution:"unique-private-code"},223),/already processed/);
+  const row=db.prepare("SELECT * FROM edge_practice_reviews").get();
+  assert.equal(row.score,90);
+  assert.doesNotMatch(JSON.stringify(row),/unique-private-code|Good handling/);
+  assert.match(await cmd("edge-practice",{action:"start",topic:"arrays"},224),/medium/);
+  assert.match(prompts.at(-1),/"difficulty":"medium"/);
+  assert.match(await cmd("edge-progress",{},225),/AI reviews: 1/);
+  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM edge_ai_requests").get().n,3);
+  const denied=await invoke(worker,env,await signed({...interaction("edge-progress",[],226),member:{user:{id:channel}}}));
+  assert.match(denied.body.data.content,/restricted/);
+});

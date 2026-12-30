@@ -1,3 +1,4 @@
+import { dispatchLearning, learningCommands } from "./learning.mjs";
 import { aiStatus, askConfigured, manageAi, setupModal, saveAiModal } from "./ai.mjs";
 import { dispatchProfile, profileCommands } from "./profile.mjs";
 import { verifyDiscordRequest, snowflake, json, reply, defer, editOriginal, sendReminder } from "./discord.mjs";
@@ -6,6 +7,7 @@ import { setReminder, getReminder, cancelReminder, schedulerTick } from "./store
 const option = (interaction, name) => interaction.data?.options?.find(o => o.name === name)?.value;
 const discordTime = ms => `<t:${Math.floor(ms / 1000)}:R>`;
 const profileNames = new Set(profileCommands.map(command => command.name));
+const learningNames=new Set(learningCommands.map(c=>c.name));
 const MAX_BODY = 32 * 1024;
 
 // Cap the signed request body before buffering it.
@@ -32,6 +34,7 @@ async function readBody(request) {
 async function dispatch(interaction, env, user, request, now) {
   if (profileNames.has(interaction.data.name)) return dispatchProfile(interaction, env, user, now);
   if (interaction.type === 5) return saveAiModal(interaction, env, user);
+  if (learningNames.has(interaction.data.name)) return dispatchLearning(interaction,env,user,request,now);
   switch (interaction.data.name) {
     case "edge-ai": return manageAi(interaction, env, user, request, now);
     case "edge-status": {
@@ -80,7 +83,7 @@ export function createWorker(request = fetch, clock = Date.now) {
       }
       if (interaction.type === 2 && interaction.data?.name === "edge-ai" && option(interaction,"action")==="setup") return json(setupModal());
       if (interaction.type === 2 && interaction.data?.name === "edge-ping") return reply("Pong! TARS Edge responded over HTTPS, without a persistent Discord Gateway.");
-      if (interaction.type === 5 ? interaction.data?.custom_id !== "edge-ai-setup-v1" : !profileNames.has(interaction.data?.name) && !["edge-status", "edge-ask", "edge-reminder", "edge-ai"].includes(interaction.data?.name)) return reply("Unknown experimental command.");
+      if (interaction.type === 5 ? interaction.data?.custom_id !== "edge-ai-setup-v1" : !profileNames.has(interaction.data?.name) && !learningNames.has(interaction.data?.name) && !["edge-status", "edge-ask", "edge-reminder", "edge-ai"].includes(interaction.data?.name)) return reply("Unknown experimental command.");
       if (typeof interaction.token !== "string" || !interaction.token || !env.DB) return reply("Experiment configuration is incomplete.");
       // Acknowledge immediately; network / database work is done after the response.
       ctx.waitUntil((async () => {
