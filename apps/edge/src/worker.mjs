@@ -112,7 +112,7 @@ export function createWorker(request = fetch, clock = Date.now) {
         let content;
         const uiInteraction=effective.type===5?{...effective,data:{name:"edge-ai"}}:effective;
         try {
-          content=effective.data?.name==="edge-home"?await homeView(env,user,now):effective.data?.name==="edge-sheet"?await dispatchSheet(effective,env,user,now):effective.data?.name==="edge-platform"?await dispatchPlatform(effective,env,user,request,now):effective.data?.name==="edge-solve"?await logSolve(effective,env,user,now):effective.data?.name==="edge-rank"?await progressionView(effective,env,user,now):renderUi(uiInteraction,await dispatch(effective,env,user,request,now));
+          content=effective.data?.name==="edge-home"?await homeView(env,user,now):effective.data?.name==="edge-sheet"?await dispatchSheet(effective,env,user,now,request):effective.data?.name==="edge-platform"?await dispatchPlatform(effective,env,user,request,now):effective.data?.name==="edge-solve"?await logSolve(effective,env,user,now):effective.data?.name==="edge-rank"?await progressionView(effective,env,user,now):renderUi(uiInteraction,await dispatch(effective,env,user,request,now));
         } catch (error) {
           const schema=/no such (table|column)/i.test(String(error?.message));
           console.warn("[TARS Edge] Request failed:",effective.data?.name??"modal",schema?"missing schema":"request error");

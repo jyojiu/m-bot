@@ -281,3 +281,32 @@ and Discord rendering require a live staging test; local tests use simulated API
 responses and real SQLite. A Worker-side 403/429 or unavailable API is reported safely,
 without awarding verified XP. See https://codeforces.com/apiHelp/methods for API methods
 and https://codeforces.com/apiHelp/ for the public request limit.
+
+### Authorized sheet file URL imports
+
+Open `/edge-sheet action:explore` > **Import file URL** to create a new sheet.
+On an existing sheet use **Import file URL** to append to it. Paste a public
+GitHub blob or raw file URL and confirm that you own the file or have permission
+to import it. Slash equivalent: `/edge-sheet action:import-url source:<URL> title:<name> permission:True`;
+for an existing sheet provide its `id` instead of a title.
+
+Supported files: CSV with a `url` (or `link`) column and optional `topic` and
+`difficulty`; JSON array of URLs or objects with those fields (also
+`{"problems":[...]}`); plain text and Markdown containing direct problem URLs.
+A small independent example is in `examples/sheet-manifest.csv`. Only canonical
+LeetCode, Codeforces, CSES and AtCoder links, derived titles and optional metadata
+are stored. Unsupported links are skipped, duplicates collapse, and imported
+difficulty remains self-reported. The import limit is 500 unique problems per
+file/sheet and 256 KiB per file. New sheets and problems are written in a D1 batch.
+
+The fetcher only requests public files from raw.githubusercontent.com over HTTPS:
+no redirects, cookies, credentials, arbitrary hosts, HTML scraping or recursive
+link crawling. Private repositories, dynamically rendered pages, Google Docs,
+and publisher sheets are not supported in this release. Permission is a user
+confirmation, not an automated license check. Do not import unauthorized copies of
+third-party collections. TakeUforward restricts automated scraping without consent;
+the Striver catalog link remains an external source and its content is not
+automatically copied. A public file URL alone does not establish permission.
+
+No database migration is needed for this feature. Deploy the Worker and re-register
+commands. Test imports using an authorized file from a public GitHub repository.

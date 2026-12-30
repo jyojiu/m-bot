@@ -1,8 +1,9 @@
+import {loadManifest,manifestUrl} from "./sheet-import.mjs";
 import {catalog,seedCatalog} from "./sheet-catalog.mjs";
 import {button,linkButton,row,select,container,textDisplay,section,separator,v2,meter,clean} from "./discord-v2.mjs";
 const color=0x5667E8,green=0x14B8A6,muted=0x64748B;
 const opt=(i,n)=>i.data?.options?.find(o=>o.name===n)?.value;
-const actions=["explore","details","follow","list","custom","import","view","problem","next","solve"];
+const actions=["explore","details","follow","list","custom","import","import-url","view","problem","next","solve"];
 const difficulties=["easy","medium","hard","unclassified"];
 export const sheetCommand={name:"edge-sheet",description:"Explore, follow and track coding problem sheets",options:[
  {name:"action",description:"Coding sheet action",type:3,required:true,choices:actions.map(value=>({name:value,value}))},
@@ -10,6 +11,8 @@ export const sheetCommand={name:"edge-sheet",description:"Explore, follow and tr
  {name:"id",description:"Followed sheet ID",type:3,max_length:20},
  {name:"title",description:"Custom sheet title",type:3,max_length:100},
  {name:"links",description:"Direct problem links separated by whitespace",type:3,max_length:4000},
+ {name:"source",description:"Authorized public GitHub CSV, JSON, TXT or Markdown file URL",type:3,max_length:500},
+ {name:"permission",description:"I am authorized to import this file",type:5},
  {name:"topic",description:"Topic for imported links or view filter",type:3,max_length:50},
  {name:"difficulty",description:"Difficulty for imported links",type:3,choices:difficulties.map(value=>({name:value,value}))},
  {name:"page",description:"Page number",type:4,min_value:1,max_value:100},
@@ -43,10 +46,10 @@ export function problemIdentity(value){
   throw new Error("Unsupported direct problem link");
 }
 const sheet=(db,user,id)=>db.prepare("SELECT * FROM edge_sheets WHERE id=? AND user_id=?").bind(id,user).first();
-async function addProblems(db,user,id,records){
+function insertProblems(db,user,id,records){
   const data=JSON.stringify(records);
   // Atomic capacity check and insert; unique canonical problem keys ensure retry safety.
-  const result=await db.prepare(`WITH incoming AS (
+  return db.prepare(`WITH incoming AS (
       SELECT json_extract(j.value,'$.key') AS k,json_extract(j.value,'$.url') AS url,
       json_extract(j.value,'$.title') AS title,json_extract(j.value,'$.topic') AS topic,
       json_extract(j.value,'$.difficulty') AS difficulty, MIN(CAST(j.key AS INTEGER)) AS ordinal
@@ -59,8 +62,10 @@ async function addProblems(db,user,id,records){
       (SELECT COALESCE(MAX(position),0) FROM edge_sheet_problems WHERE sheet_id=?) + ROW_NUMBER() OVER (ORDER BY ordinal)
     FROM fresh WHERE EXISTS(SELECT 1 FROM edge_sheets WHERE id=? AND user_id=?)
       AND (SELECT COUNT(*) FROM edge_sheet_problems WHERE sheet_id=?) + (SELECT COUNT(*) FROM fresh) <= 500`)
-    .bind(data,id,id,id,id,user,id).run();
-  return result.meta.changes;
+    .bind(data,id,id,id,id,user,id);
+}
+async function addProblems(db,user,id,records){
+  return (await insertProblems(db,user,id,records).run()).meta.changes;
 }
 async function summary(db,user,id,topic=null){
  return db.prepare(`SELECT COUNT(*) AS total,COALESCE(SUM(s.problem_key IS NOT NULL),0) AS done
@@ -76,12 +81,12 @@ function explore(){
  return v2(container(color,textDisplay("## 🗂️ Coding sheet library\nChoose a learning path. Follow an original preloaded collection or open a publisher’s sheet and import the problem links."),separator(),
  ...featured.map(c=>section(`**${c.title}**\n-# ${c.type==="preloaded"?"Ready to start":"Source & import"} · ${c.description}`,button("Details","sheetdetails:"+c.id))),
  select("sheetcatalog","Browse all "+catalog.length+" sheets",catalog.map(c=>({label:c.title,value:c.id,description:c.type==="preloaded"?"Preloaded problem links":"Publisher source · import links"})))),
- container(muted,textDisplay("### Your workspace"),row(button("My sheets","mysheets",1),button("Create custom","form:sheetcustom"),button("Home","home"))));
+ container(muted,textDisplay("### Your workspace"),row(button("My sheets","mysheets",1),button("Create custom","form:sheetcustom"),button("Import file URL","form:sheeturl",1),button("Home","home"))));
 }
 function details(c){
  if(!c)return notice("Sheet unavailable","Choose a sheet from the catalog.");
  return v2(container(color,textDisplay(`## ${c.title}\n${c.description}`),separator(),
- textDisplay(c.type==="preloaded"?`**${seedCatalog(c.id).length}** preloaded links ready for tracking.`:"This is a source-linked sheet. Follow it, then import the problem URLs you want to track; no copied publisher content."),
+ textDisplay(c.type==="preloaded"?`**${seedCatalog(c.id).length}** preloaded links ready for tracking.`:"The official source opens in your browser. Follow this sheet to track progress, then add direct problem links or import an authorized GitHub list file. Publisher problems are not automatically loaded."),
  row(button("Follow sheet","sheetfollow:"+c.id,1),...(c.url?[linkButton("Open official source",c.url)]:[]))),container(muted,nav()));
 }
 async function listing(db,user){
@@ -92,7 +97,7 @@ async function listing(db,user){
  return v2(container(color,textDisplay("## 📚 My coding sheets\n"+(results.length?"Pick a sheet to continue.":"You haven't followed a sheet yet.")),
  ...(results.length?[separator(),textDisplay(results.slice(0,8).map(s=>`**${clean(s.title)}**\n${meter(s.done,s.total)}  ${s.done}/${s.total} logged`).join("\n\n")),
  select("sheetopen","Open a followed sheet",results.map(s=>({label:s.title.slice(0,100),value:s.id,description:`${s.done}/${s.total} logged`})) )]:[])),
- container(muted,row(button("Explore sheets","sheets",1),button("Create custom","form:sheetcustom"),button("Home","home"))));
+ container(muted,row(button("Explore sheets","sheets",1),button("Create custom","form:sheetcustom"),button("Import file URL","form:sheeturl",1),button("Home","home"))));
 }
 const topicFilter=(topic)=>typeof topic==="string"&&topic.length&&topic.length<=50?topic:null;
 async function view(db,user,sh,requestedPage,topic){
@@ -111,7 +116,7 @@ async function view(db,user,sh,requestedPage,topic){
  // Topic-specific pagination carries the topic via a select value rather than unsafe custom IDs.
  if(topic)body.push(select("sheetpage:"+sh.id,"Choose a page (filtered view)",Array.from({length:Math.min(pages,25)},(_,n)=>{const p=Math.max(1,Math.min(page-12,pages-24))+n;return {label:"Page "+p,value:JSON.stringify([p,topic]),default:p===page};})));
  else body.push(row(button("Previous","sheetpage:"+sh.id+":"+Math.max(1,page-1),2,page===1),button("Next page","sheetpage:"+sh.id+":"+Math.min(pages,page+1),2,page===pages)));
- body.push(row(button("Next unsolved","sheetnext:"+sh.id,1),button("Import links","form:sheetimport:"+sh.id),...(sh.source_url?[linkButton("Source",sh.source_url)]:[])));
+ body.push(row(button("Next unsolved","sheetnext:"+sh.id,1),button("Import links","form:sheetimport:"+sh.id),button("Import file URL","form:sheeturl:"+sh.id,1),...(sh.source_url?[linkButton("Source",sh.source_url)]:[])));
  return v2(container(color,...body),container(muted,nav()));
 }
 async function problemCard(db,user,sh,p){
@@ -121,11 +126,37 @@ async function problemCard(db,user,sh,p){
  separator(),row(linkButton("Open problem",p.url),button("Mark solved","sheetsolve:"+sh.id+":"+p.position,3,!!logged),button("Next unsolved","sheetnext:"+sh.id,1))),
  container(muted,row(button("Back to sheet","sheetview:"+sh.id),button("My sheets","mysheets"),button("Home","home"))));
 }
-export async function dispatchSheet(i,env,user,now){
+export async function dispatchSheet(i,env,user,now,request=fetch){
  const db=env.DB,a=opt(i,"action")??"explore",id=opt(i,"id");
  if(a==="explore")return explore();
  if(a==="details")return details(catalogItem(opt(i,"catalog")));
  if(a==="list")return listing(db,user);
+ if(a==="import-url"){
+   const source=opt(i,"source"),title=opt(i,"title");
+   if(opt(i,"permission")!==true)return notice("Import permission required","Confirm that you own the list or have permission to import it.");
+   let existing;
+   if(id!==undefined){if(!idValid(id)||(existing=await sheet(db,user,id))===null)return notice("Sheet unavailable","This sheet is not in your workspace.");}
+   else if(typeof title!=="string"||!title.trim()||title.length>100||/[\x00-\x1f\x7f]/.test(title))return notice("Name your sheet","Enter a title for the imported sheet.");
+   try{manifestUrl(source);}catch{return notice("Unsupported file URL","Use a public GitHub CSV, JSON, TXT or Markdown file you are authorized to import. Publisher webpages, private URLs and other hosts are not fetched.");}
+   let data;
+   try{data=await loadManifest(source,request,problemIdentity);}catch{return notice("Import failed","The file could not be read or parsed. Check public access, supported format, size (256 KB) and the 500-problem limit. No problems were added.");}
+   if(!data.records.length)return notice("No supported problems","The file had no direct LeetCode, Codeforces, CSES or AtCoder links. No sheet was created.");
+   const target=id??i.id;
+   let n;
+   if(existing){n=await addProblems(db,user,target,data.records);}
+   else{
+     // D1 batch is atomic: the sheet and problems are created together or neither.
+     const results=await db.batch([
+       db.prepare(`INSERT OR IGNORE INTO edge_sheets(id,user_id,catalog_id,title,source_url,created_at)
+       SELECT ?,?,NULL,?,?,? WHERE (SELECT COUNT(*) FROM edge_sheets WHERE user_id=?)<20`).bind(target,user,title.trim(),data.url,now,user),
+       insertProblems(db,user,target,data.records)
+     ]);
+     n=results[1].meta.changes;
+     if(!await sheet(db,user,target))return notice("Sheet limit reached","This staging account can retain up to 20 sheets.");
+   }
+   return v2(container(color,textDisplay(`## File import complete\n**${n}** new problems added · **${data.duplicates}** duplicate links in file · **${data.skipped}** unsupported entries skipped.\n-# Existing duplicates are skipped; imports that exceed the 500-problem sheet limit add nothing.`),row(button("Open sheet","sheetview:"+target,1),button("Import another file","form:sheeturl:"+target))),container(muted,nav()));
+ }
+
  if(a==="follow"||a==="custom"){
    const c=a==="follow"?catalogItem(opt(i,"catalog")):null,title=c?.title??opt(i,"title");
    if((a==="follow"&&!c)||typeof title!=="string"||!title.trim()||title.length>100||/[\x00-\x1f\x7f]/.test(title))return notice("Check the sheet","Choose a catalog sheet or enter a title.");

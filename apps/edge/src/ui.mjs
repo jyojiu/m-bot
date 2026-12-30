@@ -30,6 +30,7 @@ function form(id,arg){
     case "linkcf":return modal("linkcf","Connect Codeforces",modalField("handle","Codeforces username",40));
     case "linklc":return modal("linklc","Save LeetCode username",modalField("handle","LeetCode username",40));
     case "logsolve":return modal("logsolve","Log a solved problem",modalField("url","Direct HTTPS problem URL",500));
+    case "sheeturl":return (!arg||isId(arg))?modal("sheeturl"+(arg?":"+arg:""),"Import authorized file URL",...(arg?[]:[modalField("title","Sheet title",100)]),modalField("source","Public GitHub file URL",500),modalField("permission","Type YES if authorized to import",3,{placeholder:"YES"})):null;
     case "sheetcustom":return modal("sheetcustom","Create a coding sheet",modalField("title","Sheet title",100));
     case "sheetimport":return isId(arg)?modal("sheetimport:"+arg,"Import problem links",modalField("links","Direct HTTPS problem links (one per line)",4000,{style:2}),modalField("topic","Topic",50,{required:false}),modalField("difficulty","Difficulty",12,{required:false,placeholder:"easy, medium, hard, unclassified"})):null;
     case "profile": return modal("profile","Your developer profile",
@@ -136,6 +137,8 @@ export function routeModal(i){
     case "aiselect":return command("edge-ai",{action:"select",...present(["name"])});
     case "airemove":return command("edge-ai",{action:"remove",...present(["name"])});
   }
+  const source=id.match(/^tars:m:sheeturl(?::([0-9]{17,20}))?$/);
+  if(source)return command("edge-sheet",{action:"import-url",...(source[1]?{id:source[1]}:{}),...present(["title","source"]),permission:f.permission?.toUpperCase()==="YES"});
   const imported=id.match(/^tars:m:sheetimport:([0-9]{17,20})$/);
   if(imported)return command("edge-sheet",{action:"import",id:imported[1],...present(["links","topic"]),...(f.difficulty?{difficulty:f.difficulty.toLowerCase()}:{})});
   const submit=id.match(/^tars:m:submit:([0-9]{17,20})$/);

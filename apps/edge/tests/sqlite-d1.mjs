@@ -11,6 +11,10 @@ export function createTestDb() {
   db.exec(readFileSync(new URL("../migrations/0006_sheets.sql", import.meta.url), "utf8"));
   db.exec(readFileSync(new URL("../migrations/0007_progression.sql", import.meta.url), "utf8"));
   const binding = {
+    async batch(statements) {
+      db.exec("BEGIN");
+      try {const results=[];for(const statement of statements)results.push(await statement.run());db.exec("COMMIT");return results;}catch(error){db.exec("ROLLBACK");throw error;}
+    },
     prepare(sql) {
       const statement = db.prepare(sql);
       const bind = (...args) => ({

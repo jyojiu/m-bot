@@ -518,3 +518,28 @@ test("signed progression buttons, solve modal, account modal and rank views",asy
   const denied=await call({...click("tars:cfverify",409),member:{user:{id:channel}}});assert.match(denied.body.data.content,/restricted/);
   for(const body of payloads){assert.equal(body.flags,32768);assert.ok(flatten(body.components).length<=40);assert.equal(body.allowed_mentions.parse.length,0);}
 });
+
+test("signed authorized sheet URL modal builds a sheet without fetching publisher pages",async t=>{
+  const {db,binding}=createTestDb();t.after(()=>db.close());
+  const env=envFor(binding),payloads=[];let downloads=0;
+  const worker=createWorker(async(url,init)=>{
+    if(url.startsWith("https://raw.githubusercontent.com/")){downloads++;assert.equal(init.redirect,"error");return new Response("url,topic,difficulty\nhttps://leetcode.com/problems/two-sum/,Arrays,easy");}
+    payloads.push(JSON.parse(init.body));return Response.json({});
+  },()=>now);
+  const call=async p=>invoke(worker,env,await signed(p));
+  const click=(id,n)=>({...interaction("unused",[],n),type:3,data:{component_type:2,custom_id:id}});
+  const submit=(id,values,n)=>({...interaction("unused",[],n),type:5,data:{custom_id:id,components:Object.entries(values).map(([custom_id,value])=>({type:18,component:{type:4,custom_id,value}}))}});
+  await call(interaction("edge-sheet",[{name:"action",value:"explore"}],420));
+  assert.ok(flatten(payloads.at(-1).components).some(c=>c.custom_id==="tars:form:sheeturl"));
+  const form=await call(click("tars:form:sheeturl",421));
+  assert.equal(form.body.type,9);
+  const values={title:"My own list",source:"https://github.com/example-owner/example-repo/blob/main/problems.csv",permission:"NO"};
+  await call(submit(form.body.data.custom_id,values,422));assert.equal(downloads,0);
+  await call(submit(form.body.data.custom_id,{...values,permission:"YES"},423));assert.equal(downloads,1);
+  assert.match(viewText(payloads.at(-1)),/1\*\* new problems/);
+  const id=db.prepare("SELECT id FROM edge_sheets").get().id;
+  await call(click("tars:sheetview:"+id,424));
+  assert.match(viewText(payloads.at(-1)),/0\/1/);
+  assert.ok(flatten(payloads.at(-1).components).some(c=>c.custom_id==="tars:form:sheeturl:"+id));
+  for(const body of payloads)assert.ok(flatten(body.components).length<=40);
+});
